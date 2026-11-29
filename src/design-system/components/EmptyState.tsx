@@ -21,16 +21,16 @@ export function EmptyState({
   testId?: string;
 }) {
   return (
-    <div className="bq-empty-state-stack"
+    <div className="bq-empty-state-root"
 
       data-testid={testId ?? "empty-state"}
       style={{ background: bare ? "transparent" : "var(--color-bg-surface-primary-default)", padding: bare ? "18px 8px" : "28px 20px" }}
     >
-      <span className="bq-empty-state-row">
+      <span className="bq-empty-state-icon">
         <Icon name={icon} size={22} />
       </span>
       <div className="bq-empty-state-title">{title}</div>
-      {body && <div className="bq-empty-state-text">{body}</div>}
+      {body && <div className="bq-empty-state-body">{body}</div>}
       {action && (
         <Button className="bq-mt-2" variant="secondary" onClick={action.onClick}>
           {action.label}

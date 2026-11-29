@@ -9,10 +9,10 @@ interface StepperProps {
 
 export function Stepper({ value, min = 1, max = 12, onChange }: StepperProps) {
   return (
-    <div className="bq-stepper-box">
+    <div className="bq-stepper-root">
       <div className="bq-label">SESSIONS THAT DAY</div>
       <div className="bq-flex bq-items-center bq-gap-4 bq-mt-2">
-        <button className="bq-stepper-btn"
+        <button className="bq-stepper-minus"
           type="button"
           aria-label="Fewer"
           disabled={value <= min}
@@ -24,7 +24,7 @@ export function Stepper({ value, min = 1, max = 12, onChange }: StepperProps) {
         <span className="tabular bq-stepper-title">
           {value}
         </span>
-        <button className="bq-stepper-btn-2"
+        <button className="bq-stepper-plus"
           type="button"
           aria-label="More"
           disabled={value >= max}

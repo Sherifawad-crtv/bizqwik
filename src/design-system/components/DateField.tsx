@@ -21,12 +21,12 @@ export function DateField({ value, min, max, onChange }: DateFieldProps) {
 
   return (
     <>
-      <div className="bq-date-field-box"
+      <div className="bq-date-field-trigger"
         onClick={() => setOpen(true)}
       >
         <div className="bq-label">DATE</div>
         <div className="bq-flex bq-items-baseline bq-gap-2">
-          <span className="bq-date-field-text">{dateLabel(value)}</span>
+          <span className="bq-date-field-value">{dateLabel(value)}</span>
           <span className="bq-date-field-meta">TAP TO CHANGE</span>
         </div>
       </div>
@@ -34,7 +34,7 @@ export function DateField({ value, min, max, onChange }: DateFieldProps) {
       <Sheet open={open} onClose={() => setOpen(false)}>
         <div className="bq-label">DATE</div>
         <div className="bq-title">{monthLabel(month)}</div>
-        <div className="bq-date-field-grid">
+        <div className="bq-date-field-days">
           {DOW.map((d, i) => (
             <div className="bq-date-field-label" key={i}>
               {d}
@@ -46,7 +46,7 @@ export function DateField({ value, min, max, onChange }: DateFieldProps) {
             const disabled = (min && iso < min) || (max && iso > max);
             const on = iso === value;
             return (
-              <button className="bq-date-field-btn"
+              <button className="bq-date-field-day"
                 key={iso}
                 disabled={!!disabled}
                 onClick={() => {

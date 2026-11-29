@@ -1,21 +1,21 @@
 /* Styles for BarChart.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-bar-chart-part {
+.bq-bar-chart-svg {
   display: block;
   overflow: visible;
 }
 
-.bq-bar-chart-text {
+.bq-bar-chart-y-tick {
   font: 500 var(--text-caption-2-size) var(--font-family-body);
   fill: var(--color-text-tertiary-default);
 }
 
-.bq-bar-chart-text-2 {
+.bq-bar-chart-x-label {
   font: 500 var(--text-caption-1-size) var(--font-family-body);
   fill: var(--color-text-secondary-default);
 }
 
-.bq-bar-chart-text-3 {
+.bq-bar-chart-legend-item {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -23,7 +23,7 @@
   color: var(--color-text-secondary-default);
 }
 
-.bq-bar-chart-box {
+.bq-bar-chart-legend-swatch {
   width: 10px;
   height: 10px;
   border-radius: var(--radius-full);
@@ -42,6 +42,6 @@
   pointer-events: none;
 }
 
-.bq-bar-chart-part-2 {
+.bq-bar-chart-tip-title {
   font-weight: 800;
 }

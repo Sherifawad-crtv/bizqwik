@@ -1,13 +1,13 @@
 /* Styles for Stepper.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-stepper-box {
+.bq-stepper-root {
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
   border-radius: var(--radius-item);
   padding: var(--space-3) var(--space-4);
 }
 
-.bq-stepper-btn {
+.bq-stepper-minus {
   width: var(--size-control);
   height: var(--size-control);
   border-radius: var(--radius-full);
@@ -26,7 +26,7 @@
   letter-spacing: -.03em;
 }
 
-.bq-stepper-btn-2 {
+.bq-stepper-plus {
   width: var(--size-control);
   height: var(--size-control);
   border-radius: var(--radius-full);

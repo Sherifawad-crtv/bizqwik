@@ -65,11 +65,11 @@ export function BarChart({ data, aLabel, bLabel, ariaLabel }: { data: BarDatum[]
 
   return (
     <div className="bq-w-full bq-relative" ref={ref}>
-      <svg className="bq-bar-chart-part" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel}>
+      <svg className="bq-bar-chart-svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaLabel}>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={padL} y1={y(t)} x2={W} y2={y(t)} stroke="var(--color-border-primary-default)" strokeWidth={1} />
-            <text className="bq-bar-chart-text" x={0} y={y(t) + 4}>
+            <text className="bq-bar-chart-y-tick" x={0} y={y(t) + 4}>
               {short(t)}
             </text>
           </g>
@@ -100,7 +100,7 @@ export function BarChart({ data, aLabel, bLabel, ariaLabel }: { data: BarDatum[]
                   {aVal > 0.5 && bar(x, aVal, LIGHT, "a")}
                 </>
               )}
-              <text className="bq-bar-chart-text-2" x={padL + i * slot + slot / 2} y={H - 8} textAnchor="middle">
+              <text className="bq-bar-chart-x-label" x={padL + i * slot + slot / 2} y={H - 8} textAnchor="middle">
                 {d.label}
               </text>
             </g>
@@ -109,8 +109,8 @@ export function BarChart({ data, aLabel, bLabel, ariaLabel }: { data: BarDatum[]
       </svg>
       <div className="bq-flex bq-gap-4 bq-mt-1">
         {[[aLabel, LIGHT], ...(bLabel ? [[bLabel, DEEP]] : [])].map(([label, color]) => (
-          <span className="bq-bar-chart-text-3" key={label}>
-            <i className="bq-bar-chart-box" style={{ background: color }} />
+          <span className="bq-bar-chart-legend-item" key={label}>
+            <i className="bq-bar-chart-legend-swatch" style={{ background: color }} />
             {label}
           </span>
         ))}
@@ -120,7 +120,7 @@ export function BarChart({ data, aLabel, bLabel, ariaLabel }: { data: BarDatum[]
           key={pick}
           style={{ animation: `bqFade ${QUICK_MS}ms ${EASE} both`, left: Math.min(Math.max(padL + (pick + 0.5) * slot - 80, 0), W - 160) }}
         >
-          <div className="bq-bar-chart-part-2">{data[pick].tip.title}</div>
+          <div className="bq-bar-chart-tip-title">{data[pick].tip.title}</div>
           {data[pick].tip.lines.map((l) => (
             <div key={l}>{l}</div>
           ))}

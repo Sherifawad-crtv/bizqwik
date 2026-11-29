@@ -1,6 +1,6 @@
 /* Styles for EmptyState.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-empty-state-stack {
+.bq-empty-state-root {
   border: 0;
   border-radius: var(--radius-card);
   display: flex;
@@ -10,7 +10,7 @@
   gap: var(--space-1-5);
 }
 
-.bq-empty-state-row {
+.bq-empty-state-icon {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-chip);
@@ -27,7 +27,7 @@
   color: var(--color-text-primary-default);
 }
 
-.bq-empty-state-text {
+.bq-empty-state-body {
   font: 500 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-secondary-default);
   max-width: 340px;

@@ -1,6 +1,6 @@
 /* Styles for Segmented.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-segmented-row {
+.bq-segmented-track {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -15,7 +15,7 @@
   overscroll-behavior-x: contain;
 }
 
-.bq-segmented-btn {
+.bq-segmented-option {
   border: 0;
   cursor: pointer;
   flex: none;

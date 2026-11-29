@@ -39,7 +39,7 @@ export function SelectField({ label, value, options, onChange, placeholder, disa
 
   return (
     <>
-      <button className="bq-form-field-select-field-btn"
+      <button className="bq-form-field-select-field-trigger"
         type="button"
         onClick={() => setOpen(true)}
         disabled={disabled}
@@ -47,7 +47,7 @@ export function SelectField({ label, value, options, onChange, placeholder, disa
       >
         <span className="bq-label">{label}</span>
         <div className="bq-flex bq-items-center bq-gap-2">
-          <span className="bq-form-field-select-field-text" style={{ color: selected ? "var(--color-text-primary-default)" : "var(--color-text-tertiary-default)" }}>
+          <span className="bq-form-field-select-field-value" style={{ color: selected ? "var(--color-text-primary-default)" : "var(--color-text-tertiary-default)" }}>
             {selected?.label ?? (options.length === 0 ? (empty?.title ?? "Nothing to choose yet") : (placeholder ?? "Select…"))}
           </span>
           <span className="bq-ml-auto bq-fg-tertiary bq-flex">
@@ -72,7 +72,7 @@ export function SelectField({ label, value, options, onChange, placeholder, disa
           {options.map((o) => {
             const on = o.value === value;
             return (
-              <button className="bq-form-field-select-field-btn-2"
+              <button className="bq-form-field-select-field-option"
                 key={o.value}
                 type="button"
                 onClick={() => {

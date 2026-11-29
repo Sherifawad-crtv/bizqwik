@@ -1,6 +1,6 @@
 /* Styles for DateField.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-date-field-box {
+.bq-date-field-trigger {
   position: relative;
   width: 100%;
   text-align: left;
@@ -11,7 +11,7 @@
   cursor: pointer;
 }
 
-.bq-date-field-text {
+.bq-date-field-value {
   font: 600 var(--text-callout-size) var(--font-family-body);
   color: var(--color-text-primary-default);
 }
@@ -22,7 +22,7 @@
   color: var(--color-text-tertiary-default);
 }
 
-.bq-date-field-grid {
+.bq-date-field-days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: var(--space-1-5);
@@ -37,7 +37,7 @@
   padding: var(--space-1) 0;
 }
 
-.bq-date-field-btn {
+.bq-date-field-day {
   aspect-ratio: 1;
   border: 0;
   border-radius: var(--radius-item);

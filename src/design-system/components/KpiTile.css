@@ -9,7 +9,7 @@
   white-space: nowrap;
 }
 
-.bq-kpi-tile-row {
+.bq-kpi-tile-icon {
   width: 28px;
   height: 28px;
   flex: none;
@@ -28,7 +28,7 @@
   margin-top: var(--space-2);
 }
 
-.bq-kpi-tile-part {
+.bq-kpi-tile-value {
   margin-top: var(--space-0-5);
   overflow-wrap: anywhere;
 }

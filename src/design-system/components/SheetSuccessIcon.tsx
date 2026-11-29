@@ -10,8 +10,8 @@ const CHECK_LEN = 42; // length of the two-segment check path
  * the destructive/non-destructive distinction clear. */
 export function SheetSuccessIcon({ label, iconIn }: { label: string; iconIn: boolean }) {
   return (
-    <div className="bq-sheet-success-icon-stack" data-sheet-clean>
-      <div className="bq-sheet-success-icon-row"
+    <div className="bq-sheet-success-icon-root" data-sheet-clean>
+      <div className="bq-sheet-success-icon-circle"
         aria-hidden
         style={{ transform: iconIn ? "scale(1)" : "scale(0.7)", opacity: iconIn ? 1 : 0, transition: `${tr("transform", SCREEN_MS, SPRING)}, ${tr("opacity", QUICK_MS)}` }}
       >

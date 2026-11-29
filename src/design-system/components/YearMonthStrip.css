@@ -1,6 +1,6 @@
 /* Styles for YearMonthStrip.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-year-month-strip-row {
+.bq-year-month-strip-track {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -16,7 +16,7 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-year-month-strip-btn {
+.bq-year-month-strip-month {
   border: 0;
   flex: none;
   position: relative;
@@ -31,7 +31,7 @@
   gap: var(--space-1);
 }
 
-.bq-year-month-strip-box {
+.bq-year-month-strip-dot {
   width: 4px;
   height: 4px;
   border-radius: var(--radius-full);

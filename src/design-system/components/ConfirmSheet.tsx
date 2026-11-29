@@ -48,7 +48,7 @@ export function ConfirmSheet({ open, onClose, kicker, title, sub, confirmLabel, 
           <div className="bq-confirm-sheet-title">{title}</div>
           {sub && <div className="bq-confirm-sheet-meta">{sub}</div>}
           {error && (
-            <div className="bq-rise bq-confirm-sheet-text">
+            <div className="bq-rise bq-confirm-sheet-error">
               {error}
             </div>
           )}

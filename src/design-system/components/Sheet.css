@@ -1,6 +1,6 @@
 /* Styles for Sheet.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-sheet-row {
+.bq-sheet-discard-overlay {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -9,7 +9,7 @@
   justify-content: center;
 }
 
-.bq-sheet-size {
+.bq-sheet-discard-card {
   width: 100%;
   max-width: var(--size-column);
 }
@@ -20,21 +20,21 @@
   margin: var(--space-1) 0 var(--space-4);
 }
 
-.bq-sheet-layer {
+.bq-sheet-bottom-root {
   position: fixed;
   inset: 0;
   z-index: 200;
   outline: none;
 }
 
-.bq-sheet-layer-2 {
+.bq-sheet-backdrop {
   position: absolute;
   inset: 0;
   background: var(--color-bg-overlay-default);
   touch-action: none;
 }
 
-.bq-sheet-stack {
+.bq-sheet-panel {
   position: absolute;
   left: calc(8px + var(--safe-left));
   right: calc(8px + var(--safe-right));
@@ -45,7 +45,7 @@
   touch-action: none;
 }
 
-.bq-sheet-stack-2 {
+.bq-sheet-panel-inner {
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -56,14 +56,14 @@
   padding: var(--space-2) var(--space-5) var(--space-5);
 }
 
-.bq-sheet-part {
+.bq-sheet-grabber {
   padding: var(--space-2) 0 var(--space-4);
   cursor: grab;
   touch-action: none;
   flex: none;
 }
 
-.bq-sheet-box {
+.bq-sheet-grabber-bar {
   width: 44px;
   height: 5px;
   border-radius: var(--radius-full);
@@ -71,12 +71,12 @@
   margin: 0 auto;
 }
 
-.bq-sheet-part-2 {
+.bq-sheet-scroll {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
-.bq-sheet-row-2 {
+.bq-sheet-dialog-root {
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -87,7 +87,7 @@
   outline: none;
 }
 
-.bq-sheet-part-3 {
+.bq-sheet-dialog-panel {
   max-height: 88vh;
   overflow-y: auto;
   padding: var(--space-6);

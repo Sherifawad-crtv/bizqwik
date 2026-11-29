@@ -1,13 +1,13 @@
 /* Styles for Spinner.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-spinner-inline-spinner-row {
+.bq-spinner-inline-spinner-center {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 40svh;
 }
 
-.bq-spinner-inline-spinner-box {
+.bq-spinner-inline-spinner-ring {
   width: 28px;
   height: 28px;
   border-radius: var(--radius-full);
@@ -16,18 +16,18 @@
   animation: bqSpin .7s linear infinite;
 }
 
-.bq-spinner-block-box {
+.bq-spinner-block-shape {
   background: var(--color-border-primary-default);
 }
 
-.bq-spinner-stack {
+.bq-spinner-skeleton {
   padding: var(--space-2) var(--space-4) var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
 
-.bq-spinner-row {
+.bq-spinner-skeleton-row {
   display: flex;
   align-items: center;
   gap: var(--space-4);

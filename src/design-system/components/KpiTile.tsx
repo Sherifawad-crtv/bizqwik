@@ -21,13 +21,13 @@ export function KpiTile({ label, value, sub, icon, delta }: { label: string; val
   return (
     <div className="bq-card bq-card--sm bq-min-w-0">
       <div className="bq-flex bq-items-center bq-gap-2">
-        <span className="bq-kpi-tile-row">
+        <span className="bq-kpi-tile-icon">
           <Icon name={icon} size={16} />
         </span>
         <span className="bq-ml-auto">{delta}</span>
       </div>
       <div className="bq-kpi-tile-label">{label}</div>
-      <div className="tabular bq-stat-md bq-kpi-tile-part">{value}</div>
+      <div className="tabular bq-stat-md bq-kpi-tile-value">{value}</div>
       {sub && <div className="bq-kpi-tile-meta">{sub}</div>}
     </div>
   );

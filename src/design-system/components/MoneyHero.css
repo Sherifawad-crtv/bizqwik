@@ -1,11 +1,11 @@
 /* Styles for MoneyHero.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-money-hero-spacing {
+.bq-money-hero-card {
   padding: var(--space-5) var(--space-5) var(--space-4);
   margin-bottom: var(--space-4);
 }
 
-.bq-money-hero-spacing-2 {
+.bq-money-hero-value {
   margin: var(--space-1-5) 0 var(--space-2);
 }
 
@@ -14,7 +14,7 @@
   color: var(--color-text-secondary-default);
 }
 
-.bq-money-hero-grid {
+.bq-money-hero-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
   gap: var(--space-4);

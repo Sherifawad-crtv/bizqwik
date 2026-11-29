@@ -21,7 +21,7 @@ export function YearMonthStrip({ months, value, onChange, currentMonth }: { mont
   }, []);
 
   return (
-    <div className="bq-year-month-strip-row"
+    <div className="bq-year-month-strip-track"
       ref={trackRef}
     >
       {thumb}
@@ -34,7 +34,7 @@ export function YearMonthStrip({ months, value, onChange, currentMonth }: { mont
             key={m}
             ref={on ? selectedRef : undefined}
             data-thumb-on={on ? "" : undefined}
-            className="bq-still bq-year-month-strip-btn"
+            className="bq-still bq-year-month-strip-month"
             onClick={() => {
               if (future) return;
               setShown(m);
@@ -45,7 +45,7 @@ export function YearMonthStrip({ months, value, onChange, currentMonth }: { mont
           >
             {monthAbbr(m)}
             {isNow && (
-              <i className="bq-year-month-strip-box" style={{ background: on ? "var(--color-bg-fill-primary-default)" : "var(--color-text-tertiary-default)" }} />
+              <i className="bq-year-month-strip-dot" style={{ background: on ? "var(--color-bg-fill-primary-default)" : "var(--color-text-tertiary-default)" }} />
             )}
           </button>
         );

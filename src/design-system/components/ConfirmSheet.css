@@ -12,7 +12,7 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-confirm-sheet-text {
+.bq-confirm-sheet-error {
   margin-bottom: var(--space-3);
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-danger-default);

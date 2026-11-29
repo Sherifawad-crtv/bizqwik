@@ -43,7 +43,7 @@ function Wheel({ items, index, onIndex, label }: { items: string[]; index: numbe
   };
 
   return (
-    <div className="bq-time-wheel-field-wheel-part"
+    <div className="bq-time-wheel-field-wheel-list"
       ref={ref}
       role="listbox"
       aria-label={label}
@@ -53,7 +53,7 @@ function Wheel({ items, index, onIndex, label }: { items: string[]; index: numbe
       style={{ height: ITEM_H * VISIBLE, paddingTop: ITEM_H * 2, paddingBottom: ITEM_H * 2 }}
     >
       {items.map((it, i) => (
-        <div className="bq-time-wheel-field-wheel-row"
+        <div className="bq-time-wheel-field-wheel-item"
           key={it}
           role="option"
           aria-selected={i === index}
@@ -79,14 +79,14 @@ export function TimeWheelField({ label, value, onChange }: { label: string; valu
 
   return (
     <>
-      <button className="bq-time-wheel-field-btn"
+      <button className="bq-time-wheel-field-trigger"
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`${label}: ${timeLabel(value)}`}
       >
         <span className="bq-label">{label}</span>
         <div className="bq-flex bq-items-center bq-gap-2">
-          <span className="bq-time-wheel-field-text">{timeLabel(value)}</span>
+          <span className="bq-time-wheel-field-value">{timeLabel(value)}</span>
           <span className="bq-ml-auto bq-fg-tertiary bq-flex">
             <Icon name="chevron-down" size={15} />
           </span>
@@ -98,7 +98,7 @@ export function TimeWheelField({ label, value, onChange }: { label: string; valu
         <div className="bq-time-wheel-field-title">{timeLabel(join(draft.h, draft.m, draft.pm))}</div>
         <div className="bq-relative bq-flex bq-gap-1">
           {/* selection band behind the middle row */}
-          <div className="bq-time-wheel-field-layer" aria-hidden style={{ top: ITEM_H * 2, height: ITEM_H }} />
+          <div className="bq-time-wheel-field-band" aria-hidden style={{ top: ITEM_H * 2, height: ITEM_H }} />
           <Wheel label="Hour" items={HOURS} index={draft.h - 1} onIndex={(i) => setDraft((d) => ({ ...d, h: i + 1 }))} />
           <Wheel label="Minute" items={MINUTES} index={draft.m / 5} onIndex={(i) => setDraft((d) => ({ ...d, m: i * 5 }))} />
           <Wheel label="AM/PM" items={PERIODS} index={draft.pm ? 1 : 0} onIndex={(i) => setDraft((d) => ({ ...d, pm: i === 1 }))} />

@@ -221,14 +221,14 @@ export function Sheet({ open, onClose, children, width = 460 }: SheetProps) {
   };
 
   const discardPrompt = asking && (
-    <div className="bq-sheet-row"
+    <div className="bq-sheet-discard-overlay"
       onClick={(e) => {
         e.stopPropagation();
         setAsking(false);
       }}
       style={{ alignItems: isMobile ? "flex-end" : "center", padding: isMobile ? "0 8px calc(8px + var(--safe-bottom))" : 0, animation: `bqFade ${QUICK_MS}ms ${EASE}` }}
     >
-      <div role="alertdialog" aria-modal="true" aria-label="Discard changes?" onClick={stop} className="bq-card bq-card--md bq-sheet-size" style={{ animation: `bqRise ${STANDARD_MS}ms ${EASE}` }}>
+      <div role="alertdialog" aria-modal="true" aria-label="Discard changes?" onClick={stop} className="bq-card bq-card--md bq-sheet-discard-card" style={{ animation: `bqRise ${STANDARD_MS}ms ${EASE}` }}>
         <div className="bq-stat-sm">Discard changes?</div>
         <div className="bq-sheet-meta">What you've entered here won't be saved.</div>
         <Button variant="danger" fullWidth onClick={() => { dirty.current = false; setAsking(false); onClose(); }}>
@@ -253,16 +253,16 @@ export function Sheet({ open, onClose, children, width = 460 }: SheetProps) {
     const backdropTransition = dragging || phase === "opening" ? "none" : `opacity ${phase === "closing" ? SHEET_OUT_MS : SHEET_IN_MS}ms ${EASE}`;
 
     return createPortal(
-      <div className="bq-sheet-layer" ref={rootRef} tabIndex={-1} role="dialog" aria-modal="true" onClick={requestDismiss} onInput={noteTyping}>
-        <div className="bq-sheet-layer-2" data-testid="sheet-backdrop" aria-hidden style={{ opacity: backdropOpacity, transition: backdropTransition }} />
-        <div className="bq-sheet-stack"
+      <div className="bq-sheet-bottom-root" ref={rootRef} tabIndex={-1} role="dialog" aria-modal="true" onClick={requestDismiss} onInput={noteTyping}>
+        <div className="bq-sheet-backdrop" data-testid="sheet-backdrop" aria-hidden style={{ opacity: backdropOpacity, transition: backdropTransition }} />
+        <div className="bq-sheet-panel"
           ref={panelRef}
           onClick={stop}
           style={{ transform, transition, opacity: panelOpacity }}
         >
-          <div className="bq-sheet-stack-2"
+          <div className="bq-sheet-panel-inner"
           >
-            <div className="bq-sheet-part"
+            <div className="bq-sheet-grabber"
               data-testid="sheet-grabber"
               onPointerDown={(e) => {
                 (e.currentTarget as Element).setPointerCapture(e.pointerId);
@@ -272,9 +272,9 @@ export function Sheet({ open, onClose, children, width = 460 }: SheetProps) {
               onPointerUp={endDrag}
               onPointerCancel={endDrag}
             >
-              <div className="bq-sheet-box" />
+              <div className="bq-sheet-grabber-bar" />
             </div>
-            <div className="bq-sheet-part-2" ref={scrollRef} data-scroll>
+            <div className="bq-sheet-scroll" ref={scrollRef} data-scroll>
               {children}
             </div>
           </div>
@@ -286,7 +286,7 @@ export function Sheet({ open, onClose, children, width = 460 }: SheetProps) {
   }
 
   return createPortal(
-    <div className="bq-sheet-row-2"
+    <div className="bq-sheet-dialog-root"
       ref={rootRef}
       tabIndex={-1}
       role="dialog"
@@ -297,7 +297,7 @@ export function Sheet({ open, onClose, children, width = 460 }: SheetProps) {
     >
       <div
         onClick={stop}
-        className="bq-card bq-sheet-part-3" style={{ width: `min(${width}px, 90vw)`, animation: reduced ? `bqFade ${STANDARD_MS}ms ${EASE}` : `bqPop ${STANDARD_MS}ms ${SPRING}` }}
+        className="bq-card bq-sheet-dialog-panel" style={{ width: `min(${width}px, 90vw)`, animation: reduced ? `bqFade ${STANDARD_MS}ms ${EASE}` : `bqPop ${STANDARD_MS}ms ${SPRING}` }}
       >
         {children}
       </div>

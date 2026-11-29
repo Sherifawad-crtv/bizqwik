@@ -17,7 +17,7 @@
   .bq-li[data-state="in"] { animation-name: bqFade; }
 }
 
-.bq-motion-list-size {
+.bq-motion-list-item-inner {
   min-height: 0;
   overflow: hidden;
 }

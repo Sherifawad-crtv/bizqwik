@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
  * action on the right (a "see all" link, an add button). */
 export function SectionHeader({ children, count, right, rise }: { children: ReactNode; count?: number | string; right?: ReactNode; rise?: boolean }) {
   return (
-    <div className="bq-section-header-row">
+    <div className="bq-section-header-bar">
       <span className="bq-h2">{children}</span>
       {count !== undefined && <span className={rise ? "bq-meta bq-rise" : "bq-meta"}>{count}</span>}
       {right && <div className="bq-ml-auto">{right}</div>}

@@ -1,13 +1,13 @@
 /* Styles for SheetSuccessIcon.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-sheet-success-icon-stack {
+.bq-sheet-success-icon-root {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: var(--space-6) var(--space-1) var(--space-2);
 }
 
-.bq-sheet-success-icon-row {
+.bq-sheet-success-icon-circle {
   width: 84px;
   height: 84px;
   border-radius: var(--radius-full);

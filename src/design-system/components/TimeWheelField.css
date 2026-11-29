@@ -1,6 +1,6 @@
 /* Styles for TimeWheelField.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-time-wheel-field-wheel-part {
+.bq-time-wheel-field-wheel-list {
   flex: 1;
   overflow-y: auto;
   scroll-snap-type: y mandatory;
@@ -13,7 +13,7 @@
   mask-image: linear-gradient(to bottom, transparent, var(--color-mask-default) 30%, var(--color-mask-default) 70%, transparent);
 }
 
-.bq-time-wheel-field-wheel-row {
+.bq-time-wheel-field-wheel-item {
   scroll-snap-align: center;
   display: flex;
   align-items: center;
@@ -22,7 +22,7 @@
   user-select: none;
 }
 
-.bq-time-wheel-field-btn {
+.bq-time-wheel-field-trigger {
   display: block;
   width: 100%;
   text-align: left;
@@ -33,7 +33,7 @@
   cursor: pointer;
 }
 
-.bq-time-wheel-field-text {
+.bq-time-wheel-field-value {
   font: 600 var(--text-callout-size) var(--font-family-body);
   color: var(--color-text-primary-default);
 }
@@ -44,7 +44,7 @@
   margin: var(--space-1) 0 var(--space-3);
 }
 
-.bq-time-wheel-field-layer {
+.bq-time-wheel-field-band {
   position: absolute;
   left: 0;
   right: 0;

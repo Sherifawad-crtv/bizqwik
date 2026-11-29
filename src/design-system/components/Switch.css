@@ -1,6 +1,6 @@
 /* Styles for Switch.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-switch-visual-box {
+.bq-switch-visual-track {
   flex: none;
   display: block;
   position: relative;
@@ -9,7 +9,7 @@
   border-radius: var(--radius-full);
 }
 
-.bq-switch-visual-layer {
+.bq-switch-visual-knob {
   position: absolute;
   top: 2px;
   left: 2px;

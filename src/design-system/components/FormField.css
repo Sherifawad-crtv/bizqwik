@@ -19,7 +19,7 @@
   padding: var(--space-0-5) 0 0;
 }
 
-.bq-form-field-select-field-btn {
+.bq-form-field-select-field-trigger {
   display: block;
   width: 100%;
   text-align: left;
@@ -29,11 +29,11 @@
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-form-field-select-field-text {
+.bq-form-field-select-field-value {
   font: 600 var(--text-callout-size) var(--font-family-body);
 }
 
-.bq-form-field-select-field-btn-2 {
+.bq-form-field-select-field-option {
   display: flex;
   align-items: center;
   gap: var(--space-2);

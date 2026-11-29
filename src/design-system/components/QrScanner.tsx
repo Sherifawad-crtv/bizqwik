@@ -140,34 +140,34 @@ export function QrScanner({ title, hint, onClose, onScan }: { title: string; hin
   };
 
   return createPortal(
-    <div className="bq-qr-scanner-stack"
+    <div className="bq-qr-scanner-screen"
       role="dialog"
       aria-label={title}
     >
-      <div className="bq-qr-scanner-row">
+      <div className="bq-qr-scanner-header">
         <div className="bq-grow">
           <div className="bq-qr-scanner-title">{title}</div>
           <div className="bq-qr-scanner-meta">{hint}</div>
         </div>
-        <button className="bq-hit bq-qr-scanner-btn"
+        <button className="bq-hit bq-qr-scanner-close"
           onClick={onClose}
           aria-label="Close scanner"
         >
           <Icon name="close" size={20} />
         </button>
       </div>
-      <div className="bq-qr-scanner-row-2">
-        <div className="bq-qr-scanner-size">
-          <div id={REGION_ID} className="bq-qr-region bq-qr-scanner-box">
+      <div className="bq-qr-scanner-body">
+        <div className="bq-qr-scanner-frame">
+          <div id={REGION_ID} className="bq-qr-region bq-qr-scanner-region">
             <video ref={videoRef} playsInline muted autoPlay />
           </div>
           {!error && !stalled && (
-            <div className="bq-qr-scanner-layer" aria-hidden />
+            <div className="bq-qr-scanner-aim" aria-hidden />
           )}
           {!error && !stalled && wide && (
-            <div className="bq-qr-scanner-row-3" role="group" aria-label="Camera lens">
+            <div className="bq-qr-scanner-lenses" role="group" aria-label="Camera lens">
               {(["0.5", "1"] as Lens[]).map((l) => (
-                <button className="bq-qr-scanner-btn-2"
+                <button className="bq-qr-scanner-lens"
                   key={l}
                   onClick={() => chooseLens(l)}
                   aria-pressed={lens === l}
@@ -180,15 +180,15 @@ export function QrScanner({ title, hint, onClose, onScan }: { title: string; hin
             </div>
           )}
           {!error && stalled && (
-            <div className="bq-qr-scanner-row-4">
+            <div className="bq-qr-scanner-tap-start">
               <Button onClick={startFromTap}>Tap to start the camera</Button>
             </div>
           )}
         </div>
       </div>
       {error && (
-        <div className="bq-qr-scanner-box-2">
-          <div className="bq-qr-scanner-text">{error}</div>
+        <div className="bq-qr-scanner-error-box">
+          <div className="bq-qr-scanner-error">{error}</div>
           <Button fullWidth onClick={() => { setError(null); setAttempt((n) => n + 1); }}>Try again</Button>
         </div>
       )}

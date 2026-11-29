@@ -30,14 +30,14 @@ export function Segmented<T extends string>({
   // Sideways scrolling only (for long option lists): with overflow-x set, CSS
   // would otherwise let the bigger invisible tap areas scroll it up and down.
   return (
-    <div className="bq-segmented-row" ref={ref}>
+    <div className="bq-segmented-track" ref={ref}>
       {thumb}
       {options.map((o) => {
         const on = o.value === shown;
         return (
           <button
             key={o.value}
-            className="bq-hit bq-still bq-segmented-btn"
+            className="bq-hit bq-still bq-segmented-option"
             data-thumb-on={on ? "" : undefined}
             onClick={() => pick(o.value)}
             aria-pressed={on}

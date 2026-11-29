@@ -5,15 +5,15 @@ import { STANDARD_MS } from "../motion/motion";
  * the shape of the screen instead. */
 export function InlineSpinner() {
   return (
-    <div className="bq-spinner-inline-spinner-row">
-      <div className="bq-spinner-inline-spinner-box"
+    <div className="bq-spinner-inline-spinner-center">
+      <div className="bq-spinner-inline-spinner-ring"
       />
     </div>
   );
 }
 
 const block = (w: string | number, h: number, r = 999) => (
-  <div className="bq-skel bq-spinner-block-box" style={{ width: w, height: h, borderRadius: r }} />
+  <div className="bq-skel bq-spinner-block-shape" style={{ width: w, height: h, borderRadius: r }} />
 );
 
 /** What a whole screen shows while its data loads: the shape of a list, so the
@@ -34,10 +34,10 @@ export function Spinner() {
     };
   }, []);
   return (
-    <div className="bq-spinner-stack" ref={ref} role="status" aria-label="Loading" aria-busy="true" data-testid="skeleton">
+    <div className="bq-spinner-skeleton" ref={ref} role="status" aria-label="Loading" aria-busy="true" data-testid="skeleton">
       {block("42%", 22, 999)}
       {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} className="bq-card bq-spinner-row">
+        <div key={i} className="bq-card bq-spinner-skeleton-row">
           {block(44, 44, 999)}
           <div className="bq-flex-1 bq-flex bq-col bq-gap-2">
             {block(i % 2 ? "55%" : "70%", 14, 999)}

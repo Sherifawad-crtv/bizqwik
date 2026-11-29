@@ -1,6 +1,6 @@
 /* Styles for SectionHeader.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-section-header-row {
+.bq-section-header-bar {
   display: flex;
   align-items: center;
   gap: var(--space-2);

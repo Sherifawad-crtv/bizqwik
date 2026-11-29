@@ -11,9 +11,9 @@ export function MoneyHero({ label, value, stats }: { label: string; value: React
 
   if (isMobile) {
     return (
-      <div className="bq-card bq-money-hero-spacing">
+      <div className="bq-card bq-money-hero-card">
         <div className="bq-label">{label}</div>
-        <div className="tabular bq-stat-xl bq-money-hero-spacing-2">{value}</div>
+        <div className="tabular bq-stat-xl bq-money-hero-value">{value}</div>
         <div className="bq-flex bq-gap-4 bq-wrap">
           {stats.map((s) => (
             <div key={s.k}>
@@ -27,7 +27,7 @@ export function MoneyHero({ label, value, stats }: { label: string; value: React
   }
 
   return (
-    <div className="bq-money-hero-grid">
+    <div className="bq-money-hero-tiles">
       <div className="bq-card bq-card--md">
         <div className="bq-label">{label}</div>
         <div className="tabular bq-stat-xl bq-mt-1-5">{value}</div>

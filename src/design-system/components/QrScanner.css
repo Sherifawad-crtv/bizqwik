@@ -7,7 +7,7 @@
   object-fit: cover;
 }
 
-.bq-qr-scanner-stack {
+.bq-qr-scanner-screen {
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -17,7 +17,7 @@
   color: var(--color-text-on-media-default);
 }
 
-.bq-qr-scanner-row {
+.bq-qr-scanner-header {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
@@ -34,7 +34,7 @@
   margin-top: var(--space-1);
 }
 
-.bq-qr-scanner-btn {
+.bq-qr-scanner-close {
   width: 40px;
   height: 40px;
   flex: none;
@@ -48,7 +48,7 @@
   cursor: pointer;
 }
 
-.bq-qr-scanner-row-2 {
+.bq-qr-scanner-body {
   flex: 1;
   display: flex;
   align-items: center;
@@ -56,13 +56,13 @@
   padding: var(--space-4);
 }
 
-.bq-qr-scanner-size {
+.bq-qr-scanner-frame {
   position: relative;
   width: 100%;
   max-width: var(--size-column);
 }
 
-.bq-qr-scanner-box {
+.bq-qr-scanner-region {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -71,7 +71,7 @@
   background: var(--color-bg-media-secondary);
 }
 
-.bq-qr-scanner-layer {
+.bq-qr-scanner-aim {
   position: absolute;
   inset: 14%;
   border: 3px solid var(--color-bg-fill-primary-default);
@@ -79,7 +79,7 @@
   pointer-events: none;
 }
 
-.bq-qr-scanner-row-3 {
+.bq-qr-scanner-lenses {
   position: absolute;
   left: 50%;
   top: calc(100% + 16px);
@@ -91,7 +91,7 @@
   background: var(--color-bg-fill-on-media-secondary);
 }
 
-.bq-qr-scanner-btn-2 {
+.bq-qr-scanner-lens {
   min-width: var(--size-touch);
   height: var(--size-control-sm);
   padding: 0 var(--space-2);
@@ -101,7 +101,7 @@
   font: 700 var(--text-footnote-size) var(--font-family-mono);
 }
 
-.bq-qr-scanner-row-4 {
+.bq-qr-scanner-tap-start {
   position: absolute;
   inset: 0;
   display: flex;
@@ -110,7 +110,7 @@
   padding: var(--space-6);
 }
 
-.bq-qr-scanner-box-2 {
+.bq-qr-scanner-error-box {
   margin: 0 var(--space-4) calc(env(safe-area-inset-bottom) + var(--space-4));
   background: var(--color-bg-surface-primary-default);
   color: var(--color-text-primary-default);
@@ -118,7 +118,7 @@
   padding: var(--space-4);
 }
 
-.bq-qr-scanner-text {
+.bq-qr-scanner-error {
   font: 600 var(--text-subheadline-size)/1.5 var(--font-family-body);
   margin-bottom: var(--space-3);
 }
