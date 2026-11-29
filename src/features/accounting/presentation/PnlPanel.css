@@ -1,6 +1,6 @@
 /* Styles for PnlPanel.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-accounting-pnl-panel-row {
+.bq-accounting-pnl-panel-unsettled-notice {
   display: flex;
   gap: var(--space-2);
   align-items: flex-start;
@@ -10,44 +10,44 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-accounting-pnl-panel-row-2 {
+.bq-accounting-pnl-panel-unsettled-icon {
   color: var(--color-text-status-logging-default);
   display: flex;
   flex: none;
   margin-top: 0;
 }
 
-.bq-accounting-pnl-panel-text {
+.bq-accounting-pnl-panel-unsettled-text {
   font: 500 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-logging-default);
 }
 
-.bq-accounting-pnl-panel-spacing {
+.bq-accounting-pnl-panel-revenue-card {
   padding: var(--space-5) var(--space-5) var(--space-4);
   margin-bottom: var(--space-2);
 }
 
-.bq-accounting-pnl-panel-title {
+.bq-accounting-pnl-panel-revenue-value {
   font: 800 var(--text-stat-hero-size)/1 var(--font-family-body);
   letter-spacing: -.03em;
   margin: var(--space-2) 0 0;
   overflow-wrap: anywhere;
 }
 
-.bq-accounting-pnl-panel-meta {
+.bq-accounting-pnl-panel-refunds-line {
   font: 400 var(--text-caption-1-size)/1.4 var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-2);
 }
 
-.bq-accounting-pnl-panel-grid {
+.bq-accounting-pnl-panel-kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
   gap: var(--space-2);
   margin-bottom: var(--space-4);
 }
 
-.bq-accounting-pnl-panel-btn {
+.bq-accounting-pnl-panel-line {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -58,15 +58,15 @@
   text-align: left;
 }
 
-.bq-accounting-pnl-panel-text-2 {
+.bq-accounting-pnl-panel-line-label {
   font: 600 var(--text-subheadline-size) var(--font-family-body);
 }
 
-.bq-accounting-pnl-panel-meta-2 {
+.bq-accounting-pnl-panel-payouts-note {
   font: 400 var(--text-caption-2-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
 }
 
-.bq-accounting-pnl-panel-title-2 {
+.bq-accounting-pnl-panel-line-amount {
   font: 800 var(--text-subheadline-size) var(--font-family-body);
 }

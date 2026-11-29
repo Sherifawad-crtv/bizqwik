@@ -1,6 +1,6 @@
 /* Styles for ExpenseSheet.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-accounting-expense-sheet-label {
+.bq-accounting-expense-sheet-amount-field {
   display: block;
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
@@ -8,7 +8,7 @@
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-accounting-expense-sheet-input {
+.bq-accounting-expense-sheet-amount-input {
   display: block;
   width: 100%;
   border: 0;
@@ -19,11 +19,11 @@
   padding: var(--space-0-5) 0 0;
 }
 
-.bq-accounting-expense-sheet-input-2 {
+.bq-accounting-expense-sheet-receipt-input {
   display: none;
 }
 
-.bq-accounting-expense-sheet-btn {
+.bq-accounting-expense-sheet-receipt-btn {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -36,11 +36,11 @@
   cursor: pointer;
 }
 
-.bq-accounting-expense-sheet-text {
+.bq-accounting-expense-sheet-receipt-label {
   font: 600 var(--text-subheadline-size) var(--font-family-body);
 }
 
-.bq-accounting-expense-sheet-btn-2 {
+.bq-accounting-expense-sheet-repeat-toggle {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -54,18 +54,18 @@
   color: var(--color-text-primary-default);
 }
 
-.bq-accounting-expense-sheet-text-2 {
+.bq-accounting-expense-sheet-repeat-label {
   flex: 1;
   font: 600 var(--text-subheadline-size) var(--font-family-body);
 }
 
-.bq-accounting-expense-sheet-categories-sheet-title {
+.bq-accounting-expense-sheet-categories-heading {
   font: 800 var(--text-title-1-size)/1.2 var(--font-family-body);
   letter-spacing: -.02em;
   margin: 0 0 var(--space-4);
 }
 
-.bq-accounting-expense-sheet-categories-sheet-row {
+.bq-accounting-expense-sheet-category-row {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -75,12 +75,12 @@
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-accounting-expense-sheet-categories-sheet-text {
+.bq-accounting-expense-sheet-category-name {
   flex: 1;
   font: 600 var(--text-body-size) var(--font-family-body);
 }
 
-.bq-accounting-expense-sheet-categories-sheet-btn {
+.bq-accounting-expense-sheet-category-archive {
   border: 0;
   background: none;
   color: var(--color-text-status-danger-default);
@@ -88,7 +88,7 @@
   cursor: pointer;
 }
 
-.bq-accounting-expense-sheet-categories-sheet-text-2 {
+.bq-accounting-expense-sheet-categories-error {
   margin-top: var(--space-2);
   font: 600 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-status-danger-default);

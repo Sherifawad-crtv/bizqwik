@@ -1,6 +1,6 @@
 /* Styles for Expenses.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-accounting-expenses-panel-label {
+.bq-accounting-expenses-search {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -13,7 +13,7 @@
   border-radius: var(--radius-item);
 }
 
-.bq-accounting-expenses-panel-input {
+.bq-accounting-expenses-search-input {
   flex: 1;
   min-width: 0;
   border: 0;
@@ -23,7 +23,7 @@
   color: var(--color-text-primary-default);
 }
 
-.bq-accounting-expenses-panel-row {
+.bq-accounting-expenses-category-chips {
   display: flex;
   gap: var(--space-1-5);
   overflow-x: auto;
@@ -31,7 +31,7 @@
   padding-bottom: var(--space-0-5);
 }
 
-.bq-accounting-expenses-panel-btn {
+.bq-accounting-expenses-categories-btn {
   border: 0;
   background: none;
   font: 700 var(--text-footnote-size) var(--font-family-body);
@@ -39,42 +39,42 @@
   cursor: pointer;
 }
 
-.bq-accounting-expenses-panel-btn-2 {
+.bq-accounting-expenses-payouts-row {
   width: 100%;
   background: var(--color-bg-surface-secondary-default);
   cursor: pointer;
   text-align: left;
 }
 
-.bq-accounting-expenses-panel-title {
+.bq-accounting-expenses-payouts-title {
   font: 700 var(--text-body-size) var(--font-family-body);
 }
 
-.bq-accounting-expenses-panel-meta {
+.bq-accounting-expenses-payouts-note {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
 }
 
-.bq-accounting-expenses-panel-meta-2 {
+.bq-accounting-expenses-amount {
   flex: none;
   font: 800 var(--text-body-size) var(--font-family-mono);
 }
 
-.bq-accounting-expenses-panel-btn-3 {
+.bq-accounting-expenses-row {
   width: 100%;
   background: none;
   cursor: pointer;
   text-align: left;
 }
 
-.bq-accounting-expenses-panel-title-2 {
+.bq-accounting-expenses-row-category {
   font: 700 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-accounting-expenses-panel-meta-3 {
+.bq-accounting-expenses-row-details {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   overflow: hidden;

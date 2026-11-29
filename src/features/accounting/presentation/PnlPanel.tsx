@@ -52,28 +52,28 @@ export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { re
   return (
     <>
       {report.unsettledNote && (
-        <div className="bq-accounting-pnl-panel-row">
-          <span className="bq-accounting-pnl-panel-row-2">
+        <div className="bq-accounting-pnl-panel-unsettled-notice">
+          <span className="bq-accounting-pnl-panel-unsettled-icon">
             <Icon name="insights" size={18} />
           </span>
-          <span className="bq-accounting-pnl-panel-text">
+          <span className="bq-accounting-pnl-panel-unsettled-text">
             {report.unsettledNote.count} coach session{report.unsettledNote.count === 1 ? "" : "s"} {report.unsettledNote.count === 1 ? "isn't" : "aren't"} settled yet, so payouts may be understated.
           </span>
         </div>
       )}
 
-      <div className="bq-card bq-accounting-pnl-panel-spacing">
+      <div className="bq-card bq-accounting-pnl-panel-revenue-card">
         <div className="bq-flex bq-items-center bq-gap-2">
           <span className="bq-label">REVENUE · EGP</span>
           {prev && <span className="bq-ml-auto"><Delta pct={pctChange(current.netRevenue, prev.netRevenue)} tone="good" /></span>}
         </div>
-        <div className="tabular bq-accounting-pnl-panel-title">{fmt(current.netRevenue)}</div>
-        <div className="bq-accounting-pnl-panel-meta">
+        <div className="tabular bq-accounting-pnl-panel-revenue-value">{fmt(current.netRevenue)}</div>
+        <div className="bq-accounting-pnl-panel-refunds-line">
           {current.refunds > 0 ? `${fmt(current.grossRevenue)} gross − ${fmt(current.refunds)} refunded` : "No refunds this month"}
         </div>
       </div>
 
-      <div className="bq-accounting-pnl-panel-grid">
+      <div className="bq-accounting-pnl-panel-kpis">
         <KpiTile label="EXPENSES" icon="topay" value={<Num value={current.totalExpenses} />} sub={`${fmt(current.coachPayouts)} coach payouts`} delta={prev && <Delta pct={pctChange(current.totalExpenses, prev.totalExpenses)} tone="neutral" />} />
         <KpiTile label="PROFIT" icon="insights" value={<Num value={current.profit} />} sub={margin !== null ? `${margin >= 0 ? "" : "−"}${Math.abs(Math.round(margin))}% margin` : "Margin needs revenue"} delta={prev && <Delta pct={pctChange(current.profit, prev.profit)} tone="good" />} />
       </div>
@@ -94,20 +94,20 @@ export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { re
             {report.expensesBySource.map((s) => (
               <button
                 key={s.key}
-                className="bq-scale bq-accounting-pnl-panel-btn"
+                className="bq-scale bq-accounting-pnl-panel-line"
                 onClick={s.key === "coach_payouts" ? onCoachPayouts : undefined}
                 disabled={s.key !== "coach_payouts"}
                 style={{ cursor: s.key === "coach_payouts" ? "pointer" : "default" }}
               >
                 <span className="bq-grow">
-                  <div className="bq-accounting-pnl-panel-text-2">{s.label}</div>
+                  <div className="bq-accounting-pnl-panel-line-label">{s.label}</div>
                   {s.key === "coach_payouts" && (
-                    <div className="bq-accounting-pnl-panel-meta-2">
+                    <div className="bq-accounting-pnl-panel-payouts-note">
                       {s.paid !== undefined ? `${fmt(s.paid)} paid · ${fmt(stillOwed(s.amount, s.paid))} still owed · ` : ""}Locked · settled only
                     </div>
                   )}
                 </span>
-                <span className="tabular bq-accounting-pnl-panel-title-2">{fmt(s.amount)}</span>
+                <span className="tabular bq-accounting-pnl-panel-line-amount">{fmt(s.amount)}</span>
                 {s.key === "coach_payouts" && <Icon name="chevron-right" size={14} className="bq-fg-tertiary" />}
               </button>
             ))}

@@ -103,9 +103,9 @@ export function ExpenseSheet({
             {editing ? editing.categoryName : "What did the business spend on?"}
           </div>
           <div className="bq-stack">
-            <label className="bq-accounting-expense-sheet-label">
+            <label className="bq-accounting-expense-sheet-amount-field">
               <span className="bq-label">AMOUNT (EGP)</span>
-              <input className="bq-accounting-expense-sheet-input"
+              <input className="bq-accounting-expense-sheet-amount-input"
                 ref={amountInput}
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
@@ -119,24 +119,24 @@ export function ExpenseSheet({
 
             {!editing && (
               <>
-                <input className="bq-accounting-expense-sheet-input-2" ref={fileInput} type="file" accept="image/*" capture="environment" onChange={onPickReceipt} data-testid="receipt-input" />
-                <button className="bq-accounting-expense-sheet-btn"
+                <input className="bq-accounting-expense-sheet-receipt-input" ref={fileInput} type="file" accept="image/*" capture="environment" onChange={onPickReceipt} data-testid="receipt-input" />
+                <button className="bq-accounting-expense-sheet-receipt-btn"
                   onClick={() => fileInput.current?.click()}
                 >
                   <Icon name="card" size={18} className="bq-fg-tertiary" />
-                  <span className="bq-accounting-expense-sheet-text">{receipt ? "Receipt attached" : "Attach a receipt photo (optional)"}</span>
+                  <span className="bq-accounting-expense-sheet-receipt-label">{receipt ? "Receipt attached" : "Attach a receipt photo (optional)"}</span>
                 </button>
               </>
             )}
 
             {!editing && (
-              <button className="bq-accounting-expense-sheet-btn-2"
+              <button className="bq-accounting-expense-sheet-repeat-toggle"
                 type="button"
                 role="switch"
                 aria-checked={repeat}
                 onClick={() => setRepeat(!repeat)}
               >
-                <span className="bq-accounting-expense-sheet-text-2">Repeat monthly</span>
+                <span className="bq-accounting-expense-sheet-repeat-label">Repeat monthly</span>
                 <SwitchVisual checked={repeat} />
               </button>
             )}
@@ -206,13 +206,13 @@ export function CategoriesSheet({ open, categories, onClose, onChanged }: { open
 
   return (
     <Sheet open={open} onClose={onClose}>
-      <div className="bq-accounting-expense-sheet-categories-sheet-title">Expense categories</div>
+      <div className="bq-accounting-expense-sheet-categories-heading">Expense categories</div>
       <div className="bq-flex bq-col bq-gap-2">
         {categories.map((c) => (
-          <div className="bq-accounting-expense-sheet-categories-sheet-row" key={c.id}>
-            <span className="bq-accounting-expense-sheet-categories-sheet-text">{c.name}</span>
+          <div className="bq-accounting-expense-sheet-category-row" key={c.id}>
+            <span className="bq-accounting-expense-sheet-category-name">{c.name}</span>
             {!c.isDefault && (
-              <button className="bq-accounting-expense-sheet-categories-sheet-btn"
+              <button className="bq-accounting-expense-sheet-category-archive"
                 onClick={() => archive(c.id).then(onChanged)}
               >
                 ARCHIVE
@@ -224,7 +224,7 @@ export function CategoriesSheet({ open, categories, onClose, onChanged }: { open
       {adding ? (
         <div className="bq-mt-3">
           <TextField label="NEW CATEGORY" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Insurance" />
-          {error && <div className="bq-accounting-expense-sheet-categories-sheet-text-2">{error}</div>}
+          {error && <div className="bq-accounting-expense-sheet-categories-error">{error}</div>}
           <Button className="bq-mt-2" fullWidth disabled={busy} onClick={add}>{busy ? "Adding…" : "Add category"}</Button>
         </div>
       ) : (
