@@ -1,6 +1,6 @@
 /* Styles for RollupTable.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-coaches-rollup-table-desktop-row-grid {
+.bq-coaches-rollup-table-desktop-row {
   display: grid;
   grid-template-columns: 2fr 1.3fr 1fr 1.1fr 20px;
   gap: var(--space-3);
@@ -9,14 +9,14 @@
   align-items: center;
 }
 
-.bq-coaches-rollup-table-desktop-row-text {
+.bq-coaches-rollup-table-desktop-title {
   font: 600 var(--text-callout-size) var(--font-family-body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.bq-coaches-rollup-table-desktop-row-meta {
+.bq-coaches-rollup-table-desktop-meta {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   min-width: 0;
@@ -24,7 +24,7 @@
   text-overflow: ellipsis;
 }
 
-.bq-coaches-rollup-table-title {
+.bq-coaches-rollup-table-row-title {
   font: 700 var(--text-callout-size) var(--font-family-body);
   letter-spacing: -.01em;
   white-space: nowrap;
@@ -32,7 +32,7 @@
   text-overflow: ellipsis;
 }
 
-.bq-coaches-rollup-table-meta {
+.bq-coaches-rollup-table-row-meta {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   white-space: nowrap;
@@ -40,7 +40,7 @@
   text-overflow: ellipsis;
 }
 
-.bq-coaches-rollup-table-label {
+.bq-coaches-rollup-table-column-headers {
   display: grid;
   grid-template-columns: 2fr 1.3fr 1fr 1.1fr 20px;
   gap: var(--space-3);

@@ -10,10 +10,10 @@ export function LockedBanner({ state }: { state: State }) {
   const copy = COPY[state];
   if (!copy) return null;
   return (
-    <div className="bq-coaches-locked-banner-row" style={{ background: copy.bg }}>
-      <i className="bq-coaches-locked-banner-box" style={{ background: copy.fg }} />
+    <div className="bq-coaches-locked-banner" style={{ background: copy.bg }}>
+      <i className="bq-coaches-locked-banner-dot" style={{ background: copy.fg }} />
       <div>
-        <div className="bq-coaches-locked-banner-label" style={{ color: copy.fg }}>{copy.label}</div>
+        <div className="bq-coaches-locked-banner-title" style={{ color: copy.fg }}>{copy.label}</div>
         <div className="bq-coaches-locked-banner-text">{copy.text}</div>
       </div>
     </div>

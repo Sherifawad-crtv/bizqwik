@@ -17,14 +17,14 @@ import "./Pay.css";
 function MonthStatus({ rows }: { rows: Rollup[] }) {
   const parts = monthStatus(rows);
   return (
-    <div className="bq-card bq-coaches-pay-month-status-spacing">
+    <div className="bq-card bq-coaches-pay-month-status">
       <div className="bq-label">THIS MONTH · {monthLabel(CURRENT_MONTH).toUpperCase()}</div>
       <div className="bq-mt-3 bq-flex bq-col bq-gap-2">
         {parts.map((p) => (
           <div className="bq-flex bq-items-center bq-gap-2" key={p.state}>
             <StatePill state={p.state} label={p.label} />
             <span className="bq-meta">{p.n} {p.n === 1 ? "coach" : "coaches"}</span>
-            <span className="tabular bq-coaches-pay-month-status-title">{fmt(p.total)} EGP</span>
+            <span className="tabular bq-coaches-pay-month-status-amount">{fmt(p.total)} EGP</span>
           </div>
         ))}
       </div>
@@ -79,7 +79,7 @@ export function Pay() {
 
       <MonthStatus rows={thisMonth} />
 
-      <div className="bq-coaches-pay-row">
+      <div className="bq-coaches-pay-queue-header">
         <span className="bq-h2">Payout queue</span>
         <span className="bq-meta">{dueRows.length} due</span>
       </div>
@@ -89,15 +89,15 @@ export function Pay() {
       ) : (
         due.map((m) => (
           <div className="bq-mb-4" key={m.month}>
-            <div className="bq-coaches-pay-row-2">
+            <div className="bq-coaches-pay-month-header">
               <span className="bq-label">{monthLabel(m.month).toUpperCase()}</span>
-              <span className="tabular bq-coaches-pay-meta">{fmt(sumRemaining(m.rows))} EGP</span>
+              <span className="tabular bq-coaches-pay-month-total">{fmt(sumRemaining(m.rows))} EGP</span>
             </div>
             <RollupTable colA="PAYEE" colB="METHOD" rows={listRows(m.month, m.rows)} />
           </div>
         ))
       )}
-      <div className="bq-coaches-pay-meta-2">
+      <div className="bq-coaches-pay-hint">
         {dueRows.length > 0 ? "Tap a payee to see the full breakdown before paying." : null}
       </div>
     </div>

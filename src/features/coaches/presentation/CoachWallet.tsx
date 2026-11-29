@@ -76,14 +76,14 @@ export function CoachWallet() {
         </div>
       )}
       {actionError && (
-        <div className="bq-rise bq-coaches-coach-wallet-text">
+        <div className="bq-rise bq-coaches-coach-wallet-error">
           {actionError}
         </div>
       )}
 
-      <div className="bq-coaches-coach-wallet-row">
+      <div className="bq-coaches-coach-wallet-days">
         <span className="bq-label">DAYS LOGGED</span>
-        <span className="bq-coaches-coach-wallet-meta">
+        <span className="bq-coaches-coach-wallet-days-count">
           {daysLogged(sessions)} {daysLogged(sessions) === 1 ? "DAY" : "DAYS"}
         </span>
       </div>
@@ -96,7 +96,7 @@ export function CoachWallet() {
         emptyHint={editable ? "Tap + and scan the coaches' room QR when you arrive to log your first session." : "No sessions were logged this month."}
       />
 
-      <div className="bq-coaches-coach-wallet-meta-2">
+      <div className="bq-coaches-coach-wallet-note">
         {editable
           ? profile.role === "coach"
             ? "Log attendance by scanning the coaches' room QR. Tap a day to remove a mistake."

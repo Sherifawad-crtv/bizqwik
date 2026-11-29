@@ -1,34 +1,34 @@
 /* Styles for DaySessionsSheet.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-day-sessions-sheet-spacing {
+.bq-day-sessions-sheet-date {
   margin: var(--space-1) 0 var(--space-1);
 }
 
-.bq-day-sessions-sheet-meta {
+.bq-day-sessions-sheet-summary {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin-bottom: var(--space-4);
 }
 
-.bq-day-sessions-sheet-box {
+.bq-day-sessions-sheet-session {
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
   border-radius: var(--radius-item);
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-day-sessions-sheet-text {
+.bq-day-sessions-sheet-session-name {
   font: 600 var(--text-body-size) var(--font-family-body);
   color: var(--color-text-primary-default);
 }
 
-.bq-day-sessions-sheet-label {
+.bq-day-sessions-sheet-source {
   font: 700 var(--text-label-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
 }
 
-.bq-day-sessions-sheet-meta-2 {
+.bq-day-sessions-sheet-time {
   font: 600 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   white-space: nowrap;

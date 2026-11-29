@@ -27,16 +27,16 @@ function DesktopRow({ r }: { r: ListRow }) {
   return (
     <div
       onClick={r.onClick}
-      className={cx(r.onClick ? "bq-row" : undefined, "bq-coaches-rollup-table-desktop-row-grid")}
+      className={cx(r.onClick ? "bq-row" : undefined, "bq-coaches-rollup-table-desktop-row")}
     >
       <div className="bq-flex bq-items-center bq-gap-3 bq-min-w-0">
         <Avatar name={r.name} size={32} src={r.avatarUrl} />
         <div className="bq-min-w-0">
-          <div className="bq-coaches-rollup-table-desktop-row-text">{r.title}</div>
+          <div className="bq-coaches-rollup-table-desktop-title">{r.title}</div>
           {r.sub && <div className="bq-meta">{r.sub}</div>}
         </div>
       </div>
-      <div className="bq-coaches-rollup-table-desktop-row-meta">{r.meta}</div>
+      <div className="bq-coaches-rollup-table-desktop-meta">{r.meta}</div>
       <div>{r.state && <StatePill state={r.state} />}</div>
       <div className="tabular bq-stat-sm bq-text-right">{egp(r.amount)}</div>
       <div className="bq-flex bq-justify-end bq-fg-tertiary">
@@ -75,8 +75,8 @@ export function RollupTable({
           >
             <Avatar name={r.name} size={38} src={r.avatarUrl} />
             <div className="bq-grow">
-              <div className="bq-coaches-rollup-table-title">{r.title}</div>
-              <div className="bq-coaches-rollup-table-meta">{r.meta}</div>
+              <div className="bq-coaches-rollup-table-row-title">{r.title}</div>
+              <div className="bq-coaches-rollup-table-row-meta">{r.meta}</div>
               <div className="bq-mt-2 bq-flex bq-gap-2 bq-items-center">
                 {r.state && <StatePill state={r.state} />}
                 {r.sub && <span className="bq-meta">{r.sub}</span>}
@@ -99,7 +99,7 @@ export function RollupTable({
 
   return (
     <div className="bq-panel">
-      <div className="bq-coaches-rollup-table-label">
+      <div className="bq-coaches-rollup-table-column-headers">
         <span>{colA}</span>
         <span>{colB}</span>
         <span>STATUS</span>

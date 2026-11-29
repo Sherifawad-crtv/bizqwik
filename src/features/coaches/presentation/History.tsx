@@ -39,9 +39,9 @@ function PersonalHistory({ row, sessions }: { row: Rollup | null; sessions: Sess
           ...(row.paidAmount > 0 && row.state !== "paid" ? [{ k: "RECEIVED", v: `${fmt(row.paidAmount)} of ${fmt(row.total)} EGP` }] : []),
         ]}
       />
-      <div className="bq-coaches-history-personal-history-row">
+      <div className="bq-coaches-history-days">
         <span className="bq-label">DAYS LOGGED</span>
-        <span className="bq-coaches-history-personal-history-meta">
+        <span className="bq-coaches-history-days-count">
           {daysLogged(sessions)} {daysLogged(sessions) === 1 ? "DAY" : "DAYS"}
         </span>
       </div>

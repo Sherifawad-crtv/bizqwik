@@ -53,8 +53,8 @@ export function DayList({
           className="bq-card bq-card--sm bq-flex bq-gap-4 bq-items-center bq-pointer"
         >
           <div className="bq-grow">
-            <div className="bq-day-list-title">{dateLabel(g.date)}</div>
-            <div className="bq-day-list-meta">
+            <div className="bq-day-list-date">{dateLabel(g.date)}</div>
+            <div className="bq-day-list-count">
               {g.sessions.length} {g.sessions.length === 1 ? "session" : "sessions"}
             </div>
             {/* When each session was scanned in, so a late scan is easy to spot. */}
@@ -64,8 +64,8 @@ export function DayList({
                 .map((s) => {
                   const st = sessionStamp(s);
                   return st ? (
-                    <div className="bq-day-list-meta-2" key={s.id}>
-                      <span className="bq-day-list-label">{s.source === "qr" ? "QR" : "MANUAL"}</span>
+                    <div className="bq-day-list-session" key={s.id}>
+                      <span className="bq-day-list-source">{s.source === "qr" ? "QR" : "MANUAL"}</span>
                       {st.text}
                     </div>
                   ) : null;

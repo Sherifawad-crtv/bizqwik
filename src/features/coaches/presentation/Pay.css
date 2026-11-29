@@ -1,36 +1,36 @@
 /* Styles for Pay.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-coaches-pay-month-status-spacing {
+.bq-coaches-pay-month-status {
   padding: var(--space-4) var(--space-4);
   margin-bottom: var(--space-4);
 }
 
-.bq-coaches-pay-month-status-title {
+.bq-coaches-pay-month-status-amount {
   margin-left: auto;
   font: 800 var(--text-callout-size) var(--font-family-body);
 }
 
-.bq-coaches-pay-row {
+.bq-coaches-pay-queue-header {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
   padding: var(--space-0-5) var(--space-0-5) var(--space-2);
 }
 
-.bq-coaches-pay-row-2 {
+.bq-coaches-pay-month-header {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
   padding: var(--space-1-5) var(--space-0-5) var(--space-2);
 }
 
-.bq-coaches-pay-meta {
+.bq-coaches-pay-month-total {
   margin-left: auto;
   font: 700 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
 }
 
-.bq-coaches-pay-meta-2 {
+.bq-coaches-pay-hint {
   padding: 0 var(--space-1);
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);

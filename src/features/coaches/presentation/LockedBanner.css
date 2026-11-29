@@ -1,6 +1,6 @@
 /* Styles for LockedBanner.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-coaches-locked-banner-row {
+.bq-coaches-locked-banner {
   display: flex;
   gap: var(--space-3);
   align-items: flex-start;
@@ -9,7 +9,7 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-coaches-locked-banner-box {
+.bq-coaches-locked-banner-dot {
   width: 8px;
   height: 8px;
   border-radius: var(--radius-full);
@@ -18,7 +18,7 @@
   display: block;
 }
 
-.bq-coaches-locked-banner-label {
+.bq-coaches-locked-banner-title {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
 }

@@ -77,23 +77,23 @@ export function DaySessionsSheet({ open, onClose, coachId, month, date, sessions
     <>
       <Sheet open={open} onClose={onClose}>
         <div className="bq-label">{editable ? "EDIT DAY" : "DAY"}</div>
-        <div className="bq-stat-lg bq-day-sessions-sheet-spacing">{dateLabelFull(shown.date)}</div>
-        <div className="bq-day-sessions-sheet-meta">
+        <div className="bq-stat-lg bq-day-sessions-sheet-date">{dateLabelFull(shown.date)}</div>
+        <div className="bq-day-sessions-sheet-summary">
           {shownSessions.length} {shownSessions.length === 1 ? "session" : "sessions"} · {egp(shownSessions.length * rate)}
         </div>
 
         <div className="bq-flex bq-col bq-gap-2">
           {shownSessions.map((s, i) => (
-            <div className="bq-day-sessions-sheet-box" key={s.id}>
+            <div className="bq-day-sessions-sheet-session" key={s.id}>
               {movingId === s.id ? (
                 <DateField value={s.date} min={min} max={max} onChange={(d) => move(s.id, d)} />
               ) : (
                 <div className="bq-flex bq-items-center bq-gap-2">
-                  <span className="bq-day-sessions-sheet-text">Session {i + 1}</span>
-                  <span className="bq-day-sessions-sheet-label">{s.source === "qr" ? "QR" : "MANUAL"}</span>
+                  <span className="bq-day-sessions-sheet-session-name">Session {i + 1}</span>
+                  <span className="bq-day-sessions-sheet-source">{s.source === "qr" ? "QR" : "MANUAL"}</span>
                   {(() => {
                     const st = sessionStamp(s);
-                    return st ? <span className="bq-day-sessions-sheet-meta-2" data-testid="session-time">{st.text}</span> : null;
+                    return st ? <span className="bq-day-sessions-sheet-time" data-testid="session-time">{st.text}</span> : null;
                   })()}
                   {editable && (
                     <>

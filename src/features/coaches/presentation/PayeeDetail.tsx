@@ -67,8 +67,8 @@ function RecordPaymentSheet({ open, onClose, row, month }: { open: boolean; onCl
       ) : (
         <>
           <div className="bq-label">RECORD PAYMENT</div>
-          <div className="bq-coaches-payee-detail-record-payment-sheet-title">Pay {row.name}</div>
-          <div className="bq-coaches-payee-detail-record-payment-sheet-meta">
+          <div className="bq-coaches-payee-detail-pay-sheet-title">Pay {row.name}</div>
+          <div className="bq-coaches-payee-detail-pay-sheet-summary">
             {fmt(row.total)} EGP for {monthShort(month)} · {fmt(row.paidAmount)} paid · {fmt(row.remaining)} left
           </div>
           <div className="bq-flex bq-col bq-gap-3">
@@ -77,19 +77,19 @@ function RecordPaymentSheet({ open, onClose, row, month }: { open: boolean; onCl
               {quickAmounts(row)
                 .map((q) => ({ label: `${q.kind} ${fmt(q.value)}`, value: q.value }))
                 .map((q) => (
-                  <button key={q.label} type="button" className="bq-scale bq-coaches-payee-detail-record-payment-sheet-btn" onClick={() => setAmount(String(q.value))}>
+                  <button key={q.label} type="button" className="bq-scale bq-coaches-payee-detail-pay-sheet-quick-amount" onClick={() => setAmount(String(q.value))}>
                     {q.label}
                   </button>
                 ))}
             </div>
             <TextField label="DATE PAID" type="date" value={date} max={todayIso()} onChange={(e) => setDate(e.target.value)} />
             <div>
-              <div className="bq-coaches-payee-detail-record-payment-sheet-label">METHOD</div>
+              <div className="bq-coaches-payee-detail-pay-sheet-method-label">METHOD</div>
               <Segmented value={method} onChange={(v) => setMethod(v as "cash" | "bank" | "instapay")} options={[{ value: "cash", label: "CASH" }, { value: "bank", label: "BANK" }, { value: "instapay", label: "INSTAPAY" }]} />
             </div>
             <TextField label="NOTE (OPTIONAL)" value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. group sessions" />
           </div>
-          <div className="bq-coaches-payee-detail-record-payment-sheet-meta-2">
+          <div className="bq-coaches-payee-detail-pay-sheet-left-after">
             {Number.isFinite(leftAfter) && leftAfter > 0 ? `${fmt(leftAfter)} EGP will still be left to pay.` : leftAfter === 0 ? "This pays the month in full." : ""} The coach is notified.
           </div>
           {error && <div  className="bq-error bq-error--spaced bq-rise">{error}</div>}
@@ -107,13 +107,13 @@ function PackageRow({ pkg }: { pkg: PackageWithNames }) {
   return (
     <div className="bq-card bq-card--sm bq-mb-2">
       <div className="bq-flex bq-items-center bq-justify-between bq-gap-2 bq-mb-1-5">
-        <span className="bq-coaches-payee-detail-package-row-title">{pkg.clientName}</span>
+        <span className="bq-coaches-payee-detail-package-client">{pkg.clientName}</span>
         <PackageStatusPill status={pkg.status} />
       </div>
-      <div className="bq-coaches-payee-detail-package-row-meta">
+      <div className="bq-coaches-payee-detail-package-info">
         {pkg.bundleName} · Sold {dateLabel(pkg.purchaseDate)}
       </div>
-      <div className="bq-coaches-payee-detail-package-row-meta-2">
+      <div className="bq-coaches-payee-detail-package-money">
         {egp(pkg.priceAtSale)} paid · {egp(pkg.coachCutAtSale)} coach cut
       </div>
     </div>
@@ -143,7 +143,7 @@ export function PayeeDetail() {
   return (
     <div>
       {!isMobile && (
-      <button className="bq-coaches-payee-detail-btn"
+      <button className="bq-coaches-payee-detail-back"
         onClick={() => navigate(backTo.path)}
       >
         <Icon name="chevron-left" size={16} /> {backTo.label}
@@ -153,7 +153,7 @@ export function PayeeDetail() {
       <div className="bq-flex bq-items-center bq-gap-3 bq-mb-4">
         <Avatar name={row.name} size={44} src={row.avatarUrl} />
         <div>
-          <div className="bq-coaches-payee-detail-title">{row.name}</div>
+          <div className="bq-coaches-payee-detail-name">{row.name}</div>
           <div className="bq-meta">{row.tierName ?? "No tier"} · {row.email}</div>
         </div>
       </div>
@@ -168,23 +168,23 @@ export function PayeeDetail() {
         ]}
       />
 
-      <div className="bq-card bq-coaches-payee-detail-spacing">
+      <div className="bq-card bq-coaches-payee-detail-section">
         <div className="bq-label">WHERE IT'S COMING FROM</div>
         <div className="bq-mt-3">
-          <div className="bq-coaches-payee-detail-meta">GROUP SESSIONS</div>
-          <div className="tabular bq-coaches-payee-detail-title-2">
+          <div className="bq-coaches-payee-detail-line-label">GROUP SESSIONS</div>
+          <div className="tabular bq-coaches-payee-detail-line-sum">
             {row.count} × {fmt(row.rate)} EGP = {egp(row.groupTotal)}
           </div>
         </div>
         <div className="bq-mt-3">
-          <div className="bq-coaches-payee-detail-meta">PRIVATE TRAINING</div>
-          <div className="tabular bq-coaches-payee-detail-title-2">
+          <div className="bq-coaches-payee-detail-line-label">PRIVATE TRAINING</div>
+          <div className="tabular bq-coaches-payee-detail-line-sum">
             {row.packageCount} {row.packageCount === 1 ? "package" : "packages"} = {egp(row.privateTotal)}
           </div>
         </div>
       </div>
 
-      <div className="bq-card bq-coaches-payee-detail-spacing">
+      <div className="bq-card bq-coaches-payee-detail-section">
         <div className="bq-label">PAYMENT RECORD</div>
         {[
           ["Month", monthShort(month)],
@@ -193,20 +193,20 @@ export function PayeeDetail() {
           ...(row.state === "settled" ? [["Still to pay", `${fmt(row.remaining)} EGP`]] : []),
         ].map(([k, v]) => (
           <div className="bq-flex bq-items-baseline bq-gap-2 bq-mt-2" key={k}>
-            <span className="bq-coaches-payee-detail-meta">{k}</span>
-            <span className="tabular bq-coaches-payee-detail-title-3">{v}</span>
+            <span className="bq-coaches-payee-detail-line-label">{k}</span>
+            <span className="tabular bq-coaches-payee-detail-value">{v}</span>
           </div>
         ))}
         {payments.length > 0 && (
-          <div className="bq-coaches-payee-detail-part">
+          <div className="bq-coaches-payee-detail-payments">
             <div className="bq-label">PAYMENTS</div>
             {payments.map((p) => (
               <div className="bq-flex bq-items-baseline bq-gap-2 bq-mt-2" key={p.id}>
                 <span className="bq-min-w-0">
-                  <span className="bq-coaches-payee-detail-meta-2">{dateLabel(p.paidOn)} · {METHOD_LABELS[p.method] ?? p.method}</span>
-                  {p.note && <span className="bq-coaches-payee-detail-meta-3">{p.note}</span>}
+                  <span className="bq-coaches-payee-detail-payment-when">{dateLabel(p.paidOn)} · {METHOD_LABELS[p.method] ?? p.method}</span>
+                  {p.note && <span className="bq-coaches-payee-detail-payment-note">{p.note}</span>}
                 </span>
-                <span className="tabular bq-coaches-payee-detail-title-3">{fmt(p.amount)} EGP</span>
+                <span className="tabular bq-coaches-payee-detail-value">{fmt(p.amount)} EGP</span>
               </div>
             ))}
           </div>
@@ -219,7 +219,7 @@ export function PayeeDetail() {
         </Button>
       )}
 
-      <div className="bq-coaches-payee-detail-row">
+      <div className="bq-coaches-payee-detail-packages-header">
         <span className="bq-h2">Private training</span>
         <span className="bq-meta">{packages.length} sold this month</span>
       </div>

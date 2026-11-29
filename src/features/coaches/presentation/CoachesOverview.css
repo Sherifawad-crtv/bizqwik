@@ -1,6 +1,6 @@
 /* Styles for CoachesOverview.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-coaches-overview-btn {
+.bq-coaches-overview-team-link {
   width: 100%;
   margin-bottom: var(--space-4);
   text-align: left;
@@ -11,31 +11,31 @@
   gap: var(--space-3);
 }
 
-.bq-coaches-overview-row {
+.bq-coaches-overview-team-icon {
   color: var(--color-bg-fill-primary-active);
   display: flex;
 }
 
-.bq-coaches-overview-title {
+.bq-coaches-overview-team-title {
   display: block;
   font: 700 var(--text-body-size) var(--font-family-body);
 }
 
-.bq-coaches-overview-meta {
+.bq-coaches-overview-team-meta {
   display: block;
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-0-5);
 }
 
-.bq-coaches-overview-row-2 {
+.bq-coaches-overview-roster-header {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
   padding: var(--space-0-5) var(--space-0-5) var(--space-2);
 }
 
-.bq-coaches-overview-meta-2 {
+.bq-coaches-overview-hint {
   padding: var(--space-4) var(--space-1) 0;
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);

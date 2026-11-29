@@ -74,7 +74,7 @@ export function CoachDetail() {
   return (
     <div>
       {!isMobile && (
-      <button className="bq-coaches-coach-detail-btn"
+      <button className="bq-coaches-coach-detail-back"
         onClick={goBack}
       >
         <Icon name="chevron-left" size={16} /> {from === "history" ? "History" : "Team"}
@@ -84,7 +84,7 @@ export function CoachDetail() {
       <div className="bq-flex bq-items-center bq-gap-3 bq-mb-4">
         <Avatar name={row.name} size={44} src={row.avatarUrl} />
         <div>
-          <div className="bq-coaches-coach-detail-title">{row.name}</div>
+          <div className="bq-coaches-coach-detail-name">{row.name}</div>
           <div className="bq-meta">{row.tierName ?? "No tier"} · {row.email}</div>
         </div>
       </div>
@@ -122,14 +122,14 @@ export function CoachDetail() {
       </div>
       )}
       {actionError && (
-        <div className="bq-rise bq-coaches-coach-detail-text">
+        <div className="bq-rise bq-coaches-coach-detail-error">
           {actionError}
         </div>
       )}
 
-      <div className="bq-coaches-coach-detail-row">
+      <div className="bq-coaches-coach-detail-days">
         <span className="bq-label">DAYS LOGGED</span>
-        <span className="bq-coaches-coach-detail-meta">
+        <span className="bq-coaches-coach-detail-days-count">
           {daysLogged(sessions)} {daysLogged(sessions) === 1 ? "DAY" : "DAYS"}
         </span>
       </div>

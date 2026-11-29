@@ -1,16 +1,16 @@
 /* Styles for DayList.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-day-list-title {
+.bq-day-list-date {
   font: 700 var(--text-callout-size) var(--font-family-body);
   letter-spacing: -.01em;
 }
 
-.bq-day-list-meta {
+.bq-day-list-count {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
 }
 
-.bq-day-list-meta-2 {
+.bq-day-list-session {
   display: flex;
   gap: var(--space-2);
   align-items: baseline;
@@ -18,7 +18,7 @@
   color: var(--color-text-primary-default);
 }
 
-.bq-day-list-label {
+.bq-day-list-source {
   font: 700 var(--text-label-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
