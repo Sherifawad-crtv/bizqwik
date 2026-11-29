@@ -7,7 +7,7 @@
   margin-bottom: var(--space-2);
 }
 
-.bq-clients-filters-client-filter-bar-label {
+.bq-clients-filters-search {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -20,7 +20,7 @@
   border-radius: var(--radius-item);
 }
 
-.bq-clients-filters-client-filter-bar-input {
+.bq-clients-filters-search-input {
   flex: 1;
   min-width: 0;
   border: 0;
@@ -30,7 +30,7 @@
   color: var(--color-text-primary-default);
 }
 
-.bq-clients-filters-client-filter-bar-title {
+.bq-clients-filters-badge {
   min-width: 20px;
   height: 20px;
   padding: 0 var(--space-1-5);
@@ -41,7 +41,7 @@
   text-align: center;
 }
 
-.bq-clients-filters-client-filter-bar-row {
+.bq-clients-filters-status-chips {
   display: flex;
   gap: var(--space-1-5);
   overflow-x: auto;
@@ -50,29 +50,29 @@
   scrollbar-width: none;
 }
 
-.bq-clients-filters-client-filter-bar-part {
+.bq-clients-filters-status-count {
   opacity: 0.6;
   margin-left: var(--space-0-5);
 }
 
-.bq-clients-filters-client-filter-bar-title-2 {
+.bq-clients-filters-sheet-heading {
   font: 800 var(--text-title-1-size)/1.2 var(--font-family-body);
   letter-spacing: -.02em;
   margin: 0 0 var(--space-4);
 }
 
-.bq-clients-filters-client-filter-bar-part-2 {
+.bq-clients-filters-plan-count {
   opacity: 0.6;
 }
 
-.bq-clients-filters-client-filter-bar-grid {
+.bq-clients-filters-date-range {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
   margin: calc(-1 * var(--space-1-5)) 0 var(--space-4);
 }
 
-.bq-clients-filters-client-filter-bar-label-2 {
+.bq-clients-filters-date-label {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);

@@ -66,7 +66,7 @@ export function ClientDetailSheet({
           <div className="bq-flex bq-items-center bq-gap-3 bq-mb-4">
             <Avatar name={client.name} size={44} />
             <div>
-              <div className="bq-clients-sheets-client-detail-sheet-title">{client.name}</div>
+              <div className="bq-clients-detail-name">{client.name}</div>
               {client.age != null && <div className="bq-meta">Age {client.age}</div>}
             </div>
           </div>
@@ -74,60 +74,60 @@ export function ClientDetailSheet({
           {mode === "view" && (
             <>
               {client.conditions && (
-                <div className="bq-clients-sheets-client-detail-sheet-box">
+                <div className="bq-clients-detail-field">
                   <div className="bq-label">CONDITIONS</div>
-                  <div className="bq-clients-sheets-client-detail-sheet-text">{client.conditions}</div>
+                  <div className="bq-clients-detail-conditions">{client.conditions}</div>
                 </div>
               )}
 
-              <div className="bq-clients-sheets-client-detail-sheet-box">
+              <div className="bq-clients-detail-field">
                 <div className="bq-label">COACH</div>
-                <div className="bq-clients-sheets-client-detail-sheet-text-2">{coachName(client.assignedCoachId) ?? "Unassigned"}</div>
+                <div className="bq-clients-detail-field-value">{coachName(client.assignedCoachId) ?? "Unassigned"}</div>
               </div>
 
               {role === "dept_head" && (
-                <div className="bq-clients-sheets-client-detail-sheet-box">
+                <div className="bq-clients-detail-field">
                   <div className="bq-label">GROUP PLAN</div>
                   {client.groupPlan ? (
                     <>
-                      <div className="bq-clients-sheets-client-detail-sheet-text-2">{client.groupPlan.name}</div>
-                      <div className="bq-clients-sheets-client-detail-sheet-meta">
+                      <div className="bq-clients-detail-field-value">{client.groupPlan.name}</div>
+                      <div className="bq-clients-detail-price-line">
                         {groupPlanLine(client.groupPlan)} · {egp(client.groupPlan.priceAtSale)}
                       </div>
                     </>
                   ) : (
-                    <div className="bq-clients-sheets-client-detail-sheet-text-3">No active plan</div>
+                    <div className="bq-clients-detail-no-plan">No active plan</div>
                   )}
                 </div>
               )}
 
               {pkg ? (
-                <div className="bq-clients-sheets-client-detail-sheet-box">
+                <div className="bq-clients-detail-field">
                   <div className="bq-flex bq-items-center bq-justify-between bq-mb-1-5">
                     <span className="bq-label">CURRENT PACKAGE</span>
                     <PackageStatusPill status={pkg.status} />
                   </div>
                   {pkg.status === "active" && (
-                    <div className="bq-clients-sheets-client-detail-sheet-text-4">
+                    <div className="bq-clients-detail-sessions-left">
                       {pkg.sessionsRemaining} of {pkg.sessionsIncluded} sessions left · {daysLeft(pkg.expiryDate)} days left
                     </div>
                   )}
-                  <div className="bq-clients-sheets-client-detail-sheet-meta">
+                  <div className="bq-clients-detail-price-line">
                     {egp(pkg.priceAtSale)} paid · {egp(pkg.coachCutAtSale)} coach cut
                   </div>
                 </div>
               ) : (
-                <div className="bq-clients-sheets-client-detail-sheet-text-5">No package sold yet.</div>
+                <div className="bq-clients-detail-no-package">No package sold yet.</div>
               )}
 
               {error && (
-                <div className="bq-rise bq-clients-sheets-client-detail-sheet-text-6">
+                <div className="bq-rise bq-clients-detail-error">
                   {error}
                 </div>
               )}
 
               {canDeliver && (
-                <div className="bq-clients-sheets-client-detail-sheet-text-7" data-testid="pt-scan-hint">
+                <div className="bq-clients-detail-pt-hint" data-testid="pt-scan-hint">
                   To log a session, scan the PT code in {client.name.split(" ")[0]}'s app (the + button, or Scan QR).
                 </div>
               )}
@@ -144,12 +144,12 @@ export function ClientDetailSheet({
 
           {mode === "compensate" && (
             <>
-              <div className="bq-clients-sheets-client-detail-sheet-label">GOODWILL WALLET CREDIT</div>
+              <div className="bq-clients-detail-wallet-label">GOODWILL WALLET CREDIT</div>
               <div className="bq-stack bq-rise">
                 <TextField label="AMOUNT (EGP)" value={compAmount} onChange={(e) => setCompAmount(e.target.value)} inputMode="numeric" placeholder="0" />
                 <TextField label="NOTE (OPTIONAL)" value={compNote} onChange={(e) => setCompNote(e.target.value)} placeholder="Why you're compensating them" />
               </div>
-              <div className="bq-clients-sheets-client-detail-sheet-meta-2">
+              <div className="bq-clients-detail-wallet-hint">
                 Adds store credit to {client.name}'s wallet. They can spend it on classes and desk purchases.
               </div>
               {error && (

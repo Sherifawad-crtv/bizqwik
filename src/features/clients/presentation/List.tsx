@@ -47,18 +47,18 @@ export function ClientList({
       {clients.length > 0 && <ClientFilterBar clients={clients} filters={filters} onChange={setFilters} coaches={coachChoices} />}
       {!isMobile && <OverviewCards clients={clients} showGroupPlans={canManage} onPick={(patch) => setFilters({ ...patch, sort: filters.sort } as ClientFilters)} />}
       {canManage && !isMobile && (
-        <div className="bq-clients-list-client-list-meta">
+        <div className="bq-clients-list-desk-note">
           New clients, plans and packages are handled at the front desk.
         </div>
       )}
 
-      <div className="bq-clients-list-client-list-row">
+      <div className="bq-clients-list-roster-header">
         <span className="bq-h2">Roster</span>
         <span data-testid="roster-count" className="bq-meta">
           {filtering ? `${shown.length} of ${clients.length} clients` : `${clients.length} clients`}
         </span>
         {filtering && (
-          <button className="bq-clients-list-client-list-btn"
+          <button className="bq-clients-list-clear-filters"
             onClick={() => setFilters({ ...NO_FILTERS, sort: filters.sort })}
           >
             Clear filters

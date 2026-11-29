@@ -15,15 +15,15 @@ export function OverviewCards({ clients, showGroupPlans, onPick }: { clients: Cl
     { k: "EXPIRING SOON", v: n.expiringSoon, patch: { status: "active", expiry: "7" } },
   ];
   return (
-    <div className="bq-clients-overview-cards-grid">
+    <div className="bq-clients-overview-stats">
       {stats.map((s) => (
         <button
           key={s.k}
           onClick={() => onPick({ ...NO_FILTERS, ...s.patch })}
-          className="bq-card bq-clients-overview-cards-btn"
+          className="bq-card bq-clients-overview-stat"
         >
           <div className="bq-label">{s.k}</div>
-          <div className="tabular bq-clients-overview-cards-title">{s.v}</div>
+          <div className="tabular bq-clients-overview-stat-value">{s.v}</div>
         </button>
       ))}
     </div>

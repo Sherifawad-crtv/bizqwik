@@ -1,19 +1,19 @@
 /* Styles for List.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-clients-list-client-list-meta {
+.bq-clients-list-desk-note {
   font: 400 var(--text-caption-1-size)/1.5 var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin: calc(-1 * var(--space-1-5)) var(--space-0-5) var(--space-4);
 }
 
-.bq-clients-list-client-list-row {
+.bq-clients-list-roster-header {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
   padding: var(--space-0-5) var(--space-0-5) var(--space-2);
 }
 
-.bq-clients-list-client-list-btn {
+.bq-clients-list-clear-filters {
   margin-left: auto;
   border: 0;
   background: none;

@@ -1,11 +1,11 @@
 /* Styles for Sheets.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-clients-sheets-client-detail-sheet-title {
+.bq-clients-detail-name {
   font: 800 var(--text-title-2-size) var(--font-family-body);
   letter-spacing: -.01em;
 }
 
-.bq-clients-sheets-client-detail-sheet-box {
+.bq-clients-detail-field {
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
   border-radius: var(--radius-item);
@@ -13,36 +13,36 @@
   margin-bottom: var(--space-2);
 }
 
-.bq-clients-sheets-client-detail-sheet-text {
+.bq-clients-detail-conditions {
   font: 600 var(--text-body-size)/1.4 var(--font-family-body);
 }
 
-.bq-clients-sheets-client-detail-sheet-text-2 {
+.bq-clients-detail-field-value {
   font: 600 var(--text-callout-size) var(--font-family-body);
 }
 
-.bq-clients-sheets-client-detail-sheet-meta {
+.bq-clients-detail-price-line {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
 }
 
-.bq-clients-sheets-client-detail-sheet-text-3 {
+.bq-clients-detail-no-plan {
   font: 600 var(--text-body-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }
 
-.bq-clients-sheets-client-detail-sheet-text-4 {
+.bq-clients-detail-sessions-left {
   font: 600 var(--text-body-size) var(--font-family-body);
   margin-bottom: var(--space-1);
 }
 
-.bq-clients-sheets-client-detail-sheet-text-5 {
+.bq-clients-detail-no-package {
   font: 500 var(--text-subheadline-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin-bottom: var(--space-2);
 }
 
-.bq-clients-sheets-client-detail-sheet-text-6 {
+.bq-clients-detail-error {
   margin-bottom: var(--space-2);
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-danger-default);
@@ -51,7 +51,7 @@
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-clients-sheets-client-detail-sheet-text-7 {
+.bq-clients-detail-pt-hint {
   margin-top: var(--space-1-5);
   font: 500 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-secondary-default);
@@ -60,14 +60,14 @@
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-clients-sheets-client-detail-sheet-label {
+.bq-clients-detail-wallet-label {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
   margin-bottom: var(--space-2);
 }
 
-.bq-clients-sheets-client-detail-sheet-meta-2 {
+.bq-clients-detail-wallet-hint {
   margin-top: var(--space-2);
   font: 400 var(--text-caption-1-size)/1.5 var(--font-family-mono);
   color: var(--color-text-tertiary-default);

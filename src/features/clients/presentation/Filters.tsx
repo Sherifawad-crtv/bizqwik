@@ -71,12 +71,12 @@ export function ClientFilterBar({
   return (
     <div className="bq-mb-4" data-testid="client-filters">
       <div className="bq-flex bq-gap-2">
-        <label className="bq-clients-filters-client-filter-bar-label"
+        <label className="bq-clients-filters-search"
         >
           <span className="bq-fg-tertiary bq-flex">
             <Icon name="search" size={18} />
           </span>
-          <input className="bq-clients-filters-client-filter-bar-input"
+          <input className="bq-clients-filters-search-input"
             aria-label="Search clients"
             value={filters.q}
             onChange={(e) => set({ q: e.target.value })}
@@ -90,29 +90,29 @@ export function ClientFilterBar({
         >
           Filters
           {inSheet > 0 && (
-            <span className="bq-clients-filters-client-filter-bar-title" data-testid="filter-badge">
+            <span className="bq-clients-filters-badge" data-testid="filter-badge">
               {inSheet}
             </span>
           )}
         </button>
       </div>
 
-      <div className="bq-clients-filters-client-filter-bar-row">
+      <div className="bq-clients-filters-status-chips">
         {STATUS_CHIPS.map((o) => (
           <Chip key={o.value} on={filters.status === o.value} onClick={() => set({ status: o.value })} testId={`status-${o.value}`}>
-            {o.label} <span className="tabular bq-clients-filters-client-filter-bar-part">{count(o.value)}</span>
+            {o.label} <span className="tabular bq-clients-filters-status-count">{count(o.value)}</span>
           </Chip>
         ))}
       </div>
 
       <Sheet open={open} onClose={() => setOpen(false)}>
-        <div className="bq-clients-filters-client-filter-bar-title-2">Filters</div>
+        <div className="bq-clients-filters-sheet-heading">Filters</div>
 
         <FilterGroup label="PLAN">
           <Chip on={filters.plan === ""} onClick={() => set({ plan: "" })}>All plans</Chip>
           {plans.map((p) => (
             <Chip key={p.name} on={filters.plan === p.name} onClick={() => set({ plan: p.name })}>
-              {p.name} <span className="tabular bq-clients-filters-client-filter-bar-part-2">{p.count}</span>
+              {p.name} <span className="tabular bq-clients-filters-plan-count">{p.count}</span>
             </Chip>
           ))}
         </FilterGroup>
@@ -129,13 +129,13 @@ export function ClientFilterBar({
           ))}
         </FilterGroup>
         {filters.expiry === "custom" && (
-          <div className="bq-clients-filters-client-filter-bar-grid">
+          <div className="bq-clients-filters-date-range">
             <div>
-              <div className="bq-clients-filters-client-filter-bar-label-2">FROM</div>
+              <div className="bq-clients-filters-date-label">FROM</div>
               <DateField value={filters.from || todayIso()} max={filters.to || undefined} onChange={(from) => set({ from })} />
             </div>
             <div>
-              <div className="bq-clients-filters-client-filter-bar-label-2">TO</div>
+              <div className="bq-clients-filters-date-label">TO</div>
               <DateField value={filters.to || plusDays(todayIso(), 30)} min={filters.from || undefined} onChange={(to) => set({ to })} />
             </div>
           </div>

@@ -1,6 +1,6 @@
 /* Styles for Roster.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-clients-roster-row-action-button-btn {
+.bq-clients-roster-row-action {
   width: 32px;
   height: 32px;
   flex: none;
@@ -12,7 +12,7 @@
   justify-content: center;
 }
 
-.bq-clients-roster-client-roster-title {
+.bq-clients-roster-row-name {
   font: 700 var(--text-callout-size) var(--font-family-body);
   letter-spacing: -.01em;
   white-space: nowrap;
@@ -20,7 +20,7 @@
   text-overflow: ellipsis;
 }
 
-.bq-clients-roster-client-roster-meta {
+.bq-clients-roster-row-meta {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   white-space: nowrap;
@@ -28,7 +28,7 @@
   text-overflow: ellipsis;
 }
 
-.bq-clients-roster-client-roster-label {
+.bq-clients-roster-column-headers {
   display: grid;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-5);
@@ -38,7 +38,7 @@
   color: var(--color-text-secondary-default);
 }
 
-.bq-clients-roster-client-desktop-row-grid {
+.bq-clients-roster-desktop-row {
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4) var(--space-5);
@@ -47,14 +47,14 @@
   cursor: pointer;
 }
 
-.bq-clients-roster-client-desktop-row-text {
+.bq-clients-roster-desktop-name {
   font: 600 var(--text-callout-size) var(--font-family-body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.bq-clients-roster-client-desktop-row-meta {
+.bq-clients-roster-desktop-meta {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   min-width: 0;

@@ -27,7 +27,7 @@ function RowActionButton({
   onClick: () => void;
 }) {
   return (
-    <button className="bq-clients-roster-row-action-button-btn"
+    <button className="bq-clients-roster-row-action"
       onClick={(e) => {
         e.stopPropagation();
         onClick();
@@ -97,8 +97,8 @@ export function ClientRoster({
           >
             <Avatar name={c.name} size={38} />
             <div className="bq-grow">
-              <div className="bq-clients-roster-client-roster-title">{c.name}</div>
-              <div className="bq-clients-roster-client-roster-meta">{metaFor(c)}</div>
+              <div className="bq-clients-roster-row-name">{c.name}</div>
+              <div className="bq-clients-roster-row-meta">{metaFor(c)}</div>
               <div className="bq-mt-2 bq-flex bq-gap-2 bq-items-center bq-wrap">
                 {pillFor(c)}
                 {subFor(c) && <span className="bq-meta">{subFor(c)}</span>}
@@ -125,7 +125,7 @@ export function ClientRoster({
 
   return (
     <div className="bq-panel">
-      <div className="bq-clients-roster-client-roster-label" style={{ gridTemplateColumns: rosterGrid(canManage) }}>
+      <div className="bq-clients-roster-column-headers" style={{ gridTemplateColumns: rosterGrid(canManage) }}>
         <span>CLIENT</span>
         <span>{showAssignedCoach ? "COACH" : "PACKAGE"}</span>
         <span>STATUS</span>
@@ -173,7 +173,7 @@ function ClientDesktopRow({
 }) {
   const [hovered, setHovered] = useState(false);
   return (
-    <div className="bq-clients-roster-client-desktop-row-grid"
+    <div className="bq-clients-roster-desktop-row"
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -182,11 +182,11 @@ function ClientDesktopRow({
       <div className="bq-flex bq-items-center bq-gap-3 bq-min-w-0">
         <Avatar name={client.name} size={32} />
         <div className="bq-min-w-0">
-          <div className="bq-clients-roster-client-desktop-row-text">{client.name}</div>
+          <div className="bq-clients-roster-desktop-name">{client.name}</div>
           {sub && <div className="bq-meta">{sub}</div>}
         </div>
       </div>
-      <div className="bq-clients-roster-client-desktop-row-meta">{meta}</div>
+      <div className="bq-clients-roster-desktop-meta">{meta}</div>
       <div>{pill}</div>
       <div className="tabular bq-stat-sm bq-text-right">{value}</div>
       <div className="bq-flex bq-justify-end bq-items-center bq-gap-1-5 bq-fg-tertiary">
