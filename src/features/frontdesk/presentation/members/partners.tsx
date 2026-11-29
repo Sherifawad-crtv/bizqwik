@@ -43,21 +43,21 @@ export function PartnerPicker({ type, buyerId, picked, onChange }: { type: Group
     setErr(null);
   };
   return (
-    <div className="bq-frontdesk-partners-partner-picker-stack">
-      <div className="bq-frontdesk-partners-partner-picker-text">
+    <div className="bq-frontdesk-partners-partner-picker">
+      <div className="bq-frontdesk-partners-partner-picker-note">
         Shared by {seats}: {each} classes and {fmt(type.price / seats)} EGP each, {type.durationMonths} months from today. Each person gets their own plan.
       </div>
       {picked.map((p, i) => (
-        <div className="bq-frontdesk-partners-partner-picker-title" key={i}>
+        <div className="bq-frontdesk-partners-partner-picker-picked" key={i}>
           <span className="bq-flex-1">{labelOf(p)}</span>
-          <button className="bq-scale bq-frontdesk-partners-partner-picker-btn" onClick={() => onChange(picked.filter((_, j) => j !== i))} aria-label="Remove">Remove</button>
+          <button className="bq-scale bq-frontdesk-partners-partner-picker-remove" onClick={() => onChange(picked.filter((_, j) => j !== i))} aria-label="Remove">Remove</button>
         </div>
       ))}
       {picked.length < seats - 1 && !adding && (
         <>
           <SearchField value={q} onChange={setQ} placeholder="Search the other client" />
           {results.map((c) => (
-            <button key={c.id} className="bq-scale bq-frontdesk-partners-partner-picker-btn-2" onClick={() => { onChange([...picked, { clientId: c.id, label: c.name }]); setQ(""); }}>
+            <button key={c.id} className="bq-scale bq-frontdesk-partners-partner-picker-option" onClick={() => { onChange([...picked, { clientId: c.id, label: c.name }]); setQ(""); }}>
               {c.name}
               {c.phone && <span className="bq-meta"> · {c.phone}</span>}
             </button>
@@ -108,7 +108,7 @@ export function GroupOfferSelect({ value, onChange, planTypes, series }: { value
                 <span className="bq-frontdesk-partners-group-offer-select-title">{name}</span>
                 <span className="bq-frontdesk-partners-group-offer-select-meta">{rest.join(" · ")}</span>
               </span>
-              <span className="bq-frontdesk-partners-group-offer-select-meta-2" style={{ color: on ? "var(--color-bg-fill-primary-active)" : "var(--color-text-primary-default)" }}>{price}</span>
+              <span className="bq-frontdesk-partners-group-offer-select-price" style={{ color: on ? "var(--color-bg-fill-primary-active)" : "var(--color-text-primary-default)" }}>{price}</span>
             </button>
           );
         })}

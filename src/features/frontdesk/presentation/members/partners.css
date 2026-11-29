@@ -1,6 +1,6 @@
 /* Styles for partners.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-partners-partner-picker-stack {
+.bq-frontdesk-partners-partner-picker {
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
   border-radius: var(--radius-item);
@@ -10,19 +10,19 @@
   gap: var(--space-2);
 }
 
-.bq-frontdesk-partners-partner-picker-text {
+.bq-frontdesk-partners-partner-picker-note {
   font: 400 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-secondary-default);
 }
 
-.bq-frontdesk-partners-partner-picker-title {
+.bq-frontdesk-partners-partner-picker-picked {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   font: 700 var(--text-body-size) var(--font-family-body);
 }
 
-.bq-frontdesk-partners-partner-picker-btn {
+.bq-frontdesk-partners-partner-picker-remove {
   border: 0;
   background: none;
   color: var(--color-text-secondary-default);
@@ -30,7 +30,7 @@
   font: 600 var(--text-footnote-size) var(--font-family-body);
 }
 
-.bq-frontdesk-partners-partner-picker-btn-2 {
+.bq-frontdesk-partners-partner-picker-option {
   text-align: left;
   min-height: var(--size-touch);
   border: 0;
@@ -53,6 +53,6 @@
   margin-top: var(--space-0-5);
 }
 
-.bq-frontdesk-partners-group-offer-select-meta-2 {
+.bq-frontdesk-partners-group-offer-select-price {
   font: 800 var(--text-title-3-size) var(--font-family-mono);
 }

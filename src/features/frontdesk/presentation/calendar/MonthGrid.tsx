@@ -11,21 +11,21 @@ export function MonthGrid({ cursor, today, on, wide, onDay, onOpen }: { cursor: 
   const cells = Array.from({ length: weeks * 7 }, (_, i) => addDays(first, i - lead));
   const shownChips = wide ? 3 : 2;
   return (
-    <div className="bq-frontdesk-month-grid-stack">
-      <div className="bq-frontdesk-month-grid">
+    <div className="bq-frontdesk-month-grid-root">
+      <div className="bq-frontdesk-month-grid-weekdays">
         {WEEKDAY_ORDER.map((w) => (
-          <div className="bq-frontdesk-month-grid-label" key={w}>
+          <div className="bq-frontdesk-month-grid-weekday" key={w}>
             {WEEKDAY_SHORT[w].toUpperCase()}
           </div>
         ))}
       </div>
-      <div className="bq-frontdesk-month-grid-2" style={{ gridTemplateRows: `repeat(${weeks}, minmax(${wide ? 104 : 84}px, 1fr))` }}>
+      <div className="bq-frontdesk-month-grid-days" style={{ gridTemplateRows: `repeat(${weeks}, minmax(${wide ? 104 : 84}px, 1fr))` }}>
         {cells.map((d) => {
           const items = on(d);
           const inMonth = d.getMonth() === cursor.getMonth();
           const isToday = dayKey(d) === dayKey(today);
           return (
-            <div className="bq-frontdesk-month-grid-stack-2"
+            <div className="bq-frontdesk-month-grid-day"
               key={dayKey(d)}
               data-testid="month-day"
               role="button"
@@ -35,13 +35,13 @@ export function MonthGrid({ cursor, today, on, wide, onDay, onOpen }: { cursor: 
               onKeyDown={(e) => e.key === "Enter" && onDay(d)}
               style={{ opacity: inMonth ? 1 : 0.45 }}
             >
-              <span className="bq-frontdesk-month-grid-title"
+              <span className="bq-frontdesk-month-grid-day-number"
                 style={{ background: isToday ? "var(--color-bg-fill-primary-default)" : "transparent", color: isToday ? "var(--color-bg-surface-primary-default)" : "var(--color-text-primary-default)" }}
               >
                 {d.getDate()}
               </span>
               {items.slice(0, shownChips).map((c) => (
-                <button className="bq-frontdesk-month-grid-btn"
+                <button className="bq-frontdesk-month-grid-chip"
                   key={c.id}
                   type="button"
                   data-testid="calendar-class"
@@ -53,7 +53,7 @@ export function MonthGrid({ cursor, today, on, wide, onDay, onOpen }: { cursor: 
                   {wide ? `${clock(new Date(c.startsAt)).replace(" ", "").toLowerCase()} ${c.title}` : c.title}
                 </button>
               ))}
-              {items.length > shownChips && <span className="bq-frontdesk-month-grid-meta">+{items.length - shownChips} more</span>}
+              {items.length > shownChips && <span className="bq-frontdesk-month-grid-more">+{items.length - shownChips} more</span>}
             </div>
           );
         })}

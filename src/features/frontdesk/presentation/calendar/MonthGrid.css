@@ -1,6 +1,6 @@
 /* Styles for MonthGrid.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-month-grid-stack {
+.bq-frontdesk-month-grid-root {
   flex: 1;
   min-height: 0;
   display: flex;
@@ -8,14 +8,14 @@
   overflow: auto;
 }
 
-.bq-frontdesk-month-grid {
+.bq-frontdesk-month-grid-weekdays {
   flex: none;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   border-bottom: var(--border-divider);
 }
 
-.bq-frontdesk-month-grid-label {
+.bq-frontdesk-month-grid-weekday {
   text-align: center;
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .06em;
@@ -23,13 +23,13 @@
   padding: var(--space-2) 0;
 }
 
-.bq-frontdesk-month-grid-2 {
+.bq-frontdesk-month-grid-days {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
-.bq-frontdesk-month-grid-stack-2 {
+.bq-frontdesk-month-grid-day {
   min-width: 0;
   padding: var(--space-1);
   cursor: pointer;
@@ -41,7 +41,7 @@
   overflow: hidden;
 }
 
-.bq-frontdesk-month-grid-title {
+.bq-frontdesk-month-grid-day-number {
   align-self: center;
   min-width: 26px;
   height: 26px;
@@ -53,7 +53,7 @@
   font: 700 var(--text-footnote-size) var(--font-family-body);
 }
 
-.bq-frontdesk-month-grid-btn {
+.bq-frontdesk-month-grid-chip {
   border: 0;
   text-align: left;
   cursor: pointer;
@@ -68,7 +68,7 @@
   min-width: 0;
 }
 
-.bq-frontdesk-month-grid-meta {
+.bq-frontdesk-month-grid-more {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   padding-left: var(--space-1);

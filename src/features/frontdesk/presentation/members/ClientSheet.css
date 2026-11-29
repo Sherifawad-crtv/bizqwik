@@ -1,38 +1,38 @@
 /* Styles for ClientSheet.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-client-sheet-meta {
+.bq-frontdesk-client-sheet-phone {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin-top: calc(-1 * var(--space-2));
   margin-bottom: var(--space-4);
 }
 
-.bq-frontdesk-client-sheet-box {
+.bq-frontdesk-client-sheet-plan {
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
   border-radius: var(--radius-item);
   padding: var(--space-4) var(--space-4);
 }
 
-.bq-frontdesk-client-sheet-title {
+.bq-frontdesk-client-sheet-plan-title {
   font: 800 var(--text-title-3-size) var(--font-family-body);
   flex: 1;
   min-width: 0;
 }
 
-.bq-frontdesk-client-sheet-meta-2 {
+.bq-frontdesk-client-sheet-plan-detail {
   font: 400 var(--text-subheadline-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-1);
 }
 
-.bq-frontdesk-client-sheet-meta-3 {
+.bq-frontdesk-client-sheet-plan-until {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-0-5);
 }
 
-.bq-frontdesk-client-sheet-text {
+.bq-frontdesk-client-sheet-package {
   font: 600 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-primary-default);
   margin-top: var(--space-2);
@@ -40,17 +40,17 @@
   border-top: var(--border-divider);
 }
 
-.bq-frontdesk-client-sheet-meta-4 {
+.bq-frontdesk-client-sheet-info {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1-5);
 }
 
-.bq-frontdesk-client-sheet-btn {
+.bq-frontdesk-client-sheet-check-in {
   flex: 2;
 }
 
-.bq-frontdesk-client-sheet-btn-2 {
+.bq-frontdesk-client-sheet-more-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -65,13 +65,13 @@
   cursor: pointer;
 }
 
-.bq-frontdesk-client-sheet-box-2 {
+.bq-frontdesk-client-sheet-more-actions {
   border: var(--border-outline);
   border-radius: var(--radius-item);
   overflow: hidden;
 }
 
-.bq-frontdesk-client-sheet-meta-5 {
+.bq-frontdesk-client-sheet-refund-note {
   font: 400 var(--text-caption-1-size)/1.5 var(--font-family-mono);
   color: var(--color-text-tertiary-default);
 }

@@ -1,12 +1,12 @@
 /* Styles for CreateClientSheet.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-create-client-sheet-row {
+.bq-frontdesk-create-client-sheet-steps {
   display: flex;
   gap: var(--space-1-5);
   margin: calc(-1 * var(--space-1-5)) 0 var(--space-4);
 }
 
-.bq-frontdesk-create-client-sheet-box {
+.bq-frontdesk-create-client-sheet-step {
   flex: 1;
   height: 4px;
   border-radius: var(--radius-full);
@@ -18,14 +18,14 @@
   color: var(--color-text-tertiary-default);
 }
 
-.bq-frontdesk-create-client-sheet-row-2 {
+.bq-frontdesk-create-client-sheet-summary-row {
   display: flex;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-bottom: var(--border-divider);
 }
 
-.bq-frontdesk-create-client-sheet-label {
+.bq-frontdesk-create-client-sheet-summary-label {
   flex: none;
   width: 84px;
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
@@ -34,14 +34,14 @@
   padding-top: var(--space-1);
 }
 
-.bq-frontdesk-create-client-sheet-text {
+.bq-frontdesk-create-client-sheet-summary-value {
   min-width: 0;
   flex: 1;
   font: 600 var(--text-body-size)/1.4 var(--font-family-body);
   overflow-wrap: anywhere;
 }
 
-.bq-frontdesk-create-client-sheet-row-3 {
+.bq-frontdesk-create-client-sheet-total {
   display: flex;
   align-items: baseline;
   gap: var(--space-3);
@@ -49,14 +49,14 @@
   background: var(--color-bg-surface-secondary-default);
 }
 
-.bq-frontdesk-create-client-sheet-label-2 {
+.bq-frontdesk-create-client-sheet-total-label {
   flex: 1;
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
 }
 
-.bq-frontdesk-create-client-sheet-title {
+.bq-frontdesk-create-client-sheet-total-amount {
   font: 800 var(--text-title-2-size) var(--font-family-body);
   letter-spacing: -.02em;
 }

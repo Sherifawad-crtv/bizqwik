@@ -139,23 +139,23 @@ export function ClientSheet({
         ) : mode === "view" ? (
           <>
             <SheetHeading kicker="CLIENT" title={shown.name} />
-            {shown.phone && <div className="bq-frontdesk-client-sheet-meta">{shown.phone}</div>}
+            {shown.phone && <div className="bq-frontdesk-client-sheet-phone">{shown.phone}</div>}
 
-            <div className="bq-frontdesk-client-sheet-box">
+            <div className="bq-frontdesk-client-sheet-plan">
               <div className="bq-flex bq-items-center bq-gap-2">
-                <div className="bq-frontdesk-client-sheet-title">{summary.title}</div>
+                <div className="bq-frontdesk-client-sheet-plan-title">{summary.title}</div>
                 <PlanPill client={shown} />
               </div>
-              <div className="bq-frontdesk-client-sheet-meta-2">{summary.detail}</div>
-              {plan && plan.kind === "bundle" && <div className="bq-frontdesk-client-sheet-meta-3">Until {dateLabel(plan.expiresAt.slice(0, 10))}</div>}
+              <div className="bq-frontdesk-client-sheet-plan-detail">{summary.detail}</div>
+              {plan && plan.kind === "bundle" && <div className="bq-frontdesk-client-sheet-plan-until">Until {dateLabel(plan.expiresAt.slice(0, 10))}</div>}
               {packageActive && plan && (
-                <div className="bq-frontdesk-client-sheet-text">
+                <div className="bq-frontdesk-client-sheet-package">
                   + {bType?.name ?? "Package"}: {pkg!.sessionsRemaining} of {pkg!.sessionsIncluded} sessions left
                 </div>
               )}
-              {coachName && !solo && <div className="bq-frontdesk-client-sheet-meta-4">Coach: {coachName}</div>}
+              {coachName && !solo && <div className="bq-frontdesk-client-sheet-info">Coach: {coachName}</div>}
               {sheetLocations.length > 0 && (
-                <div className="bq-frontdesk-client-sheet-meta-4">Location: {locationName(sheetLocations, shown.homeLocationId) ?? "Not set"}</div>
+                <div className="bq-frontdesk-client-sheet-info">Location: {locationName(sheetLocations, shown.homeLocationId) ?? "Not set"}</div>
               )}
             </div>
             {solo && packageActive && pkg && me && pkg.coachId === me.id && (
@@ -179,7 +179,7 @@ export function ClientSheet({
               // can only start once the running one ends, so "Sell" offers what can be
               // sold now: a group plan if none is running, else a PT package.
               <div className="bq-flex bq-gap-2 bq-mt-4">
-                <Button className="bq-frontdesk-client-sheet-btn" fullWidth size="lg" onClick={() => onCheckIn(shown)}>
+                <Button className="bq-frontdesk-client-sheet-check-in" fullWidth size="lg" onClick={() => onCheckIn(shown)}>
                   Check in
                 </Button>
                 {(!plan || !packageActive) && (
@@ -205,14 +205,14 @@ export function ClientSheet({
             )}
 
             <button
-              className="bq-scale bq-frontdesk-client-sheet-btn-2"
+              className="bq-scale bq-frontdesk-client-sheet-more-toggle"
               onClick={() => setShowMore((v) => !v)}
               aria-expanded={showMore}
             >
               {showMore ? "Fewer options" : "More options"}
             </button>
             <Reveal show={showMore}>
-              <div className="bq-frontdesk-client-sheet-box-2">
+              <div className="bq-frontdesk-client-sheet-more-actions">
                 {[
                   !plan && summary.tone === "active" ? { label: "Sell a group plan", go: () => setMode("sell-plan") } : null,
                   !packageActive ? { label: pkg ? "Renew package" : "Sell a package", go: () => setMode("renew-package") } : null,
@@ -247,7 +247,7 @@ export function ClientSheet({
                 <>
                   <TextField label="AMOUNT (EGP)" value={refundAmount} onChange={(e) => setRefundAmount(e.target.value)} inputMode="decimal" placeholder="0" />
                   {refundable && (
-                    <div className="bq-frontdesk-client-sheet-meta-5">
+                    <div className="bq-frontdesk-client-sheet-refund-note">
                       Up to {fmt(refundable.refundable)} EGP · {fmt(refundable.paid)} paid, {fmt(refundable.refunded)} already refunded.
                     </div>
                   )}
@@ -259,7 +259,7 @@ export function ClientSheet({
                     ]}
                     onChange={(v) => setRefundDest(v as "wallet" | "desk")}
                   />
-                  <div className="bq-frontdesk-client-sheet-meta-5">
+                  <div className="bq-frontdesk-client-sheet-refund-note">
                     {refundDest === "wallet"
                       ? "Adds store credit to their wallet (expires per the org's policy)."
                       : solo ? "You send the money yourself on InstaPay — this just records it." : "You hand back cash/card outside Bizqwik — this just records the amount."}
@@ -270,7 +270,7 @@ export function ClientSheet({
               {mode === "invite" && (
                 <>
                   <TextField label="EMAIL" value={email} onChange={(e) => setEmail(e.target.value)} inputMode="email" placeholder="member@email.com" />
-                  <div className="bq-frontdesk-client-sheet-meta-5">
+                  <div className="bq-frontdesk-client-sheet-refund-note">
                     They'll use this email to sign in to the branded member app.
                   </div>
                 </>

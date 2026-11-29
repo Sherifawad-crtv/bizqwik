@@ -15,7 +15,7 @@ import "./shared.css";
 export function SectionLink({ children, onClick }: { children: ReactNode; onClick: () => void }) {
   return (
     <button
-      className="bq-scale bq-frontdesk-shared-section-link-btn"
+      className="bq-scale bq-frontdesk-shared-section-link"
       onClick={onClick}
     >
       {children} <Icon name="chevron-right" size={16} />
@@ -74,7 +74,7 @@ export function ClientPicker({
             <button
               key={c.id}
               onClick={() => onPick(c)}
-              className={cx(`bq-plain bq-listrow bq-listrow--compact ${!(i === shown.length - 1) ? "bq-listrow--divider" : ""}`, "bq-frontdesk-shared-client-picker-btn")}
+              className={cx(`bq-plain bq-listrow bq-listrow--compact ${!(i === shown.length - 1) ? "bq-listrow--divider" : ""}`, "bq-frontdesk-shared-client-picker-row")}
             >
               <div className="bq-grow">
                 <div className="bq-frontdesk-shared-client-picker-title">{c.name}</div>

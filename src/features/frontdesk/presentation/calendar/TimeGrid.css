@@ -1,13 +1,13 @@
 /* Styles for TimeGrid.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-time-grid-size {
+.bq-frontdesk-time-grid-scroller {
   flex: 1;
   min-height: 0;
   overflow: auto;
   position: relative;
 }
 
-.bq-frontdesk-time-grid {
+.bq-frontdesk-time-grid-header {
   position: sticky;
   top: 0;
   z-index: 3;
@@ -16,7 +16,7 @@
   border-bottom: var(--border-divider);
 }
 
-.bq-frontdesk-time-grid-btn {
+.bq-frontdesk-time-grid-day-header {
   border: 0;
   background: none;
   padding: var(--space-2) var(--space-1);
@@ -24,12 +24,12 @@
   border-left: var(--border-divider);
 }
 
-.bq-frontdesk-time-grid-label {
+.bq-frontdesk-time-grid-day-weekday {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .06em;
 }
 
-.bq-frontdesk-time-grid-title {
+.bq-frontdesk-time-grid-day-date {
   margin: var(--space-0-5) auto 0;
   width: 36px;
   height: 36px;
@@ -40,20 +40,20 @@
   font: 800 var(--text-title-3-size) var(--font-family-body);
 }
 
-.bq-frontdesk-time-grid-meta {
+.bq-frontdesk-time-grid-hour-label {
   position: absolute;
   right: 8px;
   font: 500 var(--text-caption-2-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
 }
 
-.bq-frontdesk-time-grid-part {
+.bq-frontdesk-time-grid-day-column {
   position: relative;
   border-left: var(--border-divider);
   background-image: linear-gradient(var(--color-border-primary-default) 1px, transparent 1px);
 }
 
-.bq-frontdesk-time-grid-btn-2 {
+.bq-frontdesk-time-grid-event {
   position: absolute;
   text-align: left;
   border: 0;
@@ -67,21 +67,21 @@
   min-width: 0;
 }
 
-.bq-frontdesk-time-grid-title-2 {
+.bq-frontdesk-time-grid-event-title {
   font: 700 var(--text-footnote-size)/1.2 var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-frontdesk-time-grid-meta-2 {
+.bq-frontdesk-time-grid-event-detail {
   font: 500 var(--text-caption-2-size) var(--font-family-mono);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-frontdesk-time-grid-layer {
+.bq-frontdesk-time-grid-now-line {
   position: absolute;
   left: 0;
   right: 0;
@@ -91,7 +91,7 @@
   pointer-events: none;
 }
 
-.bq-frontdesk-time-grid-layer-2 {
+.bq-frontdesk-time-grid-now-dot {
   position: absolute;
   left: -5px;
   top: -6px;
@@ -101,7 +101,7 @@
   background: var(--color-text-status-danger-default);
 }
 
-.bq-frontdesk-time-grid-text {
+.bq-frontdesk-time-grid-empty {
   position: sticky;
   bottom: 16px;
   text-align: center;
@@ -110,7 +110,7 @@
   color: var(--color-text-secondary-default);
 }
 
-.bq-frontdesk-time-grid-box {
+.bq-frontdesk-time-grid-empty-label {
   background: var(--color-bg-surface-primary-default);
   border: var(--border-outline);
   border-radius: var(--radius-full);

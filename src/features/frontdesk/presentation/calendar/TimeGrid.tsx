@@ -35,23 +35,23 @@ export function TimeGrid({ days, today, now, on, narrow, onDay, onOpen }: { days
   const empty = columns === 1 && on(days[0]).length === 0;
 
   return (
-    <div className="bq-frontdesk-time-grid-size" ref={scroller} data-testid="time-grid">
+    <div className="bq-frontdesk-time-grid-scroller" ref={scroller} data-testid="time-grid">
       <div style={{ minWidth: GUTTER + columns * colMin }}>
         {/* Day headers stay in view while the hours scroll. */}
-        <div className="bq-frontdesk-time-grid" style={{ gridTemplateColumns: template }}>
+        <div className="bq-frontdesk-time-grid-header" style={{ gridTemplateColumns: template }}>
           <div />
           {days.map((d) => {
             const isToday = dayKey(d) === dayKey(today);
             return (
-              <button className="bq-frontdesk-time-grid-btn"
+              <button className="bq-frontdesk-time-grid-day-header"
                 key={dayKey(d)}
                 type="button"
                 data-testid="week-day"
                 onClick={() => onDay(d)}
                 style={{ cursor: columns > 1 ? "pointer" : "default" }}
               >
-                <div className="bq-frontdesk-time-grid-label" style={{ color: isToday ? "var(--color-bg-fill-primary-active)" : "var(--color-text-secondary-default)" }}>{WEEKDAY_SHORT[d.getDay()].toUpperCase()}</div>
-                <div className="bq-frontdesk-time-grid-title"
+                <div className="bq-frontdesk-time-grid-day-weekday" style={{ color: isToday ? "var(--color-bg-fill-primary-active)" : "var(--color-text-secondary-default)" }}>{WEEKDAY_SHORT[d.getDay()].toUpperCase()}</div>
+                <div className="bq-frontdesk-time-grid-day-date"
                   style={{ background: isToday ? "var(--color-bg-fill-primary-default)" : "transparent", color: isToday ? "var(--color-bg-surface-primary-default)" : "var(--color-text-primary-default)" }}
                 >
                   {d.getDate()}
@@ -64,7 +64,7 @@ export function TimeGrid({ days, today, now, on, narrow, onDay, onOpen }: { days
         <div className="bq-grid bq-relative" style={{ gridTemplateColumns: template }}>
           <div className="bq-relative" style={{ height: 24 * HOUR_H }}>
             {Array.from({ length: 24 }, (_, h) => (
-              <div className="bq-frontdesk-time-grid-meta" key={h} style={{ top: h * HOUR_H - 7 }}>
+              <div className="bq-frontdesk-time-grid-hour-label" key={h} style={{ top: h * HOUR_H - 7 }}>
                 {hourLabel(h)}
               </div>
             ))}
@@ -72,30 +72,30 @@ export function TimeGrid({ days, today, now, on, narrow, onDay, onOpen }: { days
           {days.map((d) => {
             const isToday = dayKey(d) === dayKey(today);
             return (
-              <div className="bq-frontdesk-time-grid-part"
+              <div className="bq-frontdesk-time-grid-day-column"
                 key={dayKey(d)}
                 style={{ height: 24 * HOUR_H, backgroundSize: `100% ${HOUR_H}px` }}
               >
                 {layoutDay(on(d)).map((e) => {
                   const height = Math.max(((e.end - e.start) / 60) * HOUR_H - 2, 30);
                   return (
-                    <button className="bq-frontdesk-time-grid-btn-2"
+                    <button className="bq-frontdesk-time-grid-event"
                       key={e.c.id}
                       type="button"
                       data-testid="calendar-class"
                       onClick={() => onOpen(e.c)}
                       style={{ top: (e.start / 60) * HOUR_H + 1, height, left: `calc(${(e.lane / e.lanes) * 100}% + 2px)`, width: `calc(${100 / e.lanes}% - 4px)` }}
                     >
-                      <div className="bq-frontdesk-time-grid-title-2">{e.c.title}</div>
-                      <div className="bq-frontdesk-time-grid-meta-2">
+                      <div className="bq-frontdesk-time-grid-event-title">{e.c.title}</div>
+                      <div className="bq-frontdesk-time-grid-event-detail">
                         {clock(new Date(e.c.startsAt))} · {e.c.bookedCount ?? 0} booked
                       </div>
                     </button>
                   );
                 })}
                 {isToday && (
-                  <div className="bq-frontdesk-time-grid-layer" aria-hidden style={{ top: (minutesOf(now) / 60) * HOUR_H }}>
-                    <span className="bq-frontdesk-time-grid-layer-2" />
+                  <div className="bq-frontdesk-time-grid-now-line" aria-hidden style={{ top: (minutesOf(now) / 60) * HOUR_H }}>
+                    <span className="bq-frontdesk-time-grid-now-dot" />
                   </div>
                 )}
               </div>
@@ -104,8 +104,8 @@ export function TimeGrid({ days, today, now, on, narrow, onDay, onOpen }: { days
         </div>
       </div>
       {empty && (
-        <div className="bq-frontdesk-time-grid-text">
-          <span className="bq-frontdesk-time-grid-box">No classes this day</span>
+        <div className="bq-frontdesk-time-grid-empty">
+          <span className="bq-frontdesk-time-grid-empty-label">No classes this day</span>
         </div>
       )}
     </div>

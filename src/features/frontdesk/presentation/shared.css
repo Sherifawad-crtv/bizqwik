@@ -1,6 +1,6 @@
 /* Styles for shared.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-shared-section-link-btn {
+.bq-frontdesk-shared-section-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-0-5);
@@ -33,7 +33,7 @@
   color: var(--color-text-primary-default);
 }
 
-.bq-frontdesk-shared-client-picker-btn {
+.bq-frontdesk-shared-client-picker-row {
   width: 100%;
   min-height: 64px;
   background: none;

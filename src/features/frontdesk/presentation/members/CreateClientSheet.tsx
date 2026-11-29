@@ -111,9 +111,9 @@ export function CreateClientSheet({
       ) : (
         <>
           <SheetHeading kicker={`NEW CLIENT · STEP ${step + 1} OF ${CREATE_STEPS.length}`} title={CREATE_STEPS[step]} />
-          <div className="bq-frontdesk-create-client-sheet-row" aria-hidden>
+          <div className="bq-frontdesk-create-client-sheet-steps" aria-hidden>
             {CREATE_STEPS.map((s, i) => (
-              <span className="bq-frontdesk-create-client-sheet-box" key={s} style={{ background: i <= step ? "var(--color-bg-fill-primary-default)" : "var(--color-border-primary-default)" }} />
+              <span className="bq-frontdesk-create-client-sheet-step" key={s} style={{ background: i <= step ? "var(--color-bg-fill-primary-default)" : "var(--color-border-primary-default)" }} />
             ))}
           </div>
 
@@ -179,14 +179,14 @@ export function CreateClientSheet({
                     ["PAYMENT", payMethod.toUpperCase()],
                   ] as [string, string][]
                 ).map(([k, v]) => (
-                  <div className="bq-frontdesk-create-client-sheet-row-2" key={k}>
-                    <span className="bq-frontdesk-create-client-sheet-label">{k}</span>
-                    <span className="bq-frontdesk-create-client-sheet-text">{v}</span>
+                  <div className="bq-frontdesk-create-client-sheet-summary-row" key={k}>
+                    <span className="bq-frontdesk-create-client-sheet-summary-label">{k}</span>
+                    <span className="bq-frontdesk-create-client-sheet-summary-value">{v}</span>
                   </div>
                 ))}
-                <div className="bq-frontdesk-create-client-sheet-row-3">
-                  <span className="bq-frontdesk-create-client-sheet-label-2">TOTAL TO COLLECT</span>
-                  <span className="tabular bq-frontdesk-create-client-sheet-title">{chosen ? `${fmt(chosen.price)} EGP` : "—"}</span>
+                <div className="bq-frontdesk-create-client-sheet-total">
+                  <span className="bq-frontdesk-create-client-sheet-total-label">TOTAL TO COLLECT</span>
+                  <span className="tabular bq-frontdesk-create-client-sheet-total-amount">{chosen ? `${fmt(chosen.price)} EGP` : "—"}</span>
                 </div>
               </Card>
               <div className="bq-frontdesk-create-client-sheet-meta">Creating the client also sends the app invite to {mail}.</div>
