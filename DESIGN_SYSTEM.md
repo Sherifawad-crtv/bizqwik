@@ -154,6 +154,19 @@ A value between two steps goes to the nearest one; a tie goes to the multiple of
 | `--radius-float` | 32 | floating action container (button 24 + padding 8) |
 | `--radius-full` | 999 | pills, circles, avatars, switches, the tab bar |
 
+### Sizes: fixed widths and heights that several parts share
+
+| Token | px | Use |
+|---|---|---|
+| `--size-control` | 48 | height of a standard button, and of controls that sit beside one |
+| `--size-control-md` | 40 | the action button in a panel header, and what sits in a row with it |
+| `--size-control-sm` | 36 | compact controls: chips, icon buttons, small pill buttons |
+| `--size-touch` | 44 | smallest size of anything tappable |
+| `--size-column` | 420 | max width of one-column content: sheets, the QR scanner, phone sign-in cards, the floating bookings bar |
+| `--size-logo-auth-min` / `-max` | 34 / 42 | the sign-in screens' logo height, narrowest phone to wide screen |
+
+A size used in one place stays a plain value; a size that repeats gets a token here.
+
 ### Motion (`--duration-*`, `--ease-*`; in code `design-system/motion/motion.ts`)
 
 Nothing moves for more than **350ms** (`npm run motion` fails otherwise). One

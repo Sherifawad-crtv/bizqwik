@@ -33,6 +33,17 @@
 - Design values are edited only in `src/design-system/tokens/tokens.json`, then
   `npm run tokens` (commit the generated `tokens.css` / `tokens.ts`). Colour
   names follow `color-[element]-[priority]-[state]`; never type a raw colour.
+- Class names follow `bq-<feature>-<file>-<part>` and say what the part *is*
+  (`-class-time`, `-empty`, `-back`), never its position or a number
+  (`-text-2`, `-row-3`, `-box`).
+- A screen's CSS classes are its own: don't reuse another screen's, another
+  feature's, or a design-system component's internal classes. Use only the
+  public library classes listed in `DESIGN_SYSTEM.md`, or make a shared component.
+- Sizes that have a token use it (`--size-control` 48px, `--size-control-md`
+  40px, `--size-control-sm` 36px, `--size-touch` 44px, `--size-column` 420px,
+  `--size-logo-auth-min/max`); a new size that repeats gets a token in `tokens.json`.
+- These three rules are not checked automatically: check every new or changed
+  class and size against them while writing it, and fix it in the same change.
 - `npm run check` must pass: tokens up to date, build, lint, first-download size,
   motion (≤350ms, tokens only) and `npm run ds` (every component documented, no
   local copies, import rules, no new hand-built UI).
