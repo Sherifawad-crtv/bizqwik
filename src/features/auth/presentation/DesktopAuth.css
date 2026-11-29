@@ -1,6 +1,6 @@
 /* Styles for DesktopAuth.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-auth-desktop-auth-row {
+.bq-auth-desktop-auth-page {
   min-height: 100vh;
   display: flex;
   gap: var(--space-5);
@@ -8,7 +8,7 @@
   background: var(--color-bg-canvas-default);
 }
 
-.bq-auth-desktop-auth-box {
+.bq-auth-desktop-auth-hero {
   flex: 1 1 50%;
   min-width: 0;
   min-height: calc(100vh - 40px);
@@ -16,7 +16,7 @@
   overflow: hidden;
 }
 
-.bq-auth-desktop-auth-stack {
+.bq-auth-desktop-auth-form-side {
   flex: 1 1 50%;
   min-width: 0;
   display: flex;
@@ -27,7 +27,7 @@
   padding: var(--space-6) clamp(var(--space-6), 4vw, var(--space-16));
 }
 
-.bq-auth-desktop-auth-img {
+.bq-auth-desktop-auth-logo {
   height: 52px;
   width: auto;
   display: block;

@@ -1,29 +1,29 @@
 /* Styles for People.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-manage-people-panel-btn {
+.bq-manage-people-row {
   width: 100%;
   background: none;
   cursor: pointer;
   text-align: left;
 }
 
-.bq-manage-people-person-sheet-title {
+.bq-manage-people-sheet-name {
   font: 800 var(--text-title-2-size) var(--font-family-body);
   letter-spacing: -.01em;
 }
 
-.bq-manage-people-person-sheet-box {
+.bq-manage-people-sheet-role {
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
   border-radius: var(--radius-item);
   padding: var(--space-3) var(--space-4);
 }
 
-.bq-manage-people-person-sheet-text {
+.bq-manage-people-sheet-role-value {
   font: 600 var(--text-callout-size) var(--font-family-body);
 }
 
-.bq-manage-people-person-sheet-meta {
+.bq-manage-people-sheet-no-tiers {
   font: 400 var(--text-caption-1-size)/1.5 var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   padding: 0 var(--space-0-5);

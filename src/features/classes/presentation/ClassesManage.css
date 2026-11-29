@@ -1,6 +1,6 @@
 /* Styles for ClassesManage.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-classes-manage-btn {
+.bq-classes-manage-back {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -13,18 +13,18 @@
   padding: 0;
 }
 
-.bq-classes-manage-title {
+.bq-classes-manage-heading {
   font: 800 var(--text-title-1-size)/1.1 var(--font-family-body);
   letter-spacing: -.02em;
 }
 
-.bq-classes-manage-meta {
+.bq-classes-manage-intro {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1);
 }
 
-.bq-classes-manage-label {
+.bq-classes-manage-group-label {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
@@ -38,19 +38,19 @@
   white-space: nowrap;
 }
 
-.bq-classes-manage-class-card-meta {
+.bq-classes-manage-class-card-when {
   font: 500 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-1);
 }
 
-.bq-classes-manage-class-card-meta-2 {
+.bq-classes-manage-class-card-seats {
   font: 500 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1);
 }
 
-.bq-classes-manage-class-card-text {
+.bq-classes-manage-class-card-description {
   font: 400 var(--text-footnote-size)/1.4 var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1-5);
@@ -61,24 +61,24 @@
   -webkit-box-orient: vertical;
 }
 
-.bq-classes-manage-class-card-title-2 {
+.bq-classes-manage-class-card-price {
   font: 800 var(--text-callout-size) var(--font-family-body);
 }
 
-.bq-classes-manage-class-card-label {
+.bq-classes-manage-class-card-price-label {
   font: 600 var(--text-label-size) var(--font-family-mono);
   letter-spacing: .06em;
   color: var(--color-text-tertiary-default);
 }
 
-.bq-classes-manage-class-card-label-2 {
+.bq-classes-manage-class-card-edit-hint {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .06em;
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1);
 }
 
-.bq-classes-manage-class-card-btn {
+.bq-classes-manage-class-card-roster-btn {
   margin-top: var(--space-3);
   width: 100%;
   border: var(--border-outline);

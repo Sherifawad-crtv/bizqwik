@@ -38,10 +38,10 @@ export function ResetPassword() {
         overflowY: isMobile ? "auto" : undefined,
       }}
     >
-      <img className="bq-auth-reset-password-img" src="/wordmark.png" alt="Bizqwik" />
-      <div className="bq-card bq-card--lg bq-auth-reset-password-size">
+      <img className="bq-auth-reset-password-logo" src="/wordmark.png" alt="Bizqwik" />
+      <div className="bq-card bq-card--lg bq-auth-reset-password-card">
         <div className="bq-stat-lg">Set new password</div>
-        <div className="bq-auth-reset-password-meta">
+        <div className="bq-auth-reset-password-subtitle">
           CHOOSE A NEW PASSWORD
         </div>
 
@@ -69,7 +69,7 @@ export function ResetPassword() {
               {error.toLowerCase().includes("session") && (
                 <>
                   {" "}
-                  <Link className="bq-auth-reset-password-part" to="/forgot-password">
+                  <Link className="bq-auth-reset-password-new-link" to="/forgot-password">
                     Request a new link
                   </Link>
                   .

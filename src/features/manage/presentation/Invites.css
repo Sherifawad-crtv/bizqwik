@@ -1,12 +1,12 @@
 /* Styles for Invites.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-manage-invites-panel-btn {
+.bq-manage-invites-add-btn {
   margin-left: auto;
   height: var(--size-control-md);
   padding: 0 var(--space-4);
 }
 
-.bq-manage-invites-panel-title {
+.bq-manage-invites-email {
   font: 700 var(--text-callout-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;

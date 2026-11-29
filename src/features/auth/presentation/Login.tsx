@@ -49,7 +49,7 @@ export function Login() {
   const card = (
     <div className="bq-card" style={{ width: isMobile ? "min(var(--size-column), 100%)" : "min(580px, 100%)", padding: isMobile ? 30 : 48 }}>
         <div className="bq-stat-lg">Sign in</div>
-        <div className="bq-auth-login-meta">
+        <div className="bq-auth-login-subtitle">
           ATTENDANCE &amp; PAYOUT PORTAL
         </div>
 
@@ -76,7 +76,7 @@ export function Login() {
               onFocus={focusIntoView}
             />
           </label>
-          <Link className="bq-auth-login-title"
+          <Link className="bq-auth-login-forgot-link"
             to="/forgot-password"
           >
             Forgot password?
@@ -91,8 +91,8 @@ export function Login() {
           <Button className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
             {busy ? "Signing in…" : "Sign in"}
           </Button>
-          <Link className="bq-auth-login-title-2" to="/signup">
-            First time? <span className="bq-auth-login-part">Create an account</span>
+          <Link className="bq-auth-login-signup-link" to="/signup">
+            First time? <span className="bq-auth-login-signup-emphasis">Create an account</span>
           </Link>
         </form>
       </div>
@@ -115,7 +115,7 @@ export function Login() {
         overflowY: isMobile ? "auto" : undefined,
       }}
     >
-      <img className="bq-auth-login-img" src="/wordmark.png" alt="Bizqwik" />
+      <img className="bq-auth-login-logo" src="/wordmark.png" alt="Bizqwik" />
       {card}
     </div>
   );

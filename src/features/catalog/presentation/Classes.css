@@ -1,11 +1,11 @@
 /* Styles for Classes.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-catalog-classes-panel-btn {
+.bq-catalog-classes-add-btn {
   height: var(--size-control-md);
   padding: 0 var(--space-4);
 }
 
-.bq-catalog-classes-panel-btn-2 {
+.bq-catalog-classes-sessions-link {
   width: 100%;
   margin-top: var(--space-3);
   text-align: left;
@@ -16,31 +16,31 @@
   gap: var(--space-3);
 }
 
-.bq-catalog-classes-panel-row {
+.bq-catalog-classes-sessions-icon {
   color: var(--color-bg-fill-primary-active);
   display: flex;
 }
 
-.bq-catalog-classes-panel-title {
+.bq-catalog-classes-sessions-title {
   display: block;
   font: 700 var(--text-body-size) var(--font-family-body);
 }
 
-.bq-catalog-classes-panel-meta {
+.bq-catalog-classes-sessions-meta {
   display: block;
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-0-5);
 }
 
-.bq-catalog-classes-panel-label {
+.bq-catalog-classes-ended-label {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
   margin: var(--space-6) var(--space-0-5) var(--space-2);
 }
 
-.bq-catalog-classes-panel-part {
+.bq-catalog-classes-ended-list {
   opacity: 0.6;
 }
 

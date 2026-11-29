@@ -37,7 +37,7 @@ export function PeoplePanel() {
           <button
             key={p.id}
             onClick={() => setEditing(p)}
-            className={cx(`bq-plain bq-listrow ${!(i === people.length - 1) ? "bq-listrow--divider" : ""}`, "bq-manage-people-panel-btn")}
+            className={cx(`bq-plain bq-listrow ${!(i === people.length - 1) ? "bq-listrow--divider" : ""}`, "bq-manage-people-row")}
         >
             <Avatar name={p.name} size={36} src={p.avatarUrl} />
             <div className="bq-grow">
@@ -104,15 +104,15 @@ function PersonSheet({
         <div className="bq-flex bq-items-center bq-gap-3 bq-mb-4">
           <Avatar name={shown.name} size={44} src={shown.avatarUrl} />
           <div>
-            <div className="bq-manage-people-person-sheet-title">{shown.name}</div>
+            <div className="bq-manage-people-sheet-name">{shown.name}</div>
             <div className="bq-meta">{shown.email}</div>
           </div>
         </div>
 
         <div className="bq-stack">
-          <div className="bq-manage-people-person-sheet-box">
+          <div className="bq-manage-people-sheet-role">
             <div className="bq-label">ROLE</div>
-            <div className="bq-manage-people-person-sheet-text">{ROLE_LABELS[shown.role]}</div>
+            <div className="bq-manage-people-sheet-role-value">{ROLE_LABELS[shown.role]}</div>
           </div>
           {hasTier(shown.role) && (
             <SelectField
@@ -124,7 +124,7 @@ function PersonSheet({
             />
           )}
           {hasTier(shown.role) && tiers.length === 0 && (
-            <div className="bq-manage-people-person-sheet-meta">
+            <div className="bq-manage-people-sheet-no-tiers">
               No pay tiers yet — create one in the Tiers tab to set this person's rate.
             </div>
           )}

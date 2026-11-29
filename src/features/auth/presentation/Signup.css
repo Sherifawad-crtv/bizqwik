@@ -1,24 +1,24 @@
 /* Styles for Signup.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-auth-signup-meta {
+.bq-auth-signup-subtitle {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-1-5);
   margin-bottom: var(--space-6);
 }
 
-.bq-auth-signup-title {
+.bq-auth-signup-signin-link {
   text-align: center;
   font: 700 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-1);
 }
 
-.bq-auth-signup-part {
+.bq-auth-signup-signin-emphasis {
   color: var(--color-bg-fill-primary-default);
 }
 
-.bq-auth-signup-img {
+.bq-auth-signup-logo {
   height: clamp(var(--size-logo-auth-min), 8vw, var(--size-logo-auth-max));
   width: auto;
   display: block;

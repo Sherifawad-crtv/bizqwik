@@ -36,7 +36,7 @@ export function TiersPanel({ onOpenPeople, onOpenInvites }: { onOpenPeople: () =
       <div className="bq-flex bq-items-center bq-gap-2 bq-mb-4">
         <span className="bq-h2">Tiers</span>
         <span className="bq-meta">{tiers.length}</span>
-        <Button className="bq-manage-tiers-panel-btn" size="md" onClick={() => setEditing("new")}>
+        <Button className="bq-manage-tiers-add-btn" size="md" onClick={() => setEditing("new")}>
           + New tier
         </Button>
       </div>
@@ -63,19 +63,19 @@ export function TiersPanel({ onOpenPeople, onOpenInvites }: { onOpenPeople: () =
       {shownDeleting && tierInUse(people, invites, shownDeleting.id) ? (
         <Sheet open={!!deleting} onClose={() => setDeleting(null)}>
           <div className="bq-label">DELETE TIER</div>
-          <div className="bq-manage-tiers-panel-title">{shownDeleting.name} is still in use</div>
-          <div className="bq-manage-tiers-panel-meta">Move these to another tier first, then delete it.</div>
-          <div className="bq-manage-tiers-panel-box">
+          <div className="bq-manage-tiers-in-use-title">{shownDeleting.name} is still in use</div>
+          <div className="bq-manage-tiers-in-use-hint">Move these to another tier first, then delete it.</div>
+          <div className="bq-manage-tiers-in-use-list">
             {onTier(shownDeleting.id).map((p) => (
-              <div className="bq-manage-tiers-panel-row" key={p.id}>
-                <span className="bq-manage-tiers-panel-title-2">{p.name}</span>
-                <span className="bq-manage-tiers-panel-meta-2">{ROLE_LABELS[p.role]}</span>
+              <div className="bq-manage-tiers-in-use-row" key={p.id}>
+                <span className="bq-manage-tiers-in-use-name">{p.name}</span>
+                <span className="bq-manage-tiers-in-use-role">{ROLE_LABELS[p.role]}</span>
               </div>
             ))}
             {invitedTo(shownDeleting.id).map((i) => (
-              <div className="bq-manage-tiers-panel-row" key={i.email}>
-                <span className="bq-manage-tiers-panel-title-3">{i.email}</span>
-                <span className="bq-manage-tiers-panel-meta-2">Pending invite</span>
+              <div className="bq-manage-tiers-in-use-row" key={i.email}>
+                <span className="bq-manage-tiers-in-use-email">{i.email}</span>
+                <span className="bq-manage-tiers-in-use-role">Pending invite</span>
               </div>
             ))}
           </div>

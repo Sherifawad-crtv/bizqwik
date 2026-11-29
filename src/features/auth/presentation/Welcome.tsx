@@ -23,25 +23,25 @@ export function Welcome() {
   };
 
   return (
-    <div className="bq-auth-welcome-row">
-      <div className="bq-auth-welcome-stack"
+    <div className="bq-auth-welcome-page">
+      <div className="bq-auth-welcome-hero"
         data-testid="welcome"
         style={{ backgroundImage: `url(${hero})` }}
       >
-        <div className="bq-auth-welcome-box"
+        <div className="bq-auth-welcome-card"
         >
           <h1 className="bq-auth-welcome-heading">Welcome to Bizqwik!</h1>
-          <p className="bq-auth-welcome-text">
+          <p className="bq-auth-welcome-intro">
             Easily manage your coaching operations, bookings, revenue, reward your clients and more.
           </p>
           <button
-            className="bq-scale bq-auth-welcome-btn"
+            className="bq-scale bq-auth-welcome-signup"
             onClick={() => go("/signup")}
           >
             Get Started
           </button>
           <button
-            className="bq-scale bq-auth-welcome-btn-2"
+            className="bq-scale bq-auth-welcome-signin"
             onClick={() => go("/login")}
           >
             Login

@@ -29,7 +29,7 @@ export function InvitesPanel() {
       <div className="bq-flex bq-items-center bq-gap-2 bq-mb-4">
         <span className="bq-h2">Pending invites</span>
         <span className="bq-meta">{invites.length}</span>
-        <Button className="bq-manage-invites-panel-btn" size="md" onClick={() => setOpen(true)}>
+        <Button className="bq-manage-invites-add-btn" size="md" onClick={() => setOpen(true)}>
           + Invite
         </Button>
       </div>
@@ -39,7 +39,7 @@ export function InvitesPanel() {
 {invites.map((inv, i) => (
           <div key={inv.email} className={`bq-listrow ${!(i === invites.length - 1) ? "bq-listrow--divider" : ""}`}>
             <div className="bq-grow">
-              <div className="bq-manage-invites-panel-title">{inv.email}</div>
+              <div className="bq-manage-invites-email">{inv.email}</div>
               <div className="bq-meta">
                 {ROLE_LABELS[inv.role].toUpperCase()}
                 {inv.tierId ? ` · ${tierName(tiers, inv.tierId)}` : ""}

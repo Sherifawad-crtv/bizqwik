@@ -38,7 +38,7 @@ export function Signup() {
   const card = (
     <div className="bq-card" style={{ width: isMobile ? "min(var(--size-column), 100%)" : "min(580px, 100%)", padding: isMobile ? 30 : 48 }}>
         <div className="bq-stat-lg">Create account</div>
-        <div className="bq-auth-signup-meta">
+        <div className="bq-auth-signup-subtitle">
           USE THE EMAIL YOU WERE INVITED WITH
         </div>
 
@@ -65,8 +65,8 @@ export function Signup() {
           <Button className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
             {busy ? "Creating account…" : "Create account"}
           </Button>
-          <Link className="bq-auth-signup-title" to="/login">
-            Already have an account? <span className="bq-auth-signup-part">Sign in</span>
+          <Link className="bq-auth-signup-signin-link" to="/login">
+            Already have an account? <span className="bq-auth-signup-signin-emphasis">Sign in</span>
           </Link>
         </form>
       </div>
@@ -89,7 +89,7 @@ export function Signup() {
         overflowY: isMobile ? "auto" : undefined,
       }}
     >
-      <img className="bq-auth-signup-img" src="/wordmark.png" alt="Bizqwik" />
+      <img className="bq-auth-signup-logo" src="/wordmark.png" alt="Bizqwik" />
       {card}
     </div>
   );

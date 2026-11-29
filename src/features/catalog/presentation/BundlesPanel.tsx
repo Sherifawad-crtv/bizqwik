@@ -39,7 +39,7 @@ export function BundlesPanel() {
       <div className="bq-flex bq-items-center bq-gap-2 bq-mb-4">
         <span className="bq-h2">Private training bundles</span>
         <span className="bq-meta">{rows.length}</span>
-        <Button className="bq-catalog-bundles-panel-btn" size="md" onClick={() => setEditing("new")}>
+        <Button className="bq-catalog-bundles-add-btn" size="md" onClick={() => setEditing("new")}>
           + New bundle
         </Button>
       </div>

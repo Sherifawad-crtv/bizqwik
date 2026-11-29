@@ -1,6 +1,6 @@
 /* Styles for BundlesPanel.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-catalog-bundles-panel-btn {
+.bq-catalog-bundles-add-btn {
   margin-left: auto;
   height: var(--size-control-md);
   padding: 0 var(--space-4);

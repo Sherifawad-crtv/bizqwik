@@ -7,13 +7,13 @@ import "./DesktopAuth.css";
  * column layout and the first-time welcome.) */
 export function DesktopAuth({ children }: { children: ReactNode }) {
   return (
-    <div className="bq-auth-desktop-auth-row">
-      <aside className="bq-auth-desktop-auth-box"
+    <div className="bq-auth-desktop-auth-page">
+      <aside className="bq-auth-desktop-auth-hero"
         aria-hidden
         style={{ background: `var(--color-bg-surface-secondary-default) url(${hero}) center / cover no-repeat` }}
       />
-      <main className="bq-auth-desktop-auth-stack">
-        <img className="bq-auth-desktop-auth-img" src="/wordmark.png" alt="Bizqwik" />
+      <main className="bq-auth-desktop-auth-form-side">
+        <img className="bq-auth-desktop-auth-logo" src="/wordmark.png" alt="Bizqwik" />
         {children}
       </main>
     </div>

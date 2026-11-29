@@ -1,6 +1,6 @@
 /* Styles for Login.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-auth-login-meta {
+.bq-auth-login-subtitle {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-1-5);
@@ -26,23 +26,23 @@
   padding: var(--space-0-5) 0 0;
 }
 
-.bq-auth-login-title {
+.bq-auth-login-forgot-link {
   text-align: right;
   font: 700 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
 }
 
-.bq-auth-login-title-2 {
+.bq-auth-login-signup-link {
   text-align: center;
   font: 700 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
 }
 
-.bq-auth-login-part {
+.bq-auth-login-signup-emphasis {
   color: var(--color-bg-fill-primary-default);
 }
 
-.bq-auth-login-img {
+.bq-auth-login-logo {
   height: clamp(var(--size-logo-auth-min), 8vw, var(--size-logo-auth-max));
   width: auto;
   display: block;

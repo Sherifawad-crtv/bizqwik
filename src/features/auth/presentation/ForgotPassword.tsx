@@ -37,16 +37,16 @@ export function ForgotPassword() {
         overflowY: isMobile ? "auto" : undefined,
       }}
     >
-      <img className="bq-auth-forgot-password-img" src="/wordmark.png" alt="Bizqwik" />
-      <div className="bq-card bq-card--lg bq-auth-forgot-password-size">
+      <img className="bq-auth-forgot-password-logo" src="/wordmark.png" alt="Bizqwik" />
+      <div className="bq-card bq-card--lg bq-auth-forgot-password-card">
         <div className="bq-stat-lg">Reset password</div>
-        <div className="bq-auth-forgot-password-meta">
+        <div className="bq-auth-forgot-password-subtitle">
           {sent ? "CHECK YOUR EMAIL" : "WE'LL EMAIL YOU A RESET LINK"}
         </div>
 
         {sent ? (
           <>
-            <div className="bq-auth-forgot-password-text">
+            <div className="bq-auth-forgot-password-sent-note">
               If an account exists for <strong>{email}</strong>, a password reset link is on its way.
             </div>
             <Link className="bq-block bq-mt-6" to="/login">
@@ -75,7 +75,7 @@ export function ForgotPassword() {
             <Button className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
               {busy ? "Sending…" : "Send reset link"}
             </Button>
-            <Link className="bq-auth-forgot-password-title"
+            <Link className="bq-auth-forgot-password-back-link"
               to="/login"
             >
               Back to sign in

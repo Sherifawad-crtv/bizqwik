@@ -1,48 +1,48 @@
 /* Styles for TiersPanel.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-manage-tiers-panel-btn {
+.bq-manage-tiers-add-btn {
   margin-left: auto;
   height: var(--size-control-md);
   padding: 0 var(--space-4);
 }
 
-.bq-manage-tiers-panel-title {
+.bq-manage-tiers-in-use-title {
   font: 800 var(--text-title-1-size)/1.2 var(--font-family-body);
   letter-spacing: -.02em;
   margin: var(--space-1) 0 var(--space-1);
 }
 
-.bq-manage-tiers-panel-meta {
+.bq-manage-tiers-in-use-hint {
   font: 400 var(--text-footnote-size)/1.5 var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin-bottom: var(--space-4);
 }
 
-.bq-manage-tiers-panel-box {
+.bq-manage-tiers-in-use-list {
   background: var(--color-bg-surface-secondary-default);
   border-radius: var(--radius-item);
   padding: var(--space-1-5) var(--space-4);
   margin-bottom: var(--space-4);
 }
 
-.bq-manage-tiers-panel-row {
+.bq-manage-tiers-in-use-row {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
   padding: var(--space-2) 0;
 }
 
-.bq-manage-tiers-panel-title-2 {
+.bq-manage-tiers-in-use-name {
   font: 700 var(--text-body-size) var(--font-family-body);
 }
 
-.bq-manage-tiers-panel-meta-2 {
+.bq-manage-tiers-in-use-role {
   margin-left: auto;
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
 }
 
-.bq-manage-tiers-panel-title-3 {
+.bq-manage-tiers-in-use-email {
   font: 700 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
