@@ -38,7 +38,7 @@ VITE_SUPABASE_ANON_KEY=<anon key from `supabase status`>
 ```
 
 Restart `npm run dev` after changing env. Without these vars, the app falls back to the
-cloud project baked into `src/lib/supabaseClient.ts`.
+cloud project baked into `src/shared/api/supabaseClient.ts`.
 
 ### API contract + smoke (Phase 0)
 
@@ -55,8 +55,8 @@ Backend architecture / local-first plan: `docs/architecture/backend.md` and
 
 ## Backend
 
-All data access goes through `src/lib/backend.ts`, which targets the Supabase project
-configured in `src/lib/supabaseClient.ts` (defaults to "Bizqwik Test"). Override per Vercel
+All data access goes through `src/shared/api/backend.ts`, which targets the Supabase project
+configured in `src/shared/api/supabaseClient.ts` (defaults to "Bizqwik Test"). Override per Vercel
 environment with `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` to point elsewhere (e.g. a
 Production deploy against the "Bizqwik - Production" project) without touching the code.
 

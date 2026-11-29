@@ -24,7 +24,9 @@
   in that feature's `domain/types.ts` (its models; `data/` and `presentation/`
   import them from there). `src/shared/types/` (one file per topic) holds only types several
   features or `shared/` itself use. A new type starts in its feature and moves
-  to shared only when a second feature needs it.
+  to shared only when a second feature needs it. The one exception is
+  `src/shared/database.types.ts`: it's generated from the database schema
+  (`supabase gen types`), so it stays at that path and is never edited by hand.
 - If the library doesn't have what you need: likely reused → build it in
   `src/design-system/components/` (generic) or `src/shared/components/`
   (business), using only tokens, and **add it to the directory in
