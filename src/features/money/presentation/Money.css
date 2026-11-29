@@ -1,61 +1,61 @@
 /* Styles for Money.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-money-card {
+.bq-money-revenue-card {
   padding: var(--space-6) var(--space-6) var(--space-5);
 }
 
-.bq-money-title {
+.bq-money-revenue-value {
   font: 800 var(--text-stat-hero-size)/1.05 var(--font-family-body);
   letter-spacing: -.03em;
   margin-top: var(--space-1-5);
 }
 
-.bq-money-meta {
+.bq-money-revenue-meta {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-1-5);
 }
 
-.bq-money-meta-2 {
+.bq-money-method-chip {
   font: 700 var(--text-caption-1-size) var(--font-family-mono);
   border-radius: var(--radius-full);
   padding: var(--space-1-5) var(--space-3);
 }
 
-.bq-money-btn {
+.bq-money-txn-row {
   width: 100%;
   background: none;
   cursor: pointer;
   text-align: left;
 }
 
-.bq-money-title-2 {
+.bq-money-txn-client {
   font: 700 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-money-meta-3 {
+.bq-money-txn-details {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
 }
 
-.bq-money-meta-4 {
+.bq-money-txn-amount {
   flex: none;
   min-width: 64px;
   text-align: right;
   font: 800 var(--text-body-size) var(--font-family-mono);
 }
 
-.bq-money-row-row {
+.bq-money-detail-row {
   display: flex;
   gap: var(--space-3);
   padding: var(--space-3) 0;
   border-bottom: var(--border-divider);
 }
 
-.bq-money-row-label {
+.bq-money-detail-label {
   width: 110px;
   flex: none;
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
@@ -64,38 +64,38 @@
   padding-top: var(--space-0-5);
 }
 
-.bq-money-row-text {
+.bq-money-detail-value {
   flex: 1;
   min-width: 0;
   font: 600 var(--text-body-size)/1.4 var(--font-family-body);
   word-break: break-word;
 }
 
-.bq-money-txn-sheet-title {
+.bq-money-txn-sheet-amount {
   font: 800 var(--text-stat-hero-size)/1.1 var(--font-family-body);
   letter-spacing: -.02em;
   margin: var(--space-1-5) 0 var(--space-0-5);
 }
 
-.bq-money-txn-sheet-meta {
+.bq-money-txn-sheet-currency {
   font: 700 var(--text-callout-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
 }
 
-.bq-money-txn-sheet-meta-2 {
+.bq-money-txn-sheet-what {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin-bottom: var(--space-3);
 }
 
-.bq-money-txn-sheet-label {
+.bq-money-txn-sheet-transaction-label {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
   margin: var(--space-3) 0 0;
 }
 
-.bq-money-txn-sheet-label-2 {
+.bq-money-txn-sheet-client-label {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);

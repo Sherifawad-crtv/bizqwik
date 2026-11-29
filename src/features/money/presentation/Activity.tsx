@@ -29,13 +29,13 @@ export function Activity() {
   return (
     <div>
       {!isMobile && (
-      <button className="bq-money-activity-btn"
+      <button className="bq-money-activity-back"
         onClick={() => navigate(back)}
       >
         <Icon name="chevron-left" size={16} /> {backLabel}
       </button>
       )}
-      <div className="bq-money-activity-title">Activity</div>
+      <div className="bq-money-activity-heading">Activity</div>
       <ActivityPanel />
     </div>
   );
@@ -49,7 +49,7 @@ export function Transactions() {
 
   return (
     <div>
-      <div className="bq-money-activity-transactions-grid">
+      <div className="bq-money-activity-totals">
         {(
           [
             ["SALES", totals.sales, "Cash, card and wallet sales"],
@@ -59,8 +59,8 @@ export function Transactions() {
         ).map(([label, value, hint]) => (
           <div key={label} className="bq-card bq-card--sm">
             <div className="bq-label">{label}</div>
-            <div className="tabular bq-money-activity-transactions-title">{egp(value)}</div>
-            <div className="bq-money-activity-transactions-meta">{hint}</div>
+            <div className="tabular bq-money-activity-total-value">{egp(value)}</div>
+            <div className="bq-money-activity-total-hint">{hint}</div>
           </div>
         ))}
       </div>
@@ -80,7 +80,7 @@ export function Transactions() {
       {error && <div  className="bq-error bq-rise">{error}</div>}
       {!loading && shown.length === 0 && <EmptyState icon="history" title="No transactions yet" body="Sales, refunds and wallet changes are listed here, newest first, as they happen." />}
       {shown.length > 0 && <Feed entries={shown} />}
-      {all.length >= ACTIVITY_LIMIT && <div className="bq-money-activity-transactions-meta-2">Showing the latest {ACTIVITY_LIMIT} transactions.</div>}
+      {all.length >= ACTIVITY_LIMIT && <div className="bq-money-activity-limit-note">Showing the latest {ACTIVITY_LIMIT} transactions.</div>}
     </div>
   );
 }

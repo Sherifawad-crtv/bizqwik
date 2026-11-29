@@ -56,13 +56,13 @@ export function Oversight() {
       <HomeAvatar name={profile.name} avatarUrl={profile.avatarUrl} greeting={`Hi, ${profile.name.split(" ")[0]}`} />
 
       {error && (
-        <div className="bq-rise bq-money-oversight-text">{error}</div>
+        <div className="bq-rise bq-money-oversight-error">{error}</div>
       )}
 
-      <div className="bq-money-oversight-row">
+      <div className="bq-money-oversight-range-bar">
         <Segmented value={range} onChange={setRange} options={RANGE_OPTIONS} />
         {data && shown.length > 0 && (
-          <span className="bq-money-oversight-label">{caption(shown.map((m) => m.month))}</span>
+          <span className="bq-money-oversight-range-caption">{caption(shown.map((m) => m.month))}</span>
         )}
       </div>
 
@@ -71,11 +71,11 @@ export function Oversight() {
       ) : (
         <>
           {short && (
-            <div className="bq-money-oversight-row-2">
+            <div className="bq-money-oversight-young-notice">
               <span className="bq-fg-secondary bq-flex bq-flex-none bq-mt-px">
                 <Icon name="insights" size={18} />
               </span>
-              <span className="bq-money-oversight-text-2">
+              <span className="bq-money-oversight-young-text">
                 <b className="bq-fg-primary">{depth === 1 ? "You have 1 month of data." : `You have ${depth} months of data.`}</b>{" "}
                 {`That's all this ${n}-month view can show. Trends and comparisons with earlier periods appear as you keep selling and logging sessions.`}
               </span>
@@ -84,7 +84,7 @@ export function Oversight() {
 
           {founder ? (
             // The founder's overview: four equal tiles, no big revenue card.
-            <div className="bq-money-oversight-grid">
+            <div className="bq-money-oversight-kpis">
               <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} delta={compare && <Delta pct={pctChange(report.totals.profit, compare.profit)} tone="good" />} />
               <KpiTile label="REVENUE" icon="wallet" value={<Num value={report.totals.revenue} />} delta={compare && <Delta pct={pctChange(report.totals.revenue, compare.revenue)} tone="good" />} />
               <KpiTile label="ACTIVE SUBSCRIBERS" icon="coaches" value={<Num value={subs?.total ?? 0} />} />
@@ -92,18 +92,18 @@ export function Oversight() {
             </div>
           ) : (
             <>
-            <div className="bq-card bq-money-oversight-spacing">
+            <div className="bq-card bq-money-oversight-revenue-card">
               <div className="bq-flex bq-items-center bq-gap-2">
                 <span className="bq-label">REVENUE · EGP</span>
                 <span className="bq-ml-auto">{compare && <Delta pct={pctChange(report.totals.revenue, compare.revenue)} tone="good" />}</span>
               </div>
-              <div className="tabular bq-stat-xl bq-money-oversight-part">{fmt(report.totals.revenue)}</div>
-              <div className="bq-money-oversight-meta">
+              <div className="tabular bq-stat-xl bq-money-oversight-revenue-value">{fmt(report.totals.revenue)}</div>
+              <div className="bq-money-oversight-revenue-compare">
                 {compare && compare.revenue > 0 ? `vs ${fmt(compare.revenue)} ${prevLabel}` : "New money in from cash and card sales"}
               </div>
             </div>
 
-            <div className="bq-money-oversight-grid">
+            <div className="bq-money-oversight-kpis">
               <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub="Revenue − coach payouts" delta={compare && <Delta pct={pctChange(report.totals.profit, compare.profit)} tone="good" />} />
               <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} sub="Owed to coaches" delta={compare && <Delta pct={pctChange(report.totals.payouts, compare.payouts)} tone="neutral" />} />
               <KpiTile label="ACTIVE SUBSCRIBERS" icon="coaches" value={<Num value={subs?.total ?? 0} />} sub={`${subs?.groupPlans ?? 0} group plan · ${subs?.ptPackages ?? 0} PT`} />
@@ -135,16 +135,16 @@ export function Oversight() {
               <EmptyState bare icon="coaches" title="No coach activity in this period" body="Coaches appear here once they sell PT or get paid for sessions in these months." />
             ) : (
               <div className="bq-flex bq-col">
-                <div className="bq-money-oversight-label-2">
+                <div className="bq-money-oversight-coach-headers">
                   <span>COACH</span>
                   <span className="bq-text-right">PT SOLD</span>
                   <span className="bq-text-right">PAID OUT</span>
                 </div>
                 {report.byCoach.map((c) => (
-                  <div className="bq-money-oversight-grid-2" key={c.coachId}>
-                    <span className="bq-money-oversight-text-3">{c.name}</span>
-                    <span className="tabular bq-money-oversight-title">{fmt(c.revenue)}</span>
-                    <span className="tabular bq-money-oversight-meta-2">{fmt(c.payouts)}</span>
+                  <div className="bq-money-oversight-coach-row" key={c.coachId}>
+                    <span className="bq-money-oversight-coach-name">{c.name}</span>
+                    <span className="tabular bq-money-oversight-coach-sold">{fmt(c.revenue)}</span>
+                    <span className="tabular bq-money-oversight-coach-paid">{fmt(c.payouts)}</span>
                   </div>
                 ))}
               </div>
@@ -153,20 +153,20 @@ export function Oversight() {
 
           {profile.role === "dept_head" && (
             <button
-              className="bq-scale bq-card bq-money-oversight-btn"
+              className="bq-scale bq-card bq-money-oversight-pnl-link"
               onClick={() => navigate("/accounting")}
             >
-              <span className="bq-money-oversight-row-3">
+              <span className="bq-money-oversight-pnl-icon">
                 <Icon name="cash" size={16} />
               </span>
-              <span className="bq-money-oversight-title-2">Profit &amp; loss</span>
+              <span className="bq-money-oversight-pnl-title">Profit &amp; loss</span>
               <span className="bq-fg-tertiary bq-flex">
                 <Icon name="chevron-right" size={16} />
               </span>
             </button>
           )}
 
-          <div className="bq-money-oversight-meta-3">
+          <div className="bq-money-oversight-revenue-note">
             Revenue counts every sale when it happens — cash or card. Wallet top-ups and wallet-paid sales aren't counted twice.
           </div>
         </>

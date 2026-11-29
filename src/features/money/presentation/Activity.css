@@ -1,6 +1,6 @@
 /* Styles for Activity.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-money-activity-btn {
+.bq-money-activity-back {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -13,32 +13,32 @@
   padding: 0;
 }
 
-.bq-money-activity-title {
+.bq-money-activity-heading {
   font: 800 var(--text-title-1-size)/1.1 var(--font-family-body);
   letter-spacing: -.02em;
   margin-bottom: var(--space-3);
 }
 
-.bq-money-activity-transactions-grid {
+.bq-money-activity-totals {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
   gap: var(--space-2);
   margin-bottom: var(--space-4);
 }
 
-.bq-money-activity-transactions-title {
+.bq-money-activity-total-value {
   font: 800 var(--text-title-2-size)/1.15 var(--font-family-body);
   letter-spacing: -.02em;
   margin-top: var(--space-1);
 }
 
-.bq-money-activity-transactions-meta {
+.bq-money-activity-total-hint {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1);
 }
 
-.bq-money-activity-transactions-meta-2 {
+.bq-money-activity-limit-note {
   text-align: center;
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
