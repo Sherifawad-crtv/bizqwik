@@ -5,7 +5,6 @@ import { api } from "../../shared/api/backend";
 import { dateLabel, todayIso } from "../../shared/format";
 import { Button } from "../../design-system/components/Button";
 import { TextField } from "../../design-system/components/FormField";
-import { Icon } from "../../design-system/components/Icon";
 import { Spinner } from "../../design-system/components/Spinner";
 import { ClientPicker } from "./shared";
 import { ErrorBanner } from "../../design-system/components/ErrorBanner";
@@ -61,16 +60,6 @@ export function Invitations({ embedded = false, onCreateClient }: { embedded?: b
 
   return (
     <div>
-      <Card className="bq-frontdesk-invitations-card" pad="none">
-        <span className="bq-frontdesk-invitations-row">
-          <Icon name="gift" size={22} />
-        </span>
-        <div>
-          <div className="bq-h3">Guest invitations</div>
-          <div className="bq-frontdesk-invitations-meta">Members on an active plan can bring guests, up to the guest passes their plan includes.</div>
-        </div>
-      </Card>
-
       {done && (
         <div className="bq-frontdesk-invitations-text">
           Invitation recorded — {done}

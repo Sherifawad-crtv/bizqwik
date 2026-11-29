@@ -241,7 +241,7 @@ export function FrontDeskHome() {
 
 
       <Sheet open={modal === "checkin"} onClose={close}>
-        <SheetHeading kicker="FRONT DESK" title="Check-In" />
+        <SheetHeading title="Check-In" />
         <CheckIn
           embedded
           onCreateClient={() => setModal("new")}
@@ -252,11 +252,11 @@ export function FrontDeskHome() {
         />
       </Sheet>
       <Sheet open={modal === "dropin"} onClose={close}>
-        <SheetHeading kicker="FRONT DESK" title="Drop-In" />
+        <SheetHeading title="Drop-In" />
         <DropIn embedded initialClient={dropInFor} />
       </Sheet>
       <Sheet open={modal === "invite"} onClose={close}>
-        <SheetHeading kicker="FRONT DESK" title="Guest invitation" />
+        <SheetHeading title="Guest invitation" />
         <Invitations embedded onCreateClient={() => setModal("new")} />
       </Sheet>
       <ConfirmCheckInSheet

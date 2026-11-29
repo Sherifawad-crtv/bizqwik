@@ -38,9 +38,9 @@ async function open(page: import("@playwright/test").Page, extra: Record<string,
 test("home quick actions open a modal on the same page", async ({ page }) => {
   await open(page);
   const cases: [string, string | RegExp][] = [
-    ["Check someone in", "Find the client by name or phone to check them in by hand."],
-    ["Drop-in pass", /Drop into a class/],
-    ["Guest invitation", "Guest invitations"],
+    ["Check someone in", /^Check-In$/],
+    ["Drop-in pass", "Link member"],
+    ["Guest invitation", "Choose the member"],
     ["New client", /STEP 1 OF 4/],
   ];
   for (const [action, expected] of cases) {

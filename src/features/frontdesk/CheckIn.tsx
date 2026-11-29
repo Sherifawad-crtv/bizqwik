@@ -42,9 +42,6 @@ export function CheckIn({ embedded = false, onDropIn, onCreateClient }: { embedd
 
   return (
     <div>
-      <div className="bq-frontdesk-check-in-meta">
-        Find the client by name or phone to check them in by hand.
-      </div>
       <ClientPicker clients={data.clients} bundleTypes={bundleTypes} onPick={setPicked} onCreate={onCreateClient ?? newClient.open} />
       <ConfirmCheckInSheet
         client={picked}
@@ -52,7 +49,7 @@ export function CheckIn({ embedded = false, onDropIn, onCreateClient }: { embedd
         onDropIn={(c) => (onDropIn ? onDropIn(c) : setDropInFor({ id: c.id, name: c.name }))}
       />
       <Sheet open={!!dropInFor} onClose={() => setDropInFor(null)}>
-        <SheetHeading kicker="FRONT DESK" title="Drop-In" />
+        <SheetHeading title="Drop-In" />
         <DropIn embedded initialClient={dropInFor} />
       </Sheet>
       {newClient.modal}

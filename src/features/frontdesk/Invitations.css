@@ -1,24 +1,5 @@
 /* Styles for Invitations.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-invitations-card {
-  padding: var(--space-4) var(--space-4);
-  display: flex;
-  gap: var(--space-3);
-  align-items: flex-start;
-  margin-bottom: var(--space-4);
-}
-
-.bq-frontdesk-invitations-row {
-  color: var(--color-bg-fill-primary-active);
-  display: flex;
-  margin-top: var(--space-0-5);
-}
-
-.bq-frontdesk-invitations-meta {
-  font: 400 var(--text-footnote-size)/1.5 var(--font-family-mono);
-  color: var(--color-text-secondary-default);
-}
-
 .bq-frontdesk-invitations-text {
   margin-bottom: var(--space-4);
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);

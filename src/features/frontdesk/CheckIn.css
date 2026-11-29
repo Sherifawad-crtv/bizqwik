@@ -1,11 +1,5 @@
 /* Styles for CheckIn.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-check-in-meta {
-  font: 400 var(--text-footnote-size)/1.5 var(--font-family-mono);
-  color: var(--color-text-secondary-default);
-  margin: 0 var(--space-0-5) var(--space-4);
-}
-
 .bq-frontdesk-check-in-confirm-check-in-sheet-box {
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);

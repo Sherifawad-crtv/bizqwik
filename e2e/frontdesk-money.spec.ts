@@ -26,7 +26,7 @@ test("front desk: walk-in must be recorded against a member", async ({ page }) =
 
   await page.goto("/drop-in");
   await page.getByRole("button", { name: "WALK-IN" }).click();
-  await expect(page.getByText("One-time entry")).toBeVisible();
+  await expect(page.getByPlaceholder("e.g. Open gym")).toBeVisible();
 
   // No anonymous walk-ins.
   await page.getByPlaceholder("e.g. Open gym").fill("Calisthenics");

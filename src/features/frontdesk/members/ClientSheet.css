@@ -21,13 +21,13 @@
 }
 
 .bq-frontdesk-client-sheet-meta-2 {
-  font: 400 var(--text-subheadline-size) var(--font-family-mono);
+  font: 400 var(--text-subheadline-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-1);
 }
 
 .bq-frontdesk-client-sheet-meta-3 {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-0-5);
 }
@@ -41,7 +41,7 @@
 }
 
 .bq-frontdesk-client-sheet-meta-4 {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1-5);
 }
@@ -72,6 +72,6 @@
 }
 
 .bq-frontdesk-client-sheet-meta-5 {
-  font: 400 var(--text-caption-1-size)/1.5 var(--font-family-mono);
+  font: 400 var(--text-caption-1-size)/1.5 var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }

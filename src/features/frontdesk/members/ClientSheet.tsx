@@ -188,7 +188,7 @@ export function ClientSheet({
           <SheetSuccessIcon label={successLabel} iconIn={iconIn} />
         ) : mode === "view" ? (
           <>
-            <SheetHeading kicker="CLIENT" title={shown.name} />
+            <SheetHeading title={shown.name} />
             {shown.phone && <div className="bq-frontdesk-client-sheet-meta">{shown.phone}</div>}
 
             <div className="bq-frontdesk-client-sheet-box">
