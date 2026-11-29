@@ -54,21 +54,21 @@ export function AccountProfile() {
       <div className="bq-card bq-card--md bq-mb-4 bq-flex bq-col bq-items-center bq-gap-2">
         {PHOTO_EDIT_ENABLED ? (
           <>
-            <input className="bq-account-profile-input" ref={fileInput} type="file" accept="image/*" onChange={onPhotoSelected} />
-            <button className="bq-account-profile-btn"
+            <input className="bq-account-profile-file-input" ref={fileInput} type="file" accept="image/*" onChange={onPhotoSelected} />
+            <button className="bq-account-profile-photo"
               onClick={pickPhoto}
               disabled={photoBusy}
               aria-label="Change photo"
               style={{ cursor: photoBusy ? "default" : "pointer" }}
             >
               <Avatar name={profile.name} size={84} src={profile.avatarUrl} />
-              <span className="bq-account-profile-row"
+              <span className="bq-account-profile-photo-badge"
                 aria-hidden
               >
                 <Icon name="pencil" size={14} />
               </span>
             </button>
-            <button className="bq-account-profile-btn-2"
+            <button className="bq-account-profile-change-photo"
               onClick={pickPhoto}
               disabled={photoBusy}
               style={{ cursor: photoBusy ? "default" : "pointer" }}
@@ -76,14 +76,14 @@ export function AccountProfile() {
               {photoBusy ? "Uploading…" : "Change photo"}
             </button>
             {profile.avatarUrl && !photoBusy && (
-              <button className="bq-account-profile-btn-3"
+              <button className="bq-account-profile-remove-photo"
                 onClick={removePhoto}
               >
                 Remove photo
               </button>
             )}
             {photoError && (
-              <div className="bq-rise bq-account-profile-text">
+              <div className="bq-rise bq-account-profile-photo-error">
                 {photoError}
               </div>
             )}
@@ -108,7 +108,7 @@ export function AccountProfile() {
           </div>
         )}
         {saved && !error && (
-          <div className="bq-account-profile-text-2">
+          <div className="bq-account-profile-saved">
             Saved.
           </div>
         )}
@@ -117,7 +117,7 @@ export function AccountProfile() {
         </Button>
       </div>
 
-      <div className="bq-card bq-account-profile-spacing">
+      <div className="bq-card bq-account-profile-details-card">
         <Row k="EMAIL" v={profile.email} />
         <Row k="ROLE" v={ROLE_LABELS[profile.role]} last={!hasTier(profile.role)} />
         {hasTier(profile.role) && (
