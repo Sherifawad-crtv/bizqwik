@@ -93,10 +93,10 @@ export function Team() {
           <div key={m.id} className={`bq-listrow bq-listrow--compact ${!(i === members.length - 1) ? "bq-listrow--divider" : ""}`}>
             <Avatar name={m.name} size={34} />
             <div className="bq-grow">
-              <div className="bq-ops-team-title">{m.name}</div>
-              <div className="bq-ops-team-meta">{m.email}</div>
+              <div className="bq-ops-team-member-name">{m.name}</div>
+              <div className="bq-ops-team-member-email">{m.email}</div>
             </div>
-            <span className="bq-ops-team-label">{BIZQWIK_ROLE_LABELS[m.role].toUpperCase()}</span>
+            <span className="bq-ops-team-member-role">{BIZQWIK_ROLE_LABELS[m.role].toUpperCase()}</span>
           </div>
         ))}
         {members.length === 0 && (
@@ -112,10 +112,10 @@ export function Team() {
               <div key={inv.email} className={`bq-listrow bq-listrow--compact ${!(i === invites.length - 1) ? "bq-listrow--divider" : ""}`}>
                 <span className="bq-fg-tertiary bq-flex"><Icon name="envelope" size={18} /></span>
                 <div className="bq-grow">
-                  <div className="bq-ops-team-text">{inv.email}</div>
-                  <div className="bq-ops-team-meta-2">{BIZQWIK_ROLE_LABELS[inv.role]}</div>
+                  <div className="bq-ops-team-invite-email">{inv.email}</div>
+                  <div className="bq-ops-team-invite-role">{BIZQWIK_ROLE_LABELS[inv.role]}</div>
                 </div>
-                <button className="bq-ops-team-btn"
+                <button className="bq-ops-team-invite-cancel"
                   onClick={() => cancel(inv.email)}
                   aria-label={`Cancel invite for ${inv.email}`}
                 >

@@ -1,6 +1,6 @@
 /* Styles for OrgQr.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-ops-org-qr-btn {
+.bq-ops-org-qr-back {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -13,13 +13,13 @@
   padding: 0;
 }
 
-.bq-ops-org-qr-meta {
+.bq-ops-org-qr-intro {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1-5);
 }
 
-.bq-ops-org-qr-size {
+.bq-ops-org-qr-code-section {
   margin-top: var(--space-6);
   max-width: 520px;
 }
@@ -32,7 +32,7 @@
   text-align: center;
 }
 
-.bq-ops-org-qr-text {
+.bq-ops-org-qr-rendering {
   padding: var(--space-10) 0;
   color: var(--color-text-tertiary-default);
   font: 500 var(--text-subheadline-size) var(--font-family-body);
@@ -44,12 +44,12 @@
   image-rendering: pixelated;
 }
 
-.bq-ops-org-qr-title {
+.bq-ops-org-qr-org-name {
   font: 700 var(--text-title-3-size) var(--font-family-body);
   margin-top: var(--space-4);
 }
 
-.bq-ops-org-qr-meta-2 {
+.bq-ops-org-qr-caption {
   font: 400 var(--text-footnote-size)/1.6 var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1);

@@ -41,7 +41,7 @@ export function DeleteOrgSheet({
     <Sheet open={open} onClose={close}>
       <div className="bq-ops-delete-org-sheet-label">DELETE ORGANIZATION</div>
       <div className="bq-ops-delete-org-sheet-title">Delete {org.name}?</div>
-      <div className="bq-ops-delete-org-sheet-text">
+      <div className="bq-ops-delete-org-sheet-warning">
         This permanently deletes {org.name}, its {usage.staffCount} staff and {usage.clientCount} members (and their app logins), every sale, session, wallet, points balance and its branding. It can't be undone.
       </div>
       <TextField

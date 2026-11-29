@@ -12,13 +12,13 @@
   margin: var(--space-1) 0 var(--space-1-5);
 }
 
-.bq-ops-create-org-sheet-meta {
+.bq-ops-create-org-sheet-done-note {
   font: 400 var(--text-footnote-size)/1.7 var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin-bottom: var(--space-4);
 }
 
-.bq-ops-create-org-sheet-text {
+.bq-ops-create-org-sheet-domain-warning {
   font: 500 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-primary-default);
   background: var(--color-bg-fill-accent-default);
@@ -27,7 +27,7 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-ops-create-org-sheet-meta-2 {
+.bq-ops-create-org-sheet-field-hint {
   font: 500 var(--text-caption-1-size)/1.5 var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   padding: 0 var(--space-0-5);

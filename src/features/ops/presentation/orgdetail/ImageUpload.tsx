@@ -41,7 +41,7 @@ export function ImageUploadField({
     <div>
       <div className="bq-ops-image-upload-field-label">{label}</div>
       <div className="bq-flex bq-items-center bq-gap-3">
-        <div className="bq-ops-image-upload-field-row"
+        <div className="bq-ops-image-upload-field-preview"
         >
           {value ? (
             <img className="bq-ops-image-upload-field-img" src={value} alt="" />
@@ -54,16 +54,16 @@ export function ImageUploadField({
           {busy ? "Uploading…" : value ? "Replace" : "Upload"}
         </Button>
         {value && !busy && (
-          <button className="bq-ops-image-upload-field-btn"
+          <button className="bq-ops-image-upload-field-remove"
             onClick={() => onChange("")}
           >
             Remove
           </button>
         )}
       </div>
-      {hint && <div className="bq-ops-image-upload-field-meta">{hint}</div>}
+      {hint && <div className="bq-ops-image-upload-field-hint">{hint}</div>}
       {error && (
-        <div className="bq-rise bq-ops-image-upload-field-text">
+        <div className="bq-rise bq-ops-image-upload-field-error">
           {error}
         </div>
       )}

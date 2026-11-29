@@ -104,10 +104,10 @@ export function Plans() {
                 {egp(p.price)}/mo · {limitLabel(p.teamSizeLimit)} staff · {limitLabel(p.clientSizeLimit)} clients
               </div>
             </div>
-            <button className="bq-hit bq-ops-plans-btn" onClick={() => openEdit(p)} aria-label={`Edit ${p.name}`}>
+            <button className="bq-hit bq-ops-plans-edit" onClick={() => openEdit(p)} aria-label={`Edit ${p.name}`}>
               <Icon name="pencil" size={17} />
             </button>
-            <button className="bq-hit bq-ops-plans-btn-2" onClick={() => setDeleting(p)} aria-label={`Delete ${p.name}`}>
+            <button className="bq-hit bq-ops-plans-delete" onClick={() => setDeleting(p)} aria-label={`Delete ${p.name}`}>
               <Icon name="trash" size={17} />
             </button>
           </Card>

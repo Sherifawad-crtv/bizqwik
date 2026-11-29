@@ -98,7 +98,7 @@ export function OrgQr() {
 
   return (
     <div>
-      <button className="bq-ops-org-qr-btn"
+      <button className="bq-ops-org-qr-back"
         onClick={() => navigate(`/bizqwik/orgs/${id}`)}
       >
         <Icon name="chevron-left" size={16} /> {org.name}
@@ -112,18 +112,18 @@ export function OrgQr() {
         />
       </div>
       <div className="bq-stat-lg">{copy.title}</div>
-      <div className="bq-ops-org-qr-meta">{copy.intro}</div>
+      <div className="bq-ops-org-qr-intro">{copy.intro}</div>
 
-      <div className="bq-ops-org-qr-size">
+      <div className="bq-ops-org-qr-code-section">
         <SectionHeader>Code</SectionHeader>
         <Card className="bq-ops-org-qr-card" pad="none">
           {qrError && <ErrorBanner text={qrError} />}
-          {!pngUrl && !qrError && <div className="bq-ops-org-qr-text">Rendering…</div>}
+          {!pngUrl && !qrError && <div className="bq-ops-org-qr-rendering">Rendering…</div>}
           {pngUrl && (
             <>
               <img className="bq-ops-org-qr-img" src={pngUrl} alt={`${org.name} ${copy.title}`} width={260} height={260} />
-              <div className="bq-ops-org-qr-title">{org.name}</div>
-              <div className="bq-ops-org-qr-meta-2">
+              <div className="bq-ops-org-qr-org-name">{org.name}</div>
+              <div className="bq-ops-org-qr-caption">
                 {forCoaches ? copy.label : <>Encodes check-in code <b>{org.slug}</b></>}
               </div>
             </>

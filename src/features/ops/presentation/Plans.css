@@ -17,7 +17,7 @@
   margin-top: var(--space-1);
 }
 
-.bq-ops-plans-btn {
+.bq-ops-plans-edit {
   border: 0;
   background: var(--color-bg-surface-secondary-default);
   border-radius: var(--radius-full);
@@ -31,7 +31,7 @@
   flex: none;
 }
 
-.bq-ops-plans-btn-2 {
+.bq-ops-plans-delete {
   border: 0;
   background: var(--color-bg-fill-status-danger-default);
   border-radius: var(--radius-full);

@@ -12,7 +12,7 @@
   margin: var(--space-1) 0 var(--space-2);
 }
 
-.bq-ops-delete-org-sheet-text {
+.bq-ops-delete-org-sheet-warning {
   font: 500 var(--text-subheadline-size)/1.5 var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin-bottom: var(--space-4);

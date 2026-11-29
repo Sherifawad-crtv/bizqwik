@@ -6,14 +6,14 @@
   padding: 0 var(--space-0-5);
 }
 
-.bq-ops-team-title {
+.bq-ops-team-member-name {
   font: 700 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-ops-team-meta {
+.bq-ops-team-member-email {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   overflow: hidden;
@@ -21,26 +21,26 @@
   white-space: nowrap;
 }
 
-.bq-ops-team-label {
+.bq-ops-team-member-role {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .06em;
   color: var(--color-text-secondary-default);
   flex: none;
 }
 
-.bq-ops-team-text {
+.bq-ops-team-invite-email {
   font: 600 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-ops-team-meta-2 {
+.bq-ops-team-invite-role {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
 }
 
-.bq-ops-team-btn {
+.bq-ops-team-invite-cancel {
   border: 0;
   background: none;
   color: var(--color-text-tertiary-default);

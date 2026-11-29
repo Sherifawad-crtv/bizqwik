@@ -13,20 +13,20 @@
   padding: var(--space-4);
 }
 
-.bq-ops-app-config-org-app-config-text {
+.bq-ops-app-config-org-app-config-loading {
   padding: var(--space-1-5) 0;
   color: var(--color-text-tertiary-default);
   font: 500 var(--text-subheadline-size) var(--font-family-body);
 }
 
-.bq-ops-app-config-org-app-config-form-label {
+.bq-ops-app-config-org-app-config-form-branding-label {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
   margin: var(--space-0-5) var(--space-0-5) 0;
 }
 
-.bq-ops-app-config-org-app-config-form-label-2 {
+.bq-ops-app-config-org-app-config-form-loyalty-label {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
@@ -39,7 +39,7 @@
   padding: 0 var(--space-0-5);
 }
 
-.bq-ops-app-config-org-app-config-form-text {
+.bq-ops-app-config-org-app-config-form-saved {
   font: 600 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-status-paid-default);
 }

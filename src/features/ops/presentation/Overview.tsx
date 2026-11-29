@@ -48,7 +48,7 @@ export function Overview() {
       </div>
 
       {s && (
-        <div className="bq-ops-overview-grid">
+        <div className="bq-ops-overview-stats">
           <StatTile label="ORGANIZATIONS" value={String(s.totalOrgs)} />
           <StatTile label="ACTIVE" value={String(s.activeOrgs)} />
           <StatTile label="TOTAL GMV" value={egp(s.totalGmv)} />
@@ -62,16 +62,16 @@ export function Overview() {
           <button
             key={o.id}
             onClick={() => navigate(`/bizqwik/orgs/${o.id}`)}
-            className={cx(`bq-plain bq-listrow ${!(i === orgs.length - 1) ? "bq-listrow--divider" : ""}`, "bq-ops-overview-btn")}
+            className={cx(`bq-plain bq-listrow ${!(i === orgs.length - 1) ? "bq-listrow--divider" : ""}`, "bq-ops-overview-org-row")}
           >
             <div className="bq-grow">
-              <div className="bq-ops-overview-title">{o.name}</div>
+              <div className="bq-ops-overview-org-name">{o.name}</div>
               <div className="bq-meta">
                 {o.planName ?? "No plan"} · {o.staffCount} staff · {o.clientCount} clients
               </div>
             </div>
             <div className="bq-text-right bq-flex-none">
-              <div className="tabular bq-ops-overview-title-2">{egp(o.gmv)}</div>
+              <div className="tabular bq-ops-overview-org-gmv">{egp(o.gmv)}</div>
               <div className="bq-mt-1">
                 <StatusPill status={o.status} />
               </div>

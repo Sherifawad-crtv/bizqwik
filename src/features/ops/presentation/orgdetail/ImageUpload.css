@@ -7,7 +7,7 @@
   margin: 0 var(--space-0-5) var(--space-1-5);
 }
 
-.bq-ops-image-upload-field-row {
+.bq-ops-image-upload-field-preview {
   width: 56px;
   height: 56px;
   flex: none;
@@ -30,7 +30,7 @@
   display: none;
 }
 
-.bq-ops-image-upload-field-btn {
+.bq-ops-image-upload-field-remove {
   border: 0;
   background: none;
   padding: 0;
@@ -39,13 +39,13 @@
   color: var(--color-text-tertiary-default);
 }
 
-.bq-ops-image-upload-field-meta {
+.bq-ops-image-upload-field-hint {
   font: 400 var(--text-caption-1-size)/1.5 var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin: var(--space-1-5) var(--space-0-5) 0;
 }
 
-.bq-ops-image-upload-field-text {
+.bq-ops-image-upload-field-error {
   margin-top: var(--space-2);
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-danger-default);

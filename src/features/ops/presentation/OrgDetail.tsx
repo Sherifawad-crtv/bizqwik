@@ -55,14 +55,14 @@ export function OrgDetail() {
 
   return (
     <div>
-      <button className="bq-ops-org-detail-btn"
+      <button className="bq-ops-org-detail-back"
         onClick={() => navigate("/bizqwik")}
       >
         <Icon name="chevron-left" size={16} /> Overview
       </button>
 
       <div className="bq-stat-lg">{org.name}</div>
-      <div className="bq-ops-org-detail-meta">
+      <div className="bq-ops-org-detail-subtitle">
         /{org.slug} · Created {formatDateTime(org.createdAt)}
       </div>
 
@@ -79,7 +79,7 @@ export function OrgDetail() {
             options={[{ value: "team", label: "TEAM" }, { value: "solo", label: "SOLO" }]}
             onChange={setMode}
           />
-          <div className="bq-ops-org-detail-meta-2">
+          <div className="bq-ops-org-detail-plan-hint">
             Solo: the owner runs everything herself (Today, Members, Schedule, Money). Team: coaches, tiers and payouts.
           </div>
         </div>
@@ -88,7 +88,7 @@ export function OrgDetail() {
           <SectionHeader>Plan</SectionHeader>
           <SelectField label="SAAS PLAN" value={org.planId ?? ""} options={planOptions} onChange={setPlan} placeholder="No plan" />
           {activePlan && (
-            <div className="bq-ops-org-detail-meta-2">
+            <div className="bq-ops-org-detail-plan-hint">
               {egp(activePlan.price)}/mo · up to {limitLabel(activePlan.teamSizeLimit)} staff · {limitLabel(activePlan.clientSizeLimit)} clients
             </div>
           )}
@@ -99,10 +99,10 @@ export function OrgDetail() {
 
       <div className="bq-mt-6">
         <SectionHeader>QR codes</SectionHeader>
-        <Card className="bq-ops-org-detail-card" pad="none">
+        <Card className="bq-ops-org-detail-action-card" pad="none">
           <div className="bq-grow">
             <div className="bq-ops-org-detail-title">Lifetime check-in code</div>
-            <div className="bq-ops-org-detail-meta-3">
+            <div className="bq-ops-org-detail-card-hint">
               Print it for {org.name}'s front desk — members scan it in the app to check in.
             </div>
           </div>
@@ -110,10 +110,10 @@ export function OrgDetail() {
             Open
           </Button>
         </Card>
-        <Card className="bq-ops-org-detail-card-2" pad="none">
+        <Card className="bq-ops-org-detail-coach-code-card" pad="none">
           <div className="bq-grow">
             <div className="bq-ops-org-detail-title">Coaches' attendance code</div>
-            <div className="bq-ops-org-detail-meta-3">
+            <div className="bq-ops-org-detail-card-hint">
               Print it for the coaches' room — coaches scan it with the + button to log their sessions.
             </div>
           </div>
@@ -132,8 +132,8 @@ export function OrgDetail() {
           <UsageRow label="Sessions logged" value={String(usage.sessionsLogged)} />
           <UsageRow label="Packages sold" value={String(usage.packagesSold)} />
           <UsageRow label="Memberships sold" value={String(usage.membershipsSold)} />
-          <div className="bq-ops-org-detail-row">
-            <span className="bq-ops-org-detail-text">Last activity</span>
+          <div className="bq-ops-org-detail-last-activity">
+            <span className="bq-ops-org-detail-last-activity-label">Last activity</span>
             <span className="bq-ops-org-detail-title">{usage.lastActivity ? formatDateTime(usage.lastActivity) : "—"}</span>
           </div>
         </Card>
@@ -146,10 +146,10 @@ export function OrgDetail() {
             <div key={p.id} className={`bq-listrow bq-listrow--compact ${!(i === staff.length - 1) ? "bq-listrow--divider" : ""}`}>
               <Avatar name={p.name} size={34} src={p.avatarUrl} />
               <div className="bq-grow">
-                <div className="bq-ops-org-detail-title-2">{p.name}</div>
-                <div className="bq-ops-org-detail-meta-4">{p.email}</div>
+                <div className="bq-ops-org-detail-staff-name">{p.name}</div>
+                <div className="bq-ops-org-detail-staff-email">{p.email}</div>
               </div>
-              <span className="bq-ops-org-detail-label">{ROLE_LABELS[p.role].toUpperCase()}</span>
+              <span className="bq-ops-org-detail-staff-role">{ROLE_LABELS[p.role].toUpperCase()}</span>
             </div>
           ))}
           {staff.length === 0 && (
@@ -170,8 +170,8 @@ export function OrgDetail() {
             {pendingInvites.map((inv, i) => (
               <div key={inv.email} className={`bq-listrow bq-listrow--compact ${!(i === pendingInvites.length - 1) ? "bq-listrow--divider" : ""}`}>
                 <span className="bq-fg-tertiary bq-flex"><Icon name="envelope" size={18} /></span>
-                <div className="bq-ops-org-detail-text-2">{inv.email}</div>
-                <span className="bq-ops-org-detail-label-2">{ROLE_LABELS[inv.role].toUpperCase()}</span>
+                <div className="bq-ops-org-detail-invite-email">{inv.email}</div>
+                <span className="bq-ops-org-detail-invite-role">{ROLE_LABELS[inv.role].toUpperCase()}</span>
               </div>
             ))}
           </Card>
@@ -180,10 +180,10 @@ export function OrgDetail() {
 
       <div className="bq-mt-6">
         <SectionHeader>Danger zone</SectionHeader>
-        <Card className="bq-ops-org-detail-card" pad="none">
+        <Card className="bq-ops-org-detail-action-card" pad="none">
           <div className="bq-grow">
             <div className="bq-ops-org-detail-title">Delete organization</div>
-            <div className="bq-ops-org-detail-meta-3">
+            <div className="bq-ops-org-detail-card-hint">
               Permanently removes {org.name} and all its staff, members, sales, sessions, wallets and points. This can't be undone.
             </div>
           </div>

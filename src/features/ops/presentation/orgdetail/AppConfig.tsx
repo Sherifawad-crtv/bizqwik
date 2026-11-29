@@ -30,7 +30,7 @@ export function OrgAppConfig({ id }: { id: string }) {
     <div className="bq-mt-6">
       <SectionHeader>Member app</SectionHeader>
       <Card className="bq-ops-app-config-org-app-config-card" pad="none">
-        {cfg.loading && <div className="bq-ops-app-config-org-app-config-text">Loading…</div>}
+        {cfg.loading && <div className="bq-ops-app-config-org-app-config-loading">Loading…</div>}
         {cfg.error && <ErrorBanner text={cfg.error} />}
         {cfg.data && <OrgAppConfigForm key={id} id={id} initial={cfg.data} onSaved={cfg.refetch} />}
       </Card>
@@ -69,7 +69,7 @@ function OrgAppConfigForm({ id, initial, onSaved }: { id: string; initial: OrgCo
 
   return (
     <div className="bq-flex bq-col bq-gap-3" style={{ opacity: busy ? 0.6 : 1, pointerEvents: busy ? "none" : "auto" }}>
-      <div className="bq-ops-app-config-org-app-config-form-label">BRANDING</div>
+      <div className="bq-ops-app-config-org-app-config-form-branding-label">BRANDING</div>
       <TextField label="APP NAME" value={appName} onChange={(e) => setAppName(e.target.value)} placeholder="e.g. Revolt" />
       <ImageUploadField orgId={id} assetKey="logo" label="LOGO" value={logoUrl} onChange={setLogoUrl} hint="Shown on the sign-in screen. Square works best." />
       <ImageUploadField orgId={id} assetKey="icon" label="ICON" value={iconUrl} onChange={setIconUrl} hint="PWA / home-screen icon." />
@@ -78,7 +78,7 @@ function OrgAppConfigForm({ id, initial, onSaved }: { id: string; initial: OrgCo
       <ImageUploadField orgId={id} assetKey="art-1" label="ONBOARDING ART 2" value={asset1} onChange={setAsset1} hint="Shown full screen on phones. Use a tall (portrait) photo, at least 1080 px wide." />
       <ImageUploadField orgId={id} assetKey="art-2" label="ONBOARDING ART 3" value={asset2} onChange={setAsset2} hint="Shown full screen on phones. Use a tall (portrait) photo, at least 1080 px wide." />
 
-      <div className="bq-ops-app-config-org-app-config-form-label-2">LOYALTY</div>
+      <div className="bq-ops-app-config-org-app-config-form-loyalty-label">LOYALTY</div>
       <TextField label="POINTS EARNED PER 1 EGP" value={earn} onChange={(e) => setEarn(e.target.value)} inputMode="numeric" placeholder="Blank = points off" />
       <TextField label="POINTS PER 1 EGP OF WALLET CREDIT" value={redeem} onChange={(e) => setRedeem(e.target.value)} inputMode="numeric" placeholder="500" />
       <TextField label="POINTS PER CHECK-IN" value={checkin} onChange={(e) => setCheckin(e.target.value)} inputMode="numeric" placeholder="50" />
@@ -93,7 +93,7 @@ function OrgAppConfigForm({ id, initial, onSaved }: { id: string; initial: OrgCo
 
       <div className="bq-flex bq-items-center bq-gap-3 bq-mt-1">
         <Button onClick={save} disabled={busy}>{busy ? "Saving…" : "Save member app"}</Button>
-        {saved && !busy && <span className="bq-ops-app-config-org-app-config-form-text">Saved.</span>}
+        {saved && !busy && <span className="bq-ops-app-config-org-app-config-form-saved">Saved.</span>}
       </div>
     </div>
   );
