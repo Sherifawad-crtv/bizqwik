@@ -87,25 +87,25 @@ export function FrontDeskHome() {
             const canEnter = status.tone === "good" || status.tone === "warn" || status.tone === "pt";
             const q = quick[c.id];
             return (
-              <div className="bq-frontdesk-front-desk-home-spacing" key={c.id} data-testid="home-result" style={{ borderBottom: i === matches.length - 1 ? "none" : "var(--border-divider)" }}>
+              <div className="bq-frontdesk-front-desk-home-result" key={c.id} data-testid="home-result" style={{ borderBottom: i === matches.length - 1 ? "none" : "var(--border-divider)" }}>
                 <div className="bq-flex bq-items-center bq-gap-3">
                   <button
-                    className="bq-scale bq-frontdesk-front-desk-home-btn"
+                    className="bq-scale bq-frontdesk-front-desk-home-result-open"
                     onClick={() => setPicked(c)}
                   >
-                    <span className="bq-frontdesk-front-desk-home-title">{c.name}</span>
+                    <span className="bq-frontdesk-front-desk-home-result-name">{c.name}</span>
                     <span className="bq-flex bq-items-center bq-gap-2 bq-mt-1 bq-min-w-0">
                       <PlanPill client={c} />
-                      <span className="bq-frontdesk-front-desk-home-meta">{plan.title}</span>
+                      <span className="bq-frontdesk-front-desk-home-result-plan">{plan.title}</span>
                     </span>
                   </button>
                   {q?.state === "done" ? (
-                    <span className="bq-frontdesk-front-desk-home-title-2">
+                    <span className="bq-frontdesk-front-desk-home-result-done">
                       <Icon name="check" size={18} /> Done
                     </span>
                   ) : canEnter ? (
                     <button
-                      className="bq-scale bq-frontdesk-front-desk-home-btn-2"
+                      className="bq-scale bq-frontdesk-front-desk-home-result-check-in"
                       disabled={q?.state === "busy"}
                       onClick={() => quickCheckIn(c)}
                       style={{ opacity: q?.state === "busy" ? 0.6 : 1 }}
@@ -114,16 +114,16 @@ export function FrontDeskHome() {
                     </button>
                   ) : (
                     <button
-                      className="bq-scale bq-frontdesk-front-desk-home-btn-3"
+                      className="bq-scale bq-frontdesk-front-desk-home-result-options"
                       onClick={() => setPicked(c)}
                     >
                       Options
                     </button>
                   )}
                 </div>
-                {q?.state === "done" && <div className="bq-frontdesk-front-desk-home-meta-2">{q.note}</div>}
+                {q?.state === "done" && <div className="bq-frontdesk-front-desk-home-result-note">{q.note}</div>}
                 {q?.state === "error" && (
-                  <div className="bq-frontdesk-front-desk-home-text" role="alert">
+                  <div className="bq-frontdesk-front-desk-home-result-error" role="alert">
                     {q.text}
                   </div>
                 )}
@@ -135,16 +135,16 @@ export function FrontDeskHome() {
       )}
 
       <button
-        className="bq-scale bq-frontdesk-front-desk-home-btn-4"
+        className="bq-scale bq-frontdesk-front-desk-home-check-in-cta"
         onClick={() => setModal("checkin")}
       >
         <Icon name="check" size={24} /> Check someone in
       </button>
-      <div className="bq-frontdesk-front-desk-home-grid">
+      <div className="bq-frontdesk-front-desk-home-actions">
         {ACTIONS.map((a) => (
           <button
             key={a.key}
-            className="bq-scale bq-card bq-frontdesk-front-desk-home-btn-5"
+            className="bq-scale bq-card bq-frontdesk-front-desk-home-action"
             onClick={() => setModal(a.key)}
           >
             <Icon name={a.icon} size={22} />
@@ -159,8 +159,8 @@ export function FrontDeskHome() {
           { k: "Drop-ins", v: data.todayDropIns },
           { k: "In the last 2h", v: data.activeNow },
         ].map((x) => (
-          <span className="bq-frontdesk-front-desk-home-text-2" key={x.k}>
-            <b className="bq-frontdesk-front-desk-home-meta-3">{x.v}</b> {x.k}
+          <span className="bq-frontdesk-front-desk-home-today-stat" key={x.k}>
+            <b className="bq-frontdesk-front-desk-home-today-stat-value">{x.v}</b> {x.k}
           </span>
         ))}
       </div>
@@ -168,20 +168,20 @@ export function FrontDeskHome() {
       <SectionHeader right={<SectionLink onClick={() => navigate("/bookings")}>All bookings</SectionLink>}>Next up</SectionHeader>
       <Card className="bq-overflow-hidden bq-mb-6" pad="none">
         {nextDay && nextUp.length > 0 && (
-          <div className="bq-frontdesk-front-desk-home-text-3" data-testid="next-day-label">
+          <div className="bq-frontdesk-front-desk-home-next-day-label" data-testid="next-day-label">
             Nothing left today · {nextDay}
           </div>
         )}
         {nextUp.map((c, i) => (
           <button
             key={c.id}
-            className={cx(`bq-plain bq-scale bq-listrow bq-listrow--compact ${!(i === nextUp.length - 1) ? "bq-listrow--divider" : ""}`, "bq-frontdesk-front-desk-home-btn-6")}
+            className={cx(`bq-plain bq-scale bq-listrow bq-listrow--compact ${!(i === nextUp.length - 1) ? "bq-listrow--divider" : ""}`, "bq-frontdesk-front-desk-home-next-class-row")}
             onClick={() => setRoster(c)}
           >
-            <span className="bq-frontdesk-front-desk-home-meta-4">{clockOf(c.startsAt)}</span>
+            <span className="bq-frontdesk-front-desk-home-next-class-time">{clockOf(c.startsAt)}</span>
             <span className="bq-grow">
-              <span className="bq-frontdesk-front-desk-home-title-3">{c.title}</span>
-              <span className="bq-frontdesk-front-desk-home-meta-5">{(c.bookedCount ?? 0) === 0 ? "No one booked" : `${c.bookedCount} booked`}</span>
+              <span className="bq-frontdesk-front-desk-home-next-class-title">{c.title}</span>
+              <span className="bq-frontdesk-front-desk-home-next-class-booked">{(c.bookedCount ?? 0) === 0 ? "No one booked" : `${c.bookedCount} booked`}</span>
             </span>
             <Icon name="chevron-right" size={16} />
           </button>
@@ -192,17 +192,17 @@ export function FrontDeskHome() {
       <SectionHeader right={<SectionLink onClick={() => navigate("/activity")}>Full activity &amp; logs</SectionLink>}>Recent activity</SectionHeader>
       <Card className="bq-overflow-hidden" pad="none">
         {data.recent.slice(0, 5).map((r, i) => (
-          <div className="bq-frontdesk-front-desk-home-row" key={r.id} style={{ borderBottom: i === Math.min(data.recent.length, 5) - 1 ? "none" : "1px solid var(--color-border-primary-default)" }}>
-            <span className="bq-frontdesk-front-desk-home-row-2"
+          <div className="bq-frontdesk-front-desk-home-recent-row" key={r.id} style={{ borderBottom: i === Math.min(data.recent.length, 5) - 1 ? "none" : "1px solid var(--color-border-primary-default)" }}>
+            <span className="bq-frontdesk-front-desk-home-recent-icon"
               style={{ background: r.kind === "check_in" ? "var(--color-bg-fill-status-paid-default)" : "var(--color-bg-fill-accent-default)", color: r.kind === "check_in" ? "var(--color-text-status-paid-default)" : "var(--color-bg-fill-primary-active)" }}
             >
               <Icon name={r.kind === "check_in" ? "check" : "ticket"} size={18} />
             </span>
             <div className="bq-grow">
-              <div className="bq-frontdesk-front-desk-home-title-4">{r.name}</div>
+              <div className="bq-frontdesk-front-desk-home-recent-name">{r.name}</div>
               <div className="bq-meta">{r.detail}</div>
             </div>
-            <span className="bq-frontdesk-front-desk-home-meta-6">{timeAgo(r.at, now)}</span>
+            <span className="bq-frontdesk-front-desk-home-recent-time">{timeAgo(r.at, now)}</span>
           </div>
         ))}
         {data.recent.length === 0 && (

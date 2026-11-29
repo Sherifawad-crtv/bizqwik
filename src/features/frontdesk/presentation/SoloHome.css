@@ -1,12 +1,12 @@
 /* Styles for SoloHome.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-solo-home-stat-btn {
+.bq-frontdesk-solo-home-stat-tile {
   text-align: left;
   padding: var(--space-4) var(--space-4);
   min-width: 0;
 }
 
-.bq-frontdesk-solo-home-stat-row {
+.bq-frontdesk-solo-home-stat-icon {
   width: 32px;
   height: 32px;
   border-radius: var(--radius-full);
@@ -22,13 +22,13 @@
   margin-top: var(--space-1);
 }
 
-.bq-frontdesk-solo-home-grid {
+.bq-frontdesk-solo-home-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
 }
 
-.bq-frontdesk-solo-home-card {
+.bq-frontdesk-solo-home-revenue-card {
   padding: var(--space-4) var(--space-4) var(--space-3);
   margin-top: var(--space-2);
 }
@@ -40,7 +40,7 @@
   margin-bottom: var(--space-2);
 }
 
-.bq-frontdesk-solo-home-btn {
+.bq-frontdesk-solo-home-next-class-row {
   width: 100%;
   min-height: 60px;
   background: none;
@@ -48,19 +48,19 @@
   text-align: left;
 }
 
-.bq-frontdesk-solo-home-meta {
+.bq-frontdesk-solo-home-next-class-when {
   width: 84px;
   flex: none;
   font: 700 var(--text-subheadline-size) var(--font-family-mono);
 }
 
-.bq-frontdesk-solo-home-meta-2 {
+.bq-frontdesk-solo-home-next-class-day {
   display: block;
   font: 400 var(--text-caption-2-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
 }
 
-.bq-frontdesk-solo-home-title {
+.bq-frontdesk-solo-home-next-class-title {
   display: block;
   font: 700 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
@@ -68,7 +68,7 @@
   white-space: nowrap;
 }
 
-.bq-frontdesk-solo-home-meta-3 {
+.bq-frontdesk-solo-home-next-class-coming {
   display: block;
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
 }

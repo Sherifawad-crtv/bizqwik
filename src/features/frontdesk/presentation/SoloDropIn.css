@@ -8,7 +8,7 @@
   margin-bottom: var(--space-3);
 }
 
-.bq-frontdesk-solo-drop-in-btn {
+.bq-frontdesk-solo-drop-in-kind {
   min-height: 84px;
   border-radius: var(--radius-item);
   border: var(--border-outline);
@@ -17,33 +17,33 @@
   padding: var(--space-3);
 }
 
-.bq-frontdesk-solo-drop-in-title {
+.bq-frontdesk-solo-drop-in-kind-label {
   font: 800 var(--text-title-3-size) var(--font-family-body);
 }
 
-.bq-frontdesk-solo-drop-in-meta {
+.bq-frontdesk-solo-drop-in-kind-price {
   font: 700 var(--text-subheadline-size) var(--font-family-mono);
   color: var(--color-bg-fill-primary-active);
   margin-top: var(--space-0-5);
 }
 
-.bq-frontdesk-solo-drop-in-part {
+.bq-frontdesk-solo-drop-in-no-price {
   text-align: center;
   padding: var(--space-2) 0 var(--space-1);
 }
 
-.bq-frontdesk-solo-drop-in-meta-2 {
+.bq-frontdesk-solo-drop-in-no-price-note {
   font: 400 var(--text-footnote-size)/1.5 var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin: var(--space-1-5) 0 var(--space-4);
 }
 
-.bq-frontdesk-solo-drop-in-part-2 {
+.bq-frontdesk-solo-drop-in-done {
   text-align: center;
   padding: var(--space-3) 0 var(--space-1);
 }
 
-.bq-frontdesk-solo-drop-in-row {
+.bq-frontdesk-solo-drop-in-done-icon {
   width: 64px;
   height: 64px;
   border-radius: var(--radius-full);
@@ -55,35 +55,35 @@
   color: var(--color-text-status-paid-default);
 }
 
-.bq-frontdesk-solo-drop-in-title-2 {
+.bq-frontdesk-solo-drop-in-done-title {
   font: 800 var(--text-stat-md-size) var(--font-family-body);
 }
 
-.bq-frontdesk-solo-drop-in-meta-3 {
+.bq-frontdesk-solo-drop-in-done-detail {
   font: 400 var(--text-subheadline-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
   margin: var(--space-1) 0 var(--space-4);
 }
 
-.bq-frontdesk-solo-drop-in-title-3 {
+.bq-frontdesk-solo-drop-in-amount {
   font: 800 var(--text-stat-hero-size)/1.05 var(--font-family-body);
   letter-spacing: -.03em;
 }
 
-.bq-frontdesk-solo-drop-in-label-2 {
+.bq-frontdesk-solo-drop-in-amount-label {
   font: 700 var(--text-caption-1-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1);
 }
 
-.bq-frontdesk-solo-drop-in-grid {
+.bq-frontdesk-solo-drop-in-methods {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
 }
 
-.bq-frontdesk-solo-drop-in-btn-2 {
+.bq-frontdesk-solo-drop-in-method {
   height: 64px;
   border-radius: var(--radius-item);
   border: var(--border-outline);
@@ -92,7 +92,7 @@
   cursor: pointer;
 }
 
-.bq-frontdesk-solo-drop-in-img {
+.bq-frontdesk-solo-drop-in-qr {
   width: 100%;
   max-width: 280px;
   aspect-ratio: 1;
@@ -102,7 +102,7 @@
   border: var(--border-outline);
 }
 
-.bq-frontdesk-solo-drop-in-meta-4 {
+.bq-frontdesk-solo-drop-in-no-qr {
   font: 400 var(--text-footnote-size)/1.5 var(--font-family-mono);
   color: var(--color-text-secondary-default);
   background: var(--color-bg-surface-secondary-default);
@@ -110,7 +110,7 @@
   padding: var(--space-4) var(--space-4);
 }
 
-.bq-frontdesk-solo-drop-in-btn-3 {
+.bq-frontdesk-solo-drop-in-add-qr {
   border: 0;
   background: none;
   color: var(--color-bg-fill-primary-active);

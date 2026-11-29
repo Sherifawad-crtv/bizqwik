@@ -46,12 +46,12 @@ const TONES: Record<"primary" | "good" | "warn" | "neutral", Tone> = {
 function Stat({ label, value, sub, icon, tone, onClick }: { label: string; value: string; sub: string; icon: IconName; tone: keyof typeof TONES; onClick?: () => void }) {
   return (
     <button
-      className="bq-scale bq-card bq-frontdesk-solo-home-stat-btn"
+      className="bq-scale bq-card bq-frontdesk-solo-home-stat-tile"
       onClick={onClick}
       style={{ cursor: onClick ? "pointer" : "default" }}
     >
       <div className="bq-flex bq-items-center bq-gap-2">
-        <span className="bq-frontdesk-solo-home-stat-row" style={{ background: TONES[tone].bg, color: TONES[tone].fg }}>
+        <span className="bq-frontdesk-solo-home-stat-icon" style={{ background: TONES[tone].bg, color: TONES[tone].fg }}>
           <Icon name={icon} size={17} />
         </span>
         <span className="bq-label">{label}</span>
@@ -105,14 +105,14 @@ export function SoloHome() {
       <LocationSwitcher />
       <PaymentRequestsCard />
 
-      <div className="bq-frontdesk-solo-home-grid">
+      <div className="bq-frontdesk-solo-home-stats">
         <Stat label="REVENUE" icon="cash" tone="primary" value={fmt(thisMonth)} sub={delta === null ? "EGP this month" : `${delta >= 0 ? "▲" : "▼"} ${Math.abs(delta)}% this month`} onClick={() => navigate("/money")} />
         <Stat label="MEMBERS" icon="members" tone="neutral" value={String(stats.total)} sub="All clients" onClick={() => goMembers("all")} />
         <Stat label="ACTIVE" icon="check" tone="good" value={String(stats.active)} sub="On a running plan" onClick={() => goMembers("active")} />
         <Stat label="ENDING SOON" icon="history" tone="warn" value={String(stats.soon)} sub="Next 7 days" onClick={() => goMembers("soon")} />
       </div>
 
-      <Card className="bq-frontdesk-solo-home-card" pad="none">
+      <Card className="bq-frontdesk-solo-home-revenue-card" pad="none">
         <div className="bq-frontdesk-solo-home-label">REVENUE BY MONTH · EGP</div>
         <RevenueChart months={trend} revenueOnly />
       </Card>
@@ -123,16 +123,16 @@ export function SoloHome() {
         {nextUp.map((c, i) => (
           <button
             key={c.id}
-            className={cx(`bq-plain bq-scale bq-listrow bq-listrow--compact ${!(i === nextUp.length - 1) ? "bq-listrow--divider" : ""}`, "bq-frontdesk-solo-home-btn")}
+            className={cx(`bq-plain bq-scale bq-listrow bq-listrow--compact ${!(i === nextUp.length - 1) ? "bq-listrow--divider" : ""}`, "bq-frontdesk-solo-home-next-class-row")}
             onClick={() => navigate("/bookings")}
           >
-            <span className="bq-frontdesk-solo-home-meta">
+            <span className="bq-frontdesk-solo-home-next-class-when">
               <span className="bq-block bq-nowrap">{clockOf(c.startsAt)}</span>
-              <span className="bq-frontdesk-solo-home-meta-2">{dayOf(c.startsAt)}</span>
+              <span className="bq-frontdesk-solo-home-next-class-day">{dayOf(c.startsAt)}</span>
             </span>
             <span className="bq-grow">
-              <span className="bq-frontdesk-solo-home-title">{c.title}</span>
-              <span className="bq-frontdesk-solo-home-meta-3" style={{ color: (c.bookedCount ?? 0) > 0 ? "var(--color-bg-fill-primary-active)" : "var(--color-text-tertiary-default)" }}>
+              <span className="bq-frontdesk-solo-home-next-class-title">{c.title}</span>
+              <span className="bq-frontdesk-solo-home-next-class-coming" style={{ color: (c.bookedCount ?? 0) > 0 ? "var(--color-bg-fill-primary-active)" : "var(--color-text-tertiary-default)" }}>
                 {(c.bookedCount ?? 0) > 0 ? `${c.bookedCount} coming` : "No one yet"}
                 {c.id === nextUpId ? " · NEXT" : ""}
               </span>

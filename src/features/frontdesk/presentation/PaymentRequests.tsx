@@ -21,10 +21,10 @@ export function PaymentRequestsCard() {
   return (
     <>
       <button
-        className="bq-scale bq-frontdesk-payment-requests-card-btn"
+        className="bq-scale bq-frontdesk-payment-requests-card-open"
         onClick={() => setOpen(true)}
       >
-        <span className="bq-frontdesk-payment-requests-card-row">
+        <span className="bq-frontdesk-payment-requests-card-icon">
           <Icon name="cash" size={18} />
         </span>
         <span className="bq-grow">
@@ -37,9 +37,9 @@ export function PaymentRequestsCard() {
       </button>
       <Sheet open={open} onClose={() => setOpen(false)}>
         <div className="bq-label">INSTAPAY</div>
-        <div className="bq-frontdesk-payment-requests-card-title-2">Payments to approve</div>
-        {list.length === 0 && <div className="bq-frontdesk-payment-requests-card-text">All caught up.</div>}
-        <div className="bq-frontdesk-payment-requests-card-stack">
+        <div className="bq-frontdesk-payment-requests-card-sheet-title">Payments to approve</div>
+        {list.length === 0 && <div className="bq-frontdesk-payment-requests-card-empty">All caught up.</div>}
+        <div className="bq-frontdesk-payment-requests-card-list">
           {list.map((r) => (
             <RequestRow key={r.id} r={r} onDone={() => reqs.refetch()} />
           ))}
@@ -54,20 +54,20 @@ function RequestRow({ r, onDone }: { r: PaymentRequest; onDone: () => void }) {
   const [rejecting, setRejecting] = useState(false);
   const [note, setNote] = useState("");
   return (
-    <Card className="bq-frontdesk-payment-requests-request-row-card" pad="none">
+    <Card className="bq-frontdesk-payment-requests-request-row" pad="none">
       <div className="bq-flex bq-gap-3 bq-items-start">
         {r.proofUrl ? (
           <a className="bq-flex-none" href={r.proofUrl} target="_blank" rel="noreferrer" aria-label={`Open ${r.clientName}'s receipt`}>
-            <img className="bq-frontdesk-payment-requests-request-row-img" src={r.proofUrl} alt={`${r.clientName}'s receipt`} />
+            <img className="bq-frontdesk-payment-requests-request-row-receipt" src={r.proofUrl} alt={`${r.clientName}'s receipt`} />
           </a>
         ) : (
-          <span className="bq-frontdesk-payment-requests-request-row-box" />
+          <span className="bq-frontdesk-payment-requests-request-row-no-receipt" />
         )}
         <div className="bq-grow">
           <div className="bq-h3">{r.clientName}</div>
-          <div className="bq-frontdesk-payment-requests-request-row-text">{r.name}</div>
-          <div className="bq-frontdesk-payment-requests-request-row-title">{egp(r.price)}</div>
-          <div className="bq-frontdesk-payment-requests-request-row-meta">{when(r.createdAt)}</div>
+          <div className="bq-frontdesk-payment-requests-request-row-plan">{r.name}</div>
+          <div className="bq-frontdesk-payment-requests-request-row-price">{egp(r.price)}</div>
+          <div className="bq-frontdesk-payment-requests-request-row-when">{when(r.createdAt)}</div>
         </div>
       </div>
       {rejecting ? (
@@ -84,7 +84,7 @@ function RequestRow({ r, onDone }: { r: PaymentRequest; onDone: () => void }) {
           <Button variant="quiet" disabled={busy} onClick={() => setRejecting(true)}>Reject</Button>
         </div>
       )}
-      {error && <div className="bq-rise bq-frontdesk-payment-requests-request-row-text-2">{error}</div>}
+      {error && <div className="bq-rise bq-frontdesk-payment-requests-request-row-error">{error}</div>}
     </Card>
   );
 }

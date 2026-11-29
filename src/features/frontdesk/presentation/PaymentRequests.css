@@ -1,6 +1,6 @@
 /* Styles for PaymentRequests.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-payment-requests-card-btn {
+.bq-frontdesk-payment-requests-card-open {
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -13,7 +13,7 @@
   padding: var(--space-4) var(--space-4);
 }
 
-.bq-frontdesk-payment-requests-card-row {
+.bq-frontdesk-payment-requests-card-icon {
   width: 34px;
   height: 34px;
   border-radius: var(--radius-full);
@@ -37,19 +37,19 @@
   color: var(--color-text-status-logging-default);
 }
 
-.bq-frontdesk-payment-requests-card-title-2 {
+.bq-frontdesk-payment-requests-card-sheet-title {
   font: 800 var(--text-title-1-size)/1.2 var(--font-family-body);
   letter-spacing: -.02em;
   margin: var(--space-1) 0 var(--space-4);
 }
 
-.bq-frontdesk-payment-requests-card-text {
+.bq-frontdesk-payment-requests-card-empty {
   font: 400 var(--text-subheadline-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   padding: var(--space-3) 0 var(--space-2);
 }
 
-.bq-frontdesk-payment-requests-card-stack {
+.bq-frontdesk-payment-requests-card-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -57,11 +57,11 @@
   overflow-y: auto;
 }
 
-.bq-frontdesk-payment-requests-request-row-card {
+.bq-frontdesk-payment-requests-request-row {
   padding: var(--space-4);
 }
 
-.bq-frontdesk-payment-requests-request-row-img {
+.bq-frontdesk-payment-requests-request-row-receipt {
   width: 72px;
   height: 96px;
   object-fit: cover;
@@ -70,7 +70,7 @@
   background: var(--color-bg-surface-secondary-default);
 }
 
-.bq-frontdesk-payment-requests-request-row-box {
+.bq-frontdesk-payment-requests-request-row-no-receipt {
   width: 72px;
   height: 96px;
   flex: none;
@@ -78,23 +78,23 @@
   background: var(--color-bg-surface-secondary-default);
 }
 
-.bq-frontdesk-payment-requests-request-row-text {
+.bq-frontdesk-payment-requests-request-row-plan {
   font: 400 var(--text-subheadline-size) var(--font-family-body);
   margin-top: var(--space-0-5);
 }
 
-.bq-frontdesk-payment-requests-request-row-title {
+.bq-frontdesk-payment-requests-request-row-price {
   font: 800 var(--text-title-2-size) var(--font-family-body);
   margin-top: var(--space-1);
 }
 
-.bq-frontdesk-payment-requests-request-row-meta {
+.bq-frontdesk-payment-requests-request-row-when {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-0-5);
 }
 
-.bq-frontdesk-payment-requests-request-row-text-2 {
+.bq-frontdesk-payment-requests-request-row-error {
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-danger-default);
   background: var(--color-bg-fill-status-danger-default);

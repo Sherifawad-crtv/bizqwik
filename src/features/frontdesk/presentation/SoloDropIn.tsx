@@ -38,9 +38,9 @@ export function SoloDropIn({ onDone }: { onDone: () => void }) {
         <div className="bq-frontdesk-solo-drop-in-label">WHO'S DROPPING IN{current ? ` · ${current.name.toUpperCase()}` : ""}</div>
         <div className="bq-grid bq-gap-2" style={{ gridTemplateColumns: options.length > 2 ? "1fr" : "1fr 1fr" }}>
           {options.map((o) => (
-            <button key={o.label} className="bq-scale bq-frontdesk-solo-drop-in-btn" onClick={() => setKind(o.label)}>
-              <div className="bq-frontdesk-solo-drop-in-title">{o.label}</div>
-              <div className="bq-frontdesk-solo-drop-in-meta">{fmt(o.price)} EGP</div>
+            <button key={o.label} className="bq-scale bq-frontdesk-solo-drop-in-kind" onClick={() => setKind(o.label)}>
+              <div className="bq-frontdesk-solo-drop-in-kind-label">{o.label}</div>
+              <div className="bq-frontdesk-solo-drop-in-kind-price">{fmt(o.price)} EGP</div>
             </button>
           ))}
         </div>
@@ -50,9 +50,9 @@ export function SoloDropIn({ onDone }: { onDone: () => void }) {
 
   if (price === null) {
     return (
-      <div className="bq-frontdesk-solo-drop-in-part">
+      <div className="bq-frontdesk-solo-drop-in-no-price">
         <div className="bq-h3">Set {here && current ? `${current.name}'s` : "your"} drop-in price first</div>
-        <div className="bq-frontdesk-solo-drop-in-meta-2">It lives with your plans, so you only set it once.</div>
+        <div className="bq-frontdesk-solo-drop-in-no-price-note">It lives with your plans, so you only set it once.</div>
         <Button fullWidth size="lg" onClick={() => navigate("/catalog")}>Go to Plans</Button>
       </div>
     );
@@ -65,12 +65,12 @@ export function SoloDropIn({ onDone }: { onDone: () => void }) {
 
   if (done) {
     return (
-      <div className="bq-frontdesk-solo-drop-in-part-2">
-        <span className="bq-frontdesk-solo-drop-in-row">
+      <div className="bq-frontdesk-solo-drop-in-done">
+        <span className="bq-frontdesk-solo-drop-in-done-icon">
           <Icon name="check" size={32} />
         </span>
-        <div className="bq-frontdesk-solo-drop-in-title-2">Drop-in recorded</div>
-        <div className="bq-frontdesk-solo-drop-in-meta-3">{fmt(price)} EGP · {done === "instapay" ? "InstaPay" : "Cash"}</div>
+        <div className="bq-frontdesk-solo-drop-in-done-title">Drop-in recorded</div>
+        <div className="bq-frontdesk-solo-drop-in-done-detail">{fmt(price)} EGP · {done === "instapay" ? "InstaPay" : "Cash"}</div>
         <Button fullWidth size="lg" onClick={onDone}>Done</Button>
       </div>
     );
@@ -79,16 +79,16 @@ export function SoloDropIn({ onDone }: { onDone: () => void }) {
   return (
     <div>
       <div className="bq-text-center bq-mb-4">
-        <div className="bq-frontdesk-solo-drop-in-title-3">{fmt(price)}</div>
-        <div className="bq-frontdesk-solo-drop-in-label-2">EGP · {chosen ? `${chosen.label.toUpperCase()} DROP-IN` : "ONE DROP-IN"}{here && current ? ` · ${current.name.toUpperCase()}` : ""}</div>
+        <div className="bq-frontdesk-solo-drop-in-amount">{fmt(price)}</div>
+        <div className="bq-frontdesk-solo-drop-in-amount-label">EGP · {chosen ? `${chosen.label.toUpperCase()} DROP-IN` : "ONE DROP-IN"}{here && current ? ` · ${current.name.toUpperCase()}` : ""}</div>
       </div>
 
       {!method && (
-        <div className="bq-frontdesk-solo-drop-in-grid">
+        <div className="bq-frontdesk-solo-drop-in-methods">
           {(["cash", "instapay"] as const).map((m) => (
             <button
               key={m}
-              className="bq-scale bq-frontdesk-solo-drop-in-btn-2"
+              className="bq-scale bq-frontdesk-solo-drop-in-method"
               onClick={() => setMethod(m)}
             >
               {m === "cash" ? "Cash" : "InstaPay"}
@@ -100,11 +100,11 @@ export function SoloDropIn({ onDone }: { onDone: () => void }) {
       {method === "instapay" && (
         <div className="bq-text-center">
           {qr ? (
-            <img className="bq-frontdesk-solo-drop-in-img" src={qr} alt="InstaPay QR code" />
+            <img className="bq-frontdesk-solo-drop-in-qr" src={qr} alt="InstaPay QR code" />
           ) : (
-            <div className="bq-frontdesk-solo-drop-in-meta-4">
+            <div className="bq-frontdesk-solo-drop-in-no-qr">
               Add your InstaPay QR on the Plans tab to show it here.
-              <div><button className="bq-frontdesk-solo-drop-in-btn-3" onClick={() => navigate("/catalog")}>Add QR</button></div>
+              <div><button className="bq-frontdesk-solo-drop-in-add-qr" onClick={() => navigate("/catalog")}>Add QR</button></div>
             </div>
           )}
         </div>

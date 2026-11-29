@@ -1,10 +1,10 @@
 /* Styles for FrontDeskHome.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-front-desk-home-spacing {
+.bq-frontdesk-front-desk-home-result {
   padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
 }
 
-.bq-frontdesk-front-desk-home-btn {
+.bq-frontdesk-front-desk-home-result-open {
   min-width: 0;
   flex: 1;
   display: block;
@@ -16,7 +16,7 @@
   color: var(--color-text-primary-default);
 }
 
-.bq-frontdesk-front-desk-home-title {
+.bq-frontdesk-front-desk-home-result-name {
   display: block;
   font: 700 var(--text-callout-size) var(--font-family-body);
   overflow: hidden;
@@ -24,7 +24,7 @@
   white-space: nowrap;
 }
 
-.bq-frontdesk-front-desk-home-meta {
+.bq-frontdesk-front-desk-home-result-plan {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   overflow: hidden;
@@ -33,7 +33,7 @@
   min-width: 0;
 }
 
-.bq-frontdesk-front-desk-home-title-2 {
+.bq-frontdesk-front-desk-home-result-done {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1-5);
@@ -42,7 +42,7 @@
   flex: none;
 }
 
-.bq-frontdesk-front-desk-home-btn-2 {
+.bq-frontdesk-front-desk-home-result-check-in {
   flex: none;
   height: 42px;
   padding: 0 var(--space-4);
@@ -54,7 +54,7 @@
   cursor: pointer;
 }
 
-.bq-frontdesk-front-desk-home-btn-3 {
+.bq-frontdesk-front-desk-home-result-options {
   flex: none;
   height: 42px;
   padding: 0 var(--space-4);
@@ -66,13 +66,13 @@
   cursor: pointer;
 }
 
-.bq-frontdesk-front-desk-home-meta-2 {
+.bq-frontdesk-front-desk-home-result-note {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-status-paid-default);
   margin-top: var(--space-1);
 }
 
-.bq-frontdesk-front-desk-home-text {
+.bq-frontdesk-front-desk-home-result-error {
   font: 600 var(--text-caption-1-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-danger-default);
   background: var(--color-bg-fill-status-danger-default);
@@ -81,7 +81,7 @@
   margin-top: var(--space-1-5);
 }
 
-.bq-frontdesk-front-desk-home-btn-4 {
+.bq-frontdesk-front-desk-home-check-in-cta {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,14 +98,14 @@
   box-shadow: var(--shadow-cta);
 }
 
-.bq-frontdesk-front-desk-home-grid {
+.bq-frontdesk-front-desk-home-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-2);
   margin-top: var(--space-2);
 }
 
-.bq-frontdesk-front-desk-home-btn-5 {
+.bq-frontdesk-front-desk-home-action {
   min-height: 76px;
   color: var(--color-text-primary-default);
   display: flex;
@@ -119,7 +119,7 @@
   text-align: center;
 }
 
-.bq-frontdesk-front-desk-home-text-2 {
+.bq-frontdesk-front-desk-home-today-stat {
   font: 600 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   background: var(--color-bg-surface-secondary-default);
@@ -127,18 +127,18 @@
   padding: var(--space-1-5) var(--space-3);
 }
 
-.bq-frontdesk-front-desk-home-meta-3 {
+.bq-frontdesk-front-desk-home-today-stat-value {
   color: var(--color-text-primary-default);
   font: 800 var(--text-subheadline-size) var(--font-family-mono);
 }
 
-.bq-frontdesk-front-desk-home-text-3 {
+.bq-frontdesk-front-desk-home-next-day-label {
   padding: var(--space-3) var(--space-4) 0;
   font: 600 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
 }
 
-.bq-frontdesk-front-desk-home-btn-6 {
+.bq-frontdesk-front-desk-home-next-class-row {
   width: 100%;
   min-height: 60px;
   background: none;
@@ -146,14 +146,14 @@
   text-align: left;
 }
 
-.bq-frontdesk-front-desk-home-meta-4 {
+.bq-frontdesk-front-desk-home-next-class-time {
   width: 84px;
   flex: none;
   white-space: nowrap;
   font: 700 var(--text-subheadline-size) var(--font-family-mono);
 }
 
-.bq-frontdesk-front-desk-home-title-3 {
+.bq-frontdesk-front-desk-home-next-class-title {
   display: block;
   font: 700 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
@@ -161,20 +161,20 @@
   white-space: nowrap;
 }
 
-.bq-frontdesk-front-desk-home-meta-5 {
+.bq-frontdesk-front-desk-home-next-class-booked {
   display: block;
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
 }
 
-.bq-frontdesk-front-desk-home-row {
+.bq-frontdesk-front-desk-home-recent-row {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-4) var(--space-4);
 }
 
-.bq-frontdesk-front-desk-home-row-2 {
+.bq-frontdesk-front-desk-home-recent-icon {
   width: 36px;
   height: 36px;
   border-radius: var(--radius-full);
@@ -184,14 +184,14 @@
   justify-content: center;
 }
 
-.bq-frontdesk-front-desk-home-title-4 {
+.bq-frontdesk-front-desk-home-recent-name {
   font: 700 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-frontdesk-front-desk-home-meta-6 {
+.bq-frontdesk-front-desk-home-recent-time {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   white-space: nowrap;
