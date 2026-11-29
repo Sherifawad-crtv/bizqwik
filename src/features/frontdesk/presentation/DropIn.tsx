@@ -12,10 +12,8 @@ import { Segmented } from "../../../design-system/components/Segmented";
 import { ConfirmSheet } from "../../../design-system/components/ConfirmSheet";
 import { TextField, SelectField } from "../../../design-system/components/FormField";
 import { PaymentSelect } from "./PaymentSelect";
-import { Icon } from "../../../design-system/components/Icon";
 import { ClientPicker } from "./shared";
 import { ErrorBanner } from "../../../design-system/components/ErrorBanner";
-import { Card } from "../../../design-system/components/Card";
 import { useNewClient } from "./NewClientModal";
 import { useFrontDeskCatalog } from "./hooks/useMembers";
 import type { PayMethod } from "../../../shared/types";
@@ -110,20 +108,6 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
         />
       </div>
 
-      <Card className="bq-frontdesk-drop-in-intro-card" pad="none">
-        <span className="bq-frontdesk-drop-in-intro-icon">
-          <Icon name={mode === "class" ? "calendar" : "ticket"} size={22} />
-        </span>
-        <div>
-          <div className="bq-h3">{mode === "class" ? "Drop into a class" : "One-time entry"}</div>
-          <div className="bq-frontdesk-drop-in-intro-text">
-            {mode === "class"
-              ? "Charges that class's drop-in price and adds the member to its roster as arrived."
-              : "Valid for a single visit. Link the member, or add a new one with their details."}
-          </div>
-        </div>
-      </Card>
-
       {done && (
         <div className="bq-frontdesk-drop-in-done">
           Drop-in recorded — {done}
@@ -170,24 +154,17 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
         )}
 
         {mode === "class" ? (
-          <>
-            <SelectField
-              label="CLASS SESSION"
-              value={classId}
-              onChange={(v) => {
-                setClassId(v);
-                setDone(null);
-              }}
-              placeholder="Choose a session (next 7 days)"
-              options={sessions.map((c) => ({ value: c.id, label: `${c.title} · ${whenLabel(c.startsAt)} · ${fmt(c.price)} EGP` }))}
-              empty={{ title: "No class sessions in the next 7 days", body: "Classes are scheduled by the department head in Catalog → Classes. For a visit that isn't a class, use Walk-in." }}
-            />
-            {session && (
-              <div className="bq-frontdesk-drop-in-price">
-                Drop-in price: <span className="tabular">{fmt(session.price)} EGP</span>
-              </div>
-            )}
-          </>
+          <SelectField
+            label="CLASS SESSION"
+            value={classId}
+            onChange={(v) => {
+              setClassId(v);
+              setDone(null);
+            }}
+            placeholder="Choose a session (next 7 days)"
+            options={sessions.map((c) => ({ value: c.id, label: `${c.title} · ${whenLabel(c.startsAt)} · ${fmt(c.price)} EGP` }))}
+            empty={{ title: "No class sessions in the next 7 days", body: "Classes are scheduled by the department head in Catalog → Classes. For a visit that isn't a class, use Walk-in." }}
+          />
         ) : (
           <>
             <TextField
@@ -211,7 +188,6 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
       <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={submit}>
         {busy ? "Saving…" : amount !== null ? `Charge ${fmt(amount)} EGP · ${tender}` : "Confirm drop-in"}
       </Button>
-      <div className="bq-frontdesk-drop-in-desk-note">Take payment at the desk before confirming.</div>
 
       <PickClientSheet
         open={pickerOpen}

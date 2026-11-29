@@ -156,7 +156,7 @@ test("front desk: class drop-in asks before charging a member whose plan is runn
     },
   });
   await page.goto("/drop-in?client=cl1&name=Mona%20Ali");
-  await expect(page.getByText("Drop into a class")).toBeVisible();
+  await expect(page.getByText("CLASS SESSION").first()).toBeVisible();
   // The next class is already picked, and the button says what it will charge.
   await page.getByRole("button", { name: "Charge 200 EGP · cash" }).click();
 

@@ -7,7 +7,7 @@
 }
 
 .bq-class-roster-sheet-meta {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin-bottom: var(--space-4);
 }
@@ -36,7 +36,7 @@
 }
 
 .bq-class-roster-sheet-roster-row-meta {
-  font: 500 var(--text-caption-1-size) var(--font-family-mono);
+  font: 500 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-0-5);
 }
