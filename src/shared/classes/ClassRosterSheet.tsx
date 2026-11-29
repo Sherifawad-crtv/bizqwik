@@ -70,7 +70,7 @@ export function ClassRosterSheet({
 
       {roster.loading && <InlineSpinner />}
       {error && (
-        <div className="bq-rise bq-class-roster-sheet-text">{error}</div>
+        <div className="bq-rise bq-class-roster-sheet-error">{error}</div>
       )}
       {!roster.loading && live.length === 0 && (
         <EmptyState bare icon="clients" title="No one has booked this class yet" body="Members book from the app, or the front desk can add a drop-in from Drop-In → Class session." />
@@ -109,7 +109,7 @@ function RosterRow({
   const paid = b.payStatus === "paid";
   const onPlan = b.coverage === "plan";
   return (
-    <div className="bq-class-roster-sheet-roster-row-box" style={{ opacity: busy ? 0.6 : 1 }}>
+    <div className="bq-class-roster-sheet-roster-row" style={{ opacity: busy ? 0.6 : 1 }}>
       <div className="bq-flex bq-items-center bq-gap-2">
         <div className="bq-grow">
           <div className="bq-class-roster-sheet-roster-row-title">{b.clientName ?? "Member"}</div>

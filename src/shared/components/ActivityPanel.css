@@ -1,18 +1,18 @@
 /* Styles for ActivityPanel.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-activity-panel-feed-row {
+.bq-activity-panel-feed-entry {
   padding: var(--space-3) var(--space-4);
   display: flex;
   align-items: center;
   gap: var(--space-3);
 }
 
-.bq-activity-panel-feed-part {
+.bq-activity-panel-feed-body {
   min-width: 74px;
   justify-content: center;
 }
 
-.bq-activity-panel-feed-text {
+.bq-activity-panel-feed-description {
   display: block;
   font: 600 var(--text-subheadline-size)/1.35 var(--font-family-body);
 }
@@ -30,14 +30,14 @@
   color: var(--tone-fg);
 }
 
-.bq-activity-panel-logs-row {
+.bq-activity-panel-logs-entry {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-activity-panel-logs-meta {
+.bq-activity-panel-logs-time {
   flex: none;
   width: 96px;
   font: 400 var(--text-caption-2-size) var(--font-family-mono);
@@ -55,7 +55,7 @@
   white-space: nowrap;
 }
 
-.bq-activity-panel-logs-text {
+.bq-activity-panel-logs-client {
   flex: 1;
   min-width: 0;
   font: 500 var(--text-footnote-size) var(--font-family-body);
@@ -64,7 +64,7 @@
   white-space: nowrap;
 }
 
-.bq-activity-panel-logs-meta-2 {
+.bq-activity-panel-logs-amount {
   flex: none;
   font: 700 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);

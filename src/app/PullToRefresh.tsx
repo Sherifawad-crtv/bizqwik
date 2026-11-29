@@ -92,14 +92,14 @@ export function PullToRefresh({ children }: { children: ReactNode }) {
   const shown = pull > 0 || refreshing;
   const ready = pull >= TRIGGER;
   return (
-    <div className="bq-pull-to-refresh-size" ref={ref}>
-      <div className="bq-pull-to-refresh-row"
+    <div className="bq-pull-to-refresh-root" ref={ref}>
+      <div className="bq-pull-to-refresh-indicator"
         aria-hidden={!shown}
         data-testid="ptr"
         style={{ color: ready || refreshing ? "var(--color-bg-fill-primary-active)" : "var(--color-text-secondary-default)", transform: `translateY(${shown ? pull : -60}px)`, opacity: shown ? Math.min(1, pull / 40 + (refreshing ? 1 : 0)) : 0, transition: dragging ? "none" : tr(["transform", "opacity"], STANDARD_MS) }}
       >
         {refreshing ? (
-          <span className="bq-ptr-spin bq-pull-to-refresh-box" />
+          <span className="bq-ptr-spin bq-pull-to-refresh-spinner" />
         ) : (
           <span className="bq-flex" style={{ transform: `rotate(${ready ? 180 : 0}deg)`, transition: tr("transform", QUICK_MS) }}>
             <Icon name="chevron-down" size={20} />

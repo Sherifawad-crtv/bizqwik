@@ -1,6 +1,6 @@
 /* Styles for Splash.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-splash-stack {
+.bq-splash-screen {
   min-height: 100svh;
   background: var(--color-bg-canvas-default);
   display: flex;
@@ -10,13 +10,13 @@
   gap: var(--space-6);
 }
 
-.bq-splash-img {
+.bq-splash-logo {
   height: 44px;
   width: auto;
   display: block;
 }
 
-.bq-splash-box {
+.bq-splash-spinner {
   width: 24px;
   height: 24px;
   border-radius: var(--radius-full);

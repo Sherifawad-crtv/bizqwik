@@ -1,10 +1,10 @@
 /* Styles for Sidebar.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-sidebar-item-part {
+.bq-sidebar-item-link {
   text-decoration: none;
 }
 
-.bq-sidebar-item-text {
+.bq-sidebar-item-label {
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -14,7 +14,7 @@
   font: 600 var(--text-callout-size) var(--font-family-body);
 }
 
-.bq-sidebar-stack {
+.bq-sidebar-panel {
   width: 250px;
   flex: none;
   background: var(--color-bg-surface-primary-default);
@@ -27,7 +27,7 @@
   height: 100svh;
 }
 
-.bq-sidebar-img {
+.bq-sidebar-logo {
   height: 24px;
   width: auto;
   align-self: flex-start;
@@ -42,12 +42,12 @@
   padding: 0 var(--space-2) var(--space-5);
 }
 
-.bq-sidebar-part {
+.bq-sidebar-account-link {
   margin-top: auto;
   text-decoration: none;
 }
 
-.bq-sidebar-row {
+.bq-sidebar-account {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -55,13 +55,13 @@
   border-top: var(--border-divider);
 }
 
-.bq-sidebar-text {
+.bq-sidebar-account-name {
   font: 600 var(--text-callout-size) var(--font-family-body);
   line-height: 1.1;
   color: var(--color-text-primary-default);
 }
 
-.bq-sidebar-meta {
+.bq-sidebar-account-meta {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   display: flex;

@@ -286,5 +286,5 @@ export function RouteTransition({ tabs, role, orgMode = "team" }: { tabs: NavIte
     );
   }
 
-  return <div className="bq-route-transition-size">{children}</div>;
+  return <div className="bq-route-transition-frame">{children}</div>;
 }

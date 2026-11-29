@@ -88,7 +88,7 @@ export function LocationField({ locations, value, onChange }: { locations: Locat
 export function LocationSwitcher({ all, onAll, isAll = false }: { all?: boolean; onAll?: (on: boolean) => void; isAll?: boolean }) {
   const { locations, current, setCurrent, ready } = useCurrentLocation();
   // Hold the switcher's place while locations load so nothing jumps when it appears.
-  if (!ready) return <div className="bq-locations-location-switcher-size" aria-hidden />;
+  if (!ready) return <div className="bq-locations-location-switcher-placeholder" aria-hidden />;
   if (locations.length < 2 || !current) return null;
   const options = [...locations.map((l) => ({ value: l.id, label: l.name })), ...(all ? [{ value: "__all", label: "All" }] : [])];
   return (

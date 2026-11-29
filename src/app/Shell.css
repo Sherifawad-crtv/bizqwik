@@ -56,7 +56,7 @@
   pointer-events: none;
 }
 
-.bq-shell-inner-box {
+.bq-shell-inner-phone {
   min-height: 100svh;
   background: var(--color-bg-canvas-default);
   position: relative;
@@ -74,7 +74,7 @@
   align-items: center;
 }
 
-.bq-shell-inner-btn {
+.bq-shell-inner-back {
   display: flex;
   align-items: center;
   gap: var(--space-0-5);
@@ -87,13 +87,13 @@
   font: 700 var(--text-subheadline-size) var(--font-family-body);
 }
 
-.bq-shell-inner-size {
+.bq-shell-inner-phone-main {
   position: relative;
   height: 100svh;
   overflow: hidden;
 }
 
-.bq-shell-inner-layer {
+.bq-shell-inner-bottom-bar {
   position: fixed;
   left: 0;
   right: 0;
@@ -101,12 +101,12 @@
   z-index: 55;
 }
 
-.bq-shell-inner-size-2 {
+.bq-shell-inner-bottom-bar-slot {
   position: relative;
   height: 64px;
 }
 
-.bq-shell-inner-row-2 {
+.bq-shell-inner-page-actions {
   display: flex;
   gap: var(--space-2);
   max-width: 520px;
@@ -117,20 +117,20 @@
   box-shadow: var(--shadow-float);
 }
 
-.bq-shell-inner-row-3 {
+.bq-shell-inner-desk {
   min-height: 100svh;
   background: var(--color-bg-canvas-default);
   display: flex;
 }
 
-.bq-shell-inner-layer-2 {
+.bq-shell-inner-desk-fab {
   position: fixed;
   right: 32px;
   bottom: 32px;
   z-index: 40;
 }
 
-.bq-shell-inner-row-4 {
+.bq-shell-inner-desk-header {
   position: sticky;
   top: 0;
   z-index: 20;
@@ -143,6 +143,6 @@
   flex-wrap: wrap;
 }
 
-.bq-shell-inner-spacing {
+.bq-shell-inner-desk-body {
   padding: var(--space-6) var(--space-8) var(--space-16);
 }

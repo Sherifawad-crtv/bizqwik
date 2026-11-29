@@ -140,10 +140,10 @@ export function Feed({ entries }: { entries: ActivityEntry[] }) {
         const tone = CAT_TONE[catOf(e.type)];
         const amt = amountLabel(e);
         return (
-          <div key={e.id} className="bq-card bq-activity-panel-feed-row">
-            <Tag className="bq-activity-panel-feed-part" tone={tone.tone}>{tone.label}</Tag>
+          <div key={e.id} className="bq-card bq-activity-panel-feed-entry">
+            <Tag className="bq-activity-panel-feed-body" tone={tone.tone}>{tone.label}</Tag>
             <span className="bq-grow">
-              <span className="bq-activity-panel-feed-text">{describe(e)}</span>
+              <span className="bq-activity-panel-feed-description">{describe(e)}</span>
               <span className="bq-activity-panel-feed-meta">{timeLabel(e.at)}{e.actorName ? ` · by ${e.actorName}` : ""}</span>
             </span>
             {amt && <span className={cx(`tabular bq-tone-${tone.tone}`, "bq-activity-panel-feed-title")}>{amt}</span>}
@@ -161,11 +161,11 @@ function Logs({ entries }: { entries: ActivityEntry[] }) {
       {entries.map((e, i) => {
         const amt = amountLabel(e);
         return (
-          <div className="bq-activity-panel-logs-row" key={e.id} style={{ borderBottom: i === entries.length - 1 ? "none" : "var(--border-divider)" }}>
-            <span className="bq-activity-panel-logs-meta">{timeLabel(e.at)}</span>
+          <div className="bq-activity-panel-logs-entry" key={e.id} style={{ borderBottom: i === entries.length - 1 ? "none" : "var(--border-divider)" }}>
+            <span className="bq-activity-panel-logs-time">{timeLabel(e.at)}</span>
             <span className="bq-activity-panel-logs-label">{e.type}</span>
-            <span className="bq-activity-panel-logs-text">{e.clientName ?? "—"}{e.actorName ? ` · by ${e.actorName}` : ""}</span>
-            <span className="tabular bq-activity-panel-logs-meta-2">{amt ?? ""}</span>
+            <span className="bq-activity-panel-logs-client">{e.clientName ?? "—"}{e.actorName ? ` · by ${e.actorName}` : ""}</span>
+            <span className="tabular bq-activity-panel-logs-amount">{amt ?? ""}</span>
           </div>
         );
       })}

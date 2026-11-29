@@ -99,7 +99,7 @@ function ShellInner() {
 
   if (isMobile) {
     return (
-      <div className="bq-shell-inner-box">
+      <div className="bq-shell-inner-phone">
         {(
           <div className="bq-shell-titlebar" data-testid="title-bar"
             aria-hidden={!barOn}
@@ -110,7 +110,7 @@ function ShellInner() {
                 <button
                   onClick={goBack}
                   aria-label="Back"
-                  className="bq-hit bq-shell-inner-btn"
+                  className="bq-hit bq-shell-inner-back"
                 >
                   <Icon name="chevron-left" size={18} />
                   Back
@@ -124,7 +124,7 @@ function ShellInner() {
           </div>
         )}
 
-        <main className="bq-shell-inner-size">
+        <main className="bq-shell-inner-phone-main">
           <PullToRefresh>
             <RouteTransition tabs={navFor(profile.role, orgMode)} role={profile.role} orgMode={orgMode} />
           </PullToRefresh>
@@ -135,15 +135,15 @@ function ShellInner() {
         {/* The bottom bar: the tab bar on tab screens, a sub-page's own actions on
             sub-pages. Both stay in one spot and hand over in one motion: the one
             leaving sinks and fades while the one arriving rises in. */}
-        <div className="bq-shell-inner-layer" style={{ padding: `0 ${narrow ? 12 : 16}px var(--bar-bottom)` }}>
-          <div className="bq-shell-inner-size-2">
+        <div className="bq-shell-inner-bottom-bar" style={{ padding: `0 ${narrow ? 12 : 16}px var(--bar-bottom)` }}>
+          <div className="bq-shell-inner-bottom-bar-slot">
             <div className="bq-barlayer" data-on={!showActions} aria-hidden={showActions || undefined} inert={showActions} style={{ gap: narrow ? 8 : 12 }}>
               <BottomNav items={navFor(profile.role, orgMode)} />
               {showFab && <Fab />}
             </div>
             <div className="bq-barlayer" data-on={showActions} aria-hidden={!showActions || undefined} inert={!showActions}>
               {actionsNode && (
-                <div className="bq-grow bq-shell-inner-row-2">
+                <div className="bq-grow bq-shell-inner-page-actions">
                   {actionsNode}
                 </div>
               )}
@@ -155,15 +155,15 @@ function ShellInner() {
   }
 
   return (
-    <div className="bq-shell-inner-row-3">
+    <div className="bq-shell-inner-desk">
       <Sidebar />
       {solo && (
-        <div className="bq-shell-inner-layer-2">
+        <div className="bq-shell-inner-desk-fab">
           <Fab />
         </div>
       )}
       <div className="bq-grow">
-        <div className="bq-shell-inner-row-4"
+        <div className="bq-shell-inner-desk-header"
         >
           <div>
             <div className="bq-label">{header.kicker}</div>
@@ -171,7 +171,7 @@ function ShellInner() {
           </div>
           {header.right && <div className="bq-ml-auto">{header.right}</div>}
         </div>
-        <div className="bq-shell-inner-spacing">
+        <div className="bq-shell-inner-desk-body">
           <Suspense fallback={<Spinner />}><Outlet /></Suspense>
         </div>
       </div>

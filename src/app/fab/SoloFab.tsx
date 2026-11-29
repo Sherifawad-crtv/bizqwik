@@ -43,11 +43,11 @@ export function SoloFab({ size }: { size: number }) {
         <div className="bq-title">What do you need?</div>
         <div role="group" aria-label="Quick actions" className="bq-stack">
           {SOLO_OPTIONS.map((o) => (
-            <button className="bq-solo-fab-btn"
+            <button className="bq-solo-fab-option"
               key={o.kind}
               onClick={() => pick(o.kind)}
             >
-              <span className="bq-solo-fab-row">
+              <span className="bq-solo-fab-option-icon">
                 <Icon name={o.icon} size={20} />
               </span>
               <span className="bq-grow">

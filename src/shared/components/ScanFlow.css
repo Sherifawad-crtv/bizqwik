@@ -6,7 +6,7 @@
   margin: var(--space-1) 0 var(--space-3);
 }
 
-.bq-scan-flow-text {
+.bq-scan-flow-problem {
   font: 600 var(--text-subheadline-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-danger-default);
   background: var(--color-bg-fill-status-danger-default);
@@ -14,7 +14,7 @@
   padding: var(--space-3) var(--space-4);
 }
 
-.bq-scan-flow-pt-deliver-sheet-spacing {
+.bq-scan-flow-pt-deliver-sheet-heading {
   margin: var(--space-1) 0 var(--space-1);
 }
 
@@ -24,7 +24,7 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-scan-flow-pt-deliver-sheet-row {
+.bq-scan-flow-pt-deliver-sheet-sessions-left {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
@@ -34,7 +34,7 @@
   padding: var(--space-4) var(--space-4);
 }
 
-.bq-scan-flow-pt-deliver-sheet-title {
+.bq-scan-flow-pt-deliver-sheet-sessions-count {
   margin-left: auto;
   font: 800 var(--text-title-1-size) var(--font-family-body);
 }

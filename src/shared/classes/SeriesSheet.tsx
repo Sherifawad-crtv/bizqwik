@@ -134,12 +134,12 @@ export function SeriesSheet({ open, series: seriesProp, onClose }: { open: boole
               <ClassPhotoField value={imageUrl} onChange={setImageUrl} title={title} />
               <LocationField locations={locations} value={locationId} onChange={setLocationId} />
               <WeekdayPicker value={weekdays} onChange={setWeekdays} />
-              <div className="bq-series-sheet-grid">
+              <div className="bq-series-sheet-field-pair">
                 <TimeWheelField label="STARTS AT" value={startTime} onChange={setStartTime} />
                 <SelectField label="LENGTH" value={duration} options={DURATION_OPTIONS} onChange={setDuration} />
               </div>
               {!seriesSolo && (
-                <div className="bq-series-sheet-grid">
+                <div className="bq-series-sheet-field-pair">
                   <TextField label="DROP-IN · EGP" type="number" min={0} inputMode="decimal" value={dropIn} onChange={(e) => setDropIn(e.target.value)} placeholder="Per class" />
                   <TextField label="MONTHLY · EGP" type="number" min={0} inputMode="decimal" value={monthly} onChange={(e) => setMonthly(e.target.value)} placeholder="1 month" />
                 </div>

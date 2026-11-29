@@ -1,6 +1,6 @@
 /* Styles for SoloFab.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-solo-fab-btn {
+.bq-solo-fab-option {
   text-align: left;
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
@@ -12,7 +12,7 @@
   gap: var(--space-4);
 }
 
-.bq-solo-fab-row {
+.bq-solo-fab-option-icon {
   width: 40px;
   height: 40px;
   flex: none;

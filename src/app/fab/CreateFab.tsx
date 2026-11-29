@@ -39,11 +39,11 @@ export function CreateFab({ size }: { size: number }) {
         <div className="bq-title">What are you adding?</div>
         <div className="bq-stack">
           {CREATE_OPTIONS.map((o) => (
-            <button className="bq-create-fab-btn"
+            <button className="bq-create-fab-option"
               key={o.kind}
               onClick={() => pick(o.kind)}
             >
-              <span className="bq-create-fab-row">
+              <span className="bq-create-fab-option-icon">
                 <Icon name={o.icon} size={20} />
               </span>
               <span className="bq-grow">

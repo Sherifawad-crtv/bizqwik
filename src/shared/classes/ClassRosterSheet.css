@@ -12,7 +12,7 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-class-roster-sheet-text {
+.bq-class-roster-sheet-error {
   margin-bottom: var(--space-3);
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-danger-default);
@@ -21,7 +21,7 @@
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-class-roster-sheet-roster-row-box {
+.bq-class-roster-sheet-roster-row {
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
   border-radius: var(--radius-item);

@@ -87,28 +87,28 @@ export function AddSessionSheet({ open, onClose, coachId, coachName, month: mont
       ) : (
         <>
           <div className="bq-label">NEW ENTRY</div>
-          <div className="bq-stat-lg bq-add-session-sheet-spacing">Log a session</div>
+          <div className="bq-stat-lg bq-add-session-sheet-heading">Log a session</div>
           <div className="bq-add-session-sheet-meta">
             {coachName ? `Adds to ${coachName}'s ${monthLabel(month)} total.` : `Adds to your ${monthLabel(month)} total.`}
           </div>
 
           <div className="bq-stack">
             {scan ? (
-              <div className="bq-add-session-sheet-row" data-testid="scan-date">
+              <div className="bq-add-session-sheet-scan-verified" data-testid="scan-date">
                 <Icon name="check" size={18} />
-                <span className="bq-add-session-sheet-title">Today · {shortDay(scan.date)}</span>
-                <span className="bq-add-session-sheet-label">QR VERIFIED</span>
+                <span className="bq-add-session-sheet-scan-date">Today · {shortDay(scan.date)}</span>
+                <span className="bq-add-session-sheet-scan-badge">QR VERIFIED</span>
               </div>
             ) : (
               <DateField value={date} min={min} max={max} onChange={setDate} />
             )}
             <Stepper value={qty} onChange={setQty} />
-            <div className="bq-add-session-sheet-row-2">
+            <div className="bq-add-session-sheet-adds-total">
               <span className="bq-label">ADDS</span>
-              <span className="tabular bq-rise bq-add-session-sheet-title-2">
+              <span className="tabular bq-rise bq-add-session-sheet-adds-amount">
                 +{qty * rate}
               </span>
-              <span className="bq-add-session-sheet-label-2">EGP</span>
+              <span className="bq-add-session-sheet-adds-currency">EGP</span>
             </div>
           </div>
 

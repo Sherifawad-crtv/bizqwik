@@ -1,12 +1,12 @@
 /* pull-to-refresh spinner (same spin as every other loader) */
 .bq-ptr-spin { animation: bqSpin .7s linear infinite; }
 
-.bq-pull-to-refresh-size {
+.bq-pull-to-refresh-root {
   position: relative;
   height: 100%;
 }
 
-.bq-pull-to-refresh-row {
+.bq-pull-to-refresh-indicator {
   position: absolute;
   left: 50%;
   top: calc(var(--safe-top) + 6px);
@@ -24,7 +24,7 @@
   pointer-events: none;
 }
 
-.bq-pull-to-refresh-box {
+.bq-pull-to-refresh-spinner {
   width: 18px;
   height: 18px;
   border-radius: var(--radius-full);

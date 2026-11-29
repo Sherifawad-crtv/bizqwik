@@ -7,7 +7,7 @@
   margin: 0 var(--space-0-5) var(--space-1-5);
 }
 
-.bq-class-photo-field-img {
+.bq-class-photo-field-photo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -37,7 +37,7 @@
   display: none;
 }
 
-.bq-class-photo-field-btn {
+.bq-class-photo-field-remove {
   border: 0;
   background: none;
   padding: 0;
@@ -52,7 +52,7 @@
   color: var(--color-text-tertiary-default);
 }
 
-.bq-class-photo-field-text {
+.bq-class-photo-field-error {
   margin-top: var(--space-1-5);
   font: 600 var(--text-caption-1-size)/1.4 var(--font-family-body);
   color: var(--color-text-status-danger-default);

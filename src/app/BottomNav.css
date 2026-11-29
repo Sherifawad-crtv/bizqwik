@@ -6,7 +6,7 @@
   background: var(--color-bg-fill-accent-selected);
 }
 
-.bq-bottom-nav-row {
+.bq-bottom-nav-tab {
   position: relative;
   z-index: 1;
   flex: none;
@@ -18,11 +18,11 @@
   justify-content: center;
 }
 
-.bq-bottom-nav-layer-2 {
+.bq-bottom-nav-hit-area {
   position: absolute;
 }
 
-.bq-bottom-nav-row-2 {
+.bq-bottom-nav-tab-icon {
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;

@@ -1,6 +1,6 @@
 /* Styles for AddSessionSheet.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-add-session-sheet-spacing {
+.bq-add-session-sheet-heading {
   margin: var(--space-1) 0 var(--space-1);
 }
 
@@ -10,7 +10,7 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-add-session-sheet-row {
+.bq-add-session-sheet-scan-verified {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -20,32 +20,32 @@
   padding: var(--space-4) var(--space-4);
 }
 
-.bq-add-session-sheet-title {
+.bq-add-session-sheet-scan-date {
   font: 700 var(--text-body-size) var(--font-family-body);
 }
 
-.bq-add-session-sheet-label {
+.bq-add-session-sheet-scan-badge {
   margin-left: auto;
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
 }
 
-.bq-add-session-sheet-row-2 {
+.bq-add-session-sheet-adds-total {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
   padding: var(--space-1-5) var(--space-1-5) 0;
 }
 
-.bq-add-session-sheet-title-2 {
+.bq-add-session-sheet-adds-amount {
   margin-left: auto;
   font: 800 var(--text-large-title-size) var(--font-family-body);
   letter-spacing: -.02em;
   color: var(--color-bg-fill-primary-default);
 }
 
-.bq-add-session-sheet-label-2 {
+.bq-add-session-sheet-adds-currency {
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;
   color: var(--color-bg-fill-primary-default);

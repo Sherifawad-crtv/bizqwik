@@ -58,7 +58,7 @@ export function ScanFlow({ trigger, hint }: { trigger: (open: () => void, busy: 
       <Sheet open={!!problem} onClose={() => setProblem(null)}>
         <div className="bq-label">SCAN</div>
         <div className="bq-scan-flow-title">That didn't work</div>
-        <div className="bq-scan-flow-text" role="alert">
+        <div className="bq-scan-flow-problem" role="alert">
           {problem}
         </div>
         <Button className="bq-mt-4" fullWidth size="lg" onClick={() => { setProblem(null); setScanning(true); }}>
@@ -111,13 +111,13 @@ function PtDeliverSheet({ scan, onClose }: { scan: { token: string; preview: PtS
       ) : p ? (
         <>
           <div className="bq-label">PRIVATE TRAINING</div>
-          <div className="bq-stat-lg bq-scan-flow-pt-deliver-sheet-spacing">{p.clientName}</div>
+          <div className="bq-stat-lg bq-scan-flow-pt-deliver-sheet-heading">{p.clientName}</div>
           <div className="bq-scan-flow-pt-deliver-sheet-meta">
             {p.bundleName} · expires {p.expiryDate}
           </div>
-          <div className="bq-scan-flow-pt-deliver-sheet-row">
+          <div className="bq-scan-flow-pt-deliver-sheet-sessions-left">
             <span className="bq-label">SESSIONS LEFT</span>
-            <span className="tabular bq-scan-flow-pt-deliver-sheet-title">
+            <span className="tabular bq-scan-flow-pt-deliver-sheet-sessions-count">
               {p.sessionsRemaining} → {p.sessionsRemaining - 1}
             </span>
             <span className="bq-meta">of {p.sessionsIncluded}</span>

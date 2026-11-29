@@ -65,14 +65,14 @@ export function BottomNav({ items }: { items: NavItem[] }) {
           end={t.path === "/"}
           title={t.label}
           aria-label={t.label}
-          className="bq-scale bq-bottom-nav-row"
+          className="bq-scale bq-bottom-nav-tab"
           onClick={noteTabTap}
           style={{ width: ITEM, height: ITEM }}
         >
           {({ isActive }) => (
             <>
-              <span className="bq-bottom-nav-layer-2" aria-hidden style={{ inset: `${-HIT_SLOP_Y}px ${-HIT_SLOP_X}px` }} />
-              <span className="bq-bottom-nav-row-2"
+              <span className="bq-bottom-nav-hit-area" aria-hidden style={{ inset: `${-HIT_SLOP_Y}px ${-HIT_SLOP_X}px` }} />
+              <span className="bq-bottom-nav-tab-icon"
                 style={{ width: ITEM, height: ITEM, color: isActive ? "var(--color-bg-fill-primary-active)" : "var(--color-text-secondary-default)", transition: tr("color", QUICK_MS) }}
               >
                 <Icon name={t.icon} solid={isActive} />

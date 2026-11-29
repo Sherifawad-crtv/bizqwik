@@ -51,7 +51,7 @@ export function ClassPhotoField({ value, onChange, title }: { value: string | nu
         >
           {value ? (
             <>
-              <img className="bq-class-photo-field-img" src={value} alt="" />
+              <img className="bq-class-photo-field-photo" src={value} alt="" />
               <div className="bq-class-photo-field-layer" />
               <div className="bq-class-photo-field-title">{title || "Class"}</div>
             </>
@@ -66,7 +66,7 @@ export function ClassPhotoField({ value, onChange, title }: { value: string | nu
               {busy ? "Uploading…" : value ? "Replace" : "Add photo"}
             </Button>
             {value && !busy && (
-              <button className="bq-class-photo-field-btn" onClick={() => onChange(null)}>
+              <button className="bq-class-photo-field-remove" onClick={() => onChange(null)}>
                 Remove
               </button>
             )}
@@ -74,7 +74,7 @@ export function ClassPhotoField({ value, onChange, title }: { value: string | nu
           <div className="bq-class-photo-field-meta">
             {value ? "Cropped to fit the class card in the members' app." : "Members see a Bizqwik photo until you add one. Any photo works; it's cropped to fit."}
           </div>
-          {error && <div className="bq-class-photo-field-text">{error}</div>}
+          {error && <div className="bq-class-photo-field-error">{error}</div>}
         </div>
       </div>
     </div>

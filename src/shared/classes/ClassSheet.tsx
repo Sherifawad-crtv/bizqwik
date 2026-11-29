@@ -86,9 +86,9 @@ export function ClassSheet({
         {!solo && <TextField label="DESCRIPTION" value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} placeholder="Optional — shown to members" />}
         {!solo && !draft.seriesId && <ClassPhotoField value={draft.imageUrl} onChange={(url) => setDraft({ ...draft, imageUrl: url })} title={draft.title} />}
         {solo && editing && (
-          <div className="bq-class-sheet-box">
+          <div className="bq-class-sheet-coming">
             <div className="bq-label">COMING · {draft.coming?.length ?? 0}</div>
-            <div className="bq-class-sheet-text">{draft.coming?.length ? draft.coming.join(", ") : "No one has said they're coming yet."}</div>
+            <div className="bq-class-sheet-coming-names">{draft.coming?.length ? draft.coming.join(", ") : "No one has said they're coming yet."}</div>
           </div>
         )}
         <LocationField locations={locations} value={draft.locationId} onChange={(id) => setDraft({ ...draft, locationId: id })} />

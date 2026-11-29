@@ -9,13 +9,13 @@ import "./Splash.css";
  * never flashes blank or jumps. */
 export function Splash() {
   return (
-    <div className="bq-splash-stack"
+    <div className="bq-splash-screen"
       data-testid="splash"
       role="status"
       aria-label="Loading Bizqwik"
     >
-      <img className="bq-splash-img" src="/wordmark.png" alt="Bizqwik" />
-      <div className="bq-splash-box" />
+      <img className="bq-splash-logo" src="/wordmark.png" alt="Bizqwik" />
+      <div className="bq-splash-spinner" />
     </div>
   );
 }

@@ -7,7 +7,7 @@
   pointer-events: none;
 }
 
-.bq-route-transition-size {
+.bq-route-transition-frame {
   position: relative;
   height: 100%;
   overflow: hidden;
