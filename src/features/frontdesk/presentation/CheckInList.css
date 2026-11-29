@@ -1,17 +1,17 @@
 /* Styles for CheckInList.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-check-in-list-spacing {
+.bq-frontdesk-check-in-list-row {
   padding: var(--space-3) var(--space-4);
 }
 
-.bq-frontdesk-check-in-list-title {
+.bq-frontdesk-check-in-list-name {
   font: 700 var(--text-callout-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-frontdesk-check-in-list-meta {
+.bq-frontdesk-check-in-list-plan-detail {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   overflow: hidden;
@@ -19,7 +19,7 @@
   white-space: nowrap;
 }
 
-.bq-frontdesk-check-in-list-title-2 {
+.bq-frontdesk-check-in-list-done {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1-5);
@@ -28,7 +28,7 @@
   flex: none;
 }
 
-.bq-frontdesk-check-in-list-btn {
+.bq-frontdesk-check-in-list-check-in {
   flex: none;
   height: 42px;
   padding: 0 var(--space-4);
@@ -40,13 +40,13 @@
   cursor: pointer;
 }
 
-.bq-frontdesk-check-in-list-meta-2 {
+.bq-frontdesk-check-in-list-note {
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-status-paid-default);
   margin-top: var(--space-1-5);
 }
 
-.bq-frontdesk-check-in-list-text {
+.bq-frontdesk-check-in-list-error {
   font: 600 var(--text-caption-1-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-danger-default);
   background: var(--color-bg-fill-status-danger-default);

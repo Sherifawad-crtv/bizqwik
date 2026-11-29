@@ -110,13 +110,13 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
         />
       </div>
 
-      <Card className="bq-frontdesk-drop-in-card" pad="none">
-        <span className="bq-frontdesk-drop-in-row">
+      <Card className="bq-frontdesk-drop-in-intro-card" pad="none">
+        <span className="bq-frontdesk-drop-in-intro-icon">
           <Icon name={mode === "class" ? "calendar" : "ticket"} size={22} />
         </span>
         <div>
           <div className="bq-h3">{mode === "class" ? "Drop into a class" : "One-time entry"}</div>
-          <div className="bq-frontdesk-drop-in-meta">
+          <div className="bq-frontdesk-drop-in-intro-text">
             {mode === "class"
               ? "Charges that class's drop-in price and adds the member to its roster as arrived."
               : "Valid for a single visit. Link the member, or add a new one with their details."}
@@ -125,19 +125,19 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
       </Card>
 
       {done && (
-        <div className="bq-frontdesk-drop-in-text">
+        <div className="bq-frontdesk-drop-in-done">
           Drop-in recorded — {done}
         </div>
       )}
 
       <div className="bq-stack">
-        <div className="bq-frontdesk-drop-in-row-2">
+        <div className="bq-frontdesk-drop-in-member-row">
           <div className="bq-grow">
             <div className="bq-label">MEMBER</div>
-            <div className="bq-frontdesk-drop-in-text-2">{client ? client.name : newMember ? "New member" : "Not linked"}</div>
+            <div className="bq-frontdesk-drop-in-member-name">{client ? client.name : newMember ? "New member" : "Not linked"}</div>
           </div>
           {client || newMember ? (
-            <Button className="bq-frontdesk-drop-in-btn"
+            <Button className="bq-frontdesk-drop-in-member-action"
               variant="quiet"
               size="md"
               onClick={() => {
@@ -150,11 +150,11 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
           ) : (
             <>
               {mode === "walkin" && (
-                <Button className="bq-frontdesk-drop-in-btn" variant="quiet" size="md" onClick={() => setAdding(true)}>
+                <Button className="bq-frontdesk-drop-in-member-action" variant="quiet" size="md" onClick={() => setAdding(true)}>
                   New member
                 </Button>
               )}
-              <Button className="bq-frontdesk-drop-in-btn" variant="secondary" size="md" onClick={() => setPickerOpen(true)}>
+              <Button className="bq-frontdesk-drop-in-member-action" variant="secondary" size="md" onClick={() => setPickerOpen(true)}>
                 Link member
               </Button>
             </>
@@ -183,7 +183,7 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
               empty={{ title: "No class sessions in the next 7 days", body: "Classes are scheduled by the department head in Catalog → Classes. For a visit that isn't a class, use Walk-in." }}
             />
             {session && (
-              <div className="bq-frontdesk-drop-in-text-3">
+              <div className="bq-frontdesk-drop-in-price">
                 Drop-in price: <span className="tabular">{fmt(session.price)} EGP</span>
               </div>
             )}
@@ -211,7 +211,7 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
       <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={submit}>
         {busy ? "Saving…" : amount !== null ? `Charge ${fmt(amount)} EGP · ${tender}` : "Confirm drop-in"}
       </Button>
-      <div className="bq-frontdesk-drop-in-meta-2">Take payment at the desk before confirming.</div>
+      <div className="bq-frontdesk-drop-in-desk-note">Take payment at the desk before confirming.</div>
 
       <PickClientSheet
         open={pickerOpen}

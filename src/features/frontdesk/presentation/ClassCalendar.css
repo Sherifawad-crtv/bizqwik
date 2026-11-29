@@ -1,6 +1,6 @@
 /* Styles for ClassCalendar.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-class-calendar-screen-stack {
+.bq-frontdesk-class-calendar-screen-root {
   position: fixed;
   inset: 0;
   z-index: 150;
@@ -10,7 +10,7 @@
   padding-top: var(--safe-top);
 }
 
-.bq-frontdesk-class-calendar-screen-row {
+.bq-frontdesk-class-calendar-screen-toolbar {
   flex: none;
   display: flex;
   flex-wrap: wrap;
@@ -19,17 +19,17 @@
   border-bottom: var(--border-divider);
 }
 
-.bq-frontdesk-class-calendar-screen-btn {
+.bq-frontdesk-class-calendar-screen-nav {
   width: var(--size-touch);
   height: var(--size-touch);
   padding: 0;
 }
 
-.bq-frontdesk-class-calendar-screen-spacing {
+.bq-frontdesk-class-calendar-screen-heading {
   margin-right: var(--space-2);
 }
 
-.bq-frontdesk-class-calendar-screen-btn-2 {
+.bq-frontdesk-class-calendar-screen-today {
   height: var(--size-touch);
   padding: 0 var(--space-4);
   font: 700 var(--text-caption-1-size) var(--font-family-mono);
@@ -43,7 +43,7 @@
   letter-spacing: -.01em;
 }
 
-.bq-frontdesk-class-calendar-screen-text {
+.bq-frontdesk-class-calendar-screen-error {
   flex: none;
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-danger-default);
@@ -51,7 +51,7 @@
   padding: var(--space-2) var(--space-5);
 }
 
-.bq-frontdesk-class-calendar-screen-stack-2 {
+.bq-frontdesk-class-calendar-screen-body {
   flex: 1;
   min-height: 0;
   display: flex;

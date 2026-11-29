@@ -45,18 +45,18 @@ export function Invitations({ embedded = false, onCreateClient }: { embedded?: b
 
   return (
     <div>
-      <Card className="bq-frontdesk-invitations-card" pad="none">
-        <span className="bq-frontdesk-invitations-row">
+      <Card className="bq-frontdesk-invitations-intro-card" pad="none">
+        <span className="bq-frontdesk-invitations-intro-icon">
           <Icon name="gift" size={22} />
         </span>
         <div>
           <div className="bq-h3">Guest invitations</div>
-          <div className="bq-frontdesk-invitations-meta">Members on an active plan can bring guests, up to the guest passes their plan includes.</div>
+          <div className="bq-frontdesk-invitations-intro-text">Members on an active plan can bring guests, up to the guest passes their plan includes.</div>
         </div>
       </Card>
 
       {done && (
-        <div className="bq-frontdesk-invitations-text">
+        <div className="bq-frontdesk-invitations-done">
           Invitation recorded — {done}
         </div>
       )}
@@ -79,13 +79,13 @@ export function Invitations({ embedded = false, onCreateClient }: { embedded?: b
         </>
       ) : (
         <>
-          <Card className="bq-frontdesk-invitations-card-2" pad="none">
+          <Card className="bq-frontdesk-invitations-member-card" pad="none">
             <div className="bq-flex bq-items-center bq-gap-2">
               <div className="bq-grow">
                 <div className="bq-label">MEMBER</div>
-                <div className="bq-frontdesk-invitations-title">{member.name}</div>
+                <div className="bq-frontdesk-invitations-member-name">{member.name}</div>
               </div>
-              <Button className="bq-frontdesk-invitations-btn"
+              <Button className="bq-frontdesk-invitations-change"
                 variant="quiet"
                 size="md"
                 onClick={() => {
@@ -98,8 +98,8 @@ export function Invitations({ embedded = false, onCreateClient }: { embedded?: b
               </Button>
             </div>
             <div className="bq-flex bq-items-baseline bq-gap-2 bq-mt-2">
-              <span className="bq-frontdesk-invitations-title-2" style={{ color: left > 0 ? "var(--color-bg-fill-primary-active)" : "var(--color-text-tertiary-default)" }}>{left}</span>
-              <span className="bq-frontdesk-invitations-meta-2">invitation{left === 1 ? "" : "s"} left</span>
+              <span className="bq-frontdesk-invitations-left-count" style={{ color: left > 0 ? "var(--color-bg-fill-primary-active)" : "var(--color-text-tertiary-default)" }}>{left}</span>
+              <span className="bq-frontdesk-invitations-left-label">invitation{left === 1 ? "" : "s"} left</span>
             </div>
           </Card>
 

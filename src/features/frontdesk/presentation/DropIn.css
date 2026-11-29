@@ -1,6 +1,6 @@
 /* Styles for DropIn.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-drop-in-card {
+.bq-frontdesk-drop-in-intro-card {
   padding: var(--space-4) var(--space-4);
   display: flex;
   gap: var(--space-3);
@@ -8,18 +8,18 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-frontdesk-drop-in-row {
+.bq-frontdesk-drop-in-intro-icon {
   color: var(--color-bg-fill-primary-active);
   display: flex;
   margin-top: var(--space-0-5);
 }
 
-.bq-frontdesk-drop-in-meta {
+.bq-frontdesk-drop-in-intro-text {
   font: 400 var(--text-footnote-size)/1.5 var(--font-family-mono);
   color: var(--color-text-secondary-default);
 }
 
-.bq-frontdesk-drop-in-text {
+.bq-frontdesk-drop-in-done {
   margin-bottom: var(--space-4);
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-paid-default);
@@ -28,7 +28,7 @@
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-frontdesk-drop-in-row-2 {
+.bq-frontdesk-drop-in-member-row {
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
   border-radius: var(--radius-item);
@@ -38,24 +38,24 @@
   gap: var(--space-2);
 }
 
-.bq-frontdesk-drop-in-text-2 {
+.bq-frontdesk-drop-in-member-name {
   font: 600 var(--text-callout-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-frontdesk-drop-in-btn {
+.bq-frontdesk-drop-in-member-action {
   height: var(--size-control-sm);
   padding: 0 var(--space-3);
 }
 
-.bq-frontdesk-drop-in-text-3 {
+.bq-frontdesk-drop-in-price {
   font: 600 var(--text-subheadline-size) var(--font-family-body);
   padding: 0 var(--space-1);
 }
 
-.bq-frontdesk-drop-in-meta-2 {
+.bq-frontdesk-drop-in-desk-note {
   text-align: center;
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);

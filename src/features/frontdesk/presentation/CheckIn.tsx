@@ -105,24 +105,24 @@ export function ConfirmCheckInSheet({ client, onClose, onDropIn }: { client: Cli
         <>
           <div className="bq-label">CHECK-IN</div>
           <div className="bq-title">{shown.name}</div>
-          <div className="bq-frontdesk-check-in-confirm-check-in-sheet-box">
+          <div className="bq-frontdesk-check-in-confirm-check-in-sheet-plan-box">
             <div className="bq-flex bq-items-center bq-gap-2">
               <div className="bq-frontdesk-check-in-confirm-check-in-sheet-label">CURRENT PLAN</div>
               <PlanPill client={current} />
             </div>
-            <div className="bq-frontdesk-check-in-confirm-check-in-sheet-title">{plan.title}</div>
-            <div className="bq-frontdesk-check-in-confirm-check-in-sheet-meta">{plan.detail}</div>
+            <div className="bq-frontdesk-check-in-confirm-check-in-sheet-plan-title">{plan.title}</div>
+            <div className="bq-frontdesk-check-in-confirm-check-in-sheet-plan-detail">{plan.detail}</div>
           </div>
           {error && <ErrorBanner text={error} />}
           {bundle && eligible && (
-            <div className="bq-frontdesk-check-in-confirm-check-in-sheet-text">
+            <div className="bq-frontdesk-check-in-confirm-check-in-sheet-uses-session">
               Checking in uses 1 session of {bundle.name} ({bundle.creditsRemaining} → {Math.max(0, (bundle.creditsRemaining ?? 0) - 1)} left). Every visit counts, even twice in a day.
             </div>
           )}
           {(empty || noSessions) && (
-            <div className="bq-frontdesk-check-in-confirm-check-in-sheet-box-2" role="alert" data-testid="no-sessions">
-              <div className="bq-frontdesk-check-in-confirm-check-in-sheet-title-2">No sessions left</div>
-              <div className="bq-frontdesk-check-in-confirm-check-in-sheet-text-2">
+            <div className="bq-frontdesk-check-in-confirm-check-in-sheet-no-sessions" role="alert" data-testid="no-sessions">
+              <div className="bq-frontdesk-check-in-confirm-check-in-sheet-no-sessions-title">No sessions left</div>
+              <div className="bq-frontdesk-check-in-confirm-check-in-sheet-no-sessions-body">
                 {noSessions ?? `${shown.name} has used all ${bundle?.creditsTotal ?? ""} sessions of ${bundle?.name ?? "their bundle"}.`} Renew their plan below, or sell a drop-in for today.
               </div>
             </div>
@@ -133,7 +133,7 @@ export function ConfirmCheckInSheet({ client, onClose, onDropIn }: { client: Cli
             </Button>
           ) : (
             <>
-              <div className="bq-frontdesk-check-in-confirm-check-in-sheet-text-3">
+              <div className="bq-frontdesk-check-in-confirm-check-in-sheet-ineligible-note">
                 {frozenUntil
                   ? `Their plan is frozen until ${dateLabel(frozenUntil.slice(0, 10))} and restarts by itself. Until then they can pay for a drop-in.`
                   : empty || noSessions ? "Nothing to check in on today." : "No active plan or package — they can renew a plan below, or pay for a drop-in."}

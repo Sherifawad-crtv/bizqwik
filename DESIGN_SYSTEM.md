@@ -316,7 +316,7 @@ of writing a new class for a flex row with a gap.
 
 Anything more than a few utilities gets a named class in a CSS file next to the
 component (`Bookings.tsx` → `Bookings.css`, imported at the top of the TSX):
-`bq-<feature>-<file>-<part>`, e.g. `bq-frontdesk-bookings-row`. Values come from
+`bq-<feature>-<file>-<part>`, e.g. `bq-frontdesk-bookings-class-item`. Values come from
 tokens. Inline `style={{}}` is only for values computed at runtime (a chart bar's
 height, a width that animates, a colour from data).
 

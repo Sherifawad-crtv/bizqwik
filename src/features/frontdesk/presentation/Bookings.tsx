@@ -62,26 +62,26 @@ export function Bookings() {
     const happening = isHappening(c, nowMs);
     const booked = c.bookedCount ?? 0;
     return (
-      <div className="bq-frontdesk-bookings-row" key={c.id} style={{ opacity: muted ? 0.65 : 1 }}>
-      <button className="bq-frontdesk-bookings-row-btn"
+      <div className="bq-frontdesk-bookings-class-item" key={c.id} style={{ opacity: muted ? 0.65 : 1 }}>
+      <button className="bq-frontdesk-bookings-class-row"
         onClick={() => (solo ? setForm(formOf(c)) : setOpen(c))}
       >
-        <span className="bq-frontdesk-bookings-row-meta" style={{ color: happening ? "var(--color-bg-fill-primary-active)" : "var(--color-text-primary-default)" }}>{clock(c.startsAt)}</span>
+        <span className="bq-frontdesk-bookings-class-time" style={{ color: happening ? "var(--color-bg-fill-primary-active)" : "var(--color-text-primary-default)" }}>{clock(c.startsAt)}</span>
         <span className="bq-grow">
-          <span className="bq-frontdesk-bookings-row-title">{c.title}</span>
+          <span className="bq-frontdesk-bookings-class-title">{c.title}</span>
           {solo ? (
-            <span className="bq-frontdesk-bookings-row-meta-2" style={{ color: booked > 0 ? "var(--color-bg-fill-primary-active)" : "var(--color-text-tertiary-default)" }}>
+            <span className="bq-frontdesk-bookings-class-coming" style={{ color: booked > 0 ? "var(--color-bg-fill-primary-active)" : "var(--color-text-tertiary-default)" }}>
               {booked === 0 ? "No one yet" : `${booked} coming`}
             </span>
           ) : (
-            <span className="bq-frontdesk-bookings-row-meta-3">
+            <span className="bq-frontdesk-bookings-class-booked">
               {booked === 0 ? "No one booked" : `${booked} booked`}
               {(c.dropInSeats ?? 0) > 0 ? ` · ${c.dropInSeats} pay per class` : ""}
             </span>
           )}
         </span>
-        {happening && <span className="bq-frontdesk-bookings-row-meta-4">NOW</span>}
-        {!happening && c.id === nextId && <span className="bq-frontdesk-bookings-row-meta-5">NEXT</span>}
+        {happening && <span className="bq-frontdesk-bookings-class-now">NOW</span>}
+        {!happening && c.id === nextId && <span className="bq-frontdesk-bookings-class-next">NEXT</span>}
         <Icon name="chevron-right" size={16} />
       </button>
       </div>
@@ -121,7 +121,7 @@ export function Bookings() {
           <Card pad="none">
             <EmptyState bare icon="calendar" title="Nothing left today" body={`Here's what's next — ${dayHeading(ahead.day, today).toLowerCase() === "tomorrow" ? "tomorrow" : dayHeading(ahead.day, today)}.`} />
           </Card>
-          <div className="bq-frontdesk-bookings-label">{dayHeading(ahead.day, today)}</div>
+          <div className="bq-frontdesk-bookings-next-day-heading">{dayHeading(ahead.day, today)}</div>
           <Card className="bq-overflow-hidden" pad="none">{ahead.items.map((c) => row(c))}</Card>
         </div>
       )}
@@ -136,14 +136,14 @@ export function Bookings() {
 
       {groups.map((g) => (
         <div className="bq-mt-5" key={g.day.toISOString()}>
-          <div className="bq-frontdesk-bookings-label-2">{dayHeading(g.day, today)}</div>
+          <div className="bq-frontdesk-bookings-day-heading">{dayHeading(g.day, today)}</div>
           <Card className="bq-overflow-hidden" pad="none">{g.items.map((c) => row(c))}</Card>
         </div>
       ))}
 
       {earlier.length > 0 && (
         <div className="bq-mt-5">
-          <button className="bq-frontdesk-bookings-btn"
+          <button className="bq-frontdesk-bookings-earlier-toggle"
             onClick={() => setShowEarlier((v) => !v)}
           >
             {showEarlier ? "Hide" : "Show"} earlier today ({earlier.length})
@@ -152,7 +152,7 @@ export function Bookings() {
         </div>
       )}
 
-      {solo && isMobile && <div className="bq-frontdesk-bookings-size" aria-hidden />}
+      {solo && isMobile && <div className="bq-frontdesk-bookings-pills-spacer" aria-hidden />}
       {solo && (
         <>
           <SeriesSheet open={addingClass} series={null} onClose={() => setAddingClass(false)} />
@@ -206,7 +206,7 @@ function AddClassPills({ floating, hidden, onOne, onRecurring }: { floating: boo
   if (hidden) return null;
   // Above the bottom bar (a 64px bar + its gap above the home indicator).
   return createPortal(
-    <div className="bq-frontdesk-bookings-add-class-pills-row">
+    <div className="bq-frontdesk-bookings-add-class-pills-bar">
       {group}
     </div>,
     document.body,

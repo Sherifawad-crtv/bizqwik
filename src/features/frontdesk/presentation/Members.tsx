@@ -66,7 +66,7 @@ export function Members() {
     <div>
       <LocationSwitcher />
       <SearchField value={query} onChange={setQuery} />
-      <div className="bq-frontdesk-members-row">
+      <div className="bq-frontdesk-members-filters">
         {(["all", "active", "soon", "expired", "none"] as const).map((f) => {
           const n = f === "all" ? clients.length : f === "soon" ? clients.filter((c) => endingSoon(c) !== null).length : clients.filter((c) => planSummary(c, bundleTypes).tone === f).length;
           const on = filter === f;
@@ -87,7 +87,7 @@ export function Members() {
         <SectionHeader
           count={shown.length}
           right={
-            <Button className="bq-frontdesk-members-btn" size="md" onClick={() => setCreating(true)}>
+            <Button className="bq-frontdesk-members-new-client" size="md" onClick={() => setCreating(true)}>
               + New client
             </Button>
           }
@@ -104,14 +104,14 @@ export function Members() {
             <button
               key={c.id}
               onClick={() => setSelectedId(c.id)}
-              className={cx(`bq-plain bq-listrow bq-listrow--compact ${!(i === shown.length - 1) ? "bq-listrow--divider" : ""}`, "bq-frontdesk-members-btn-2")}
+              className={cx(`bq-plain bq-listrow bq-listrow--compact ${!(i === shown.length - 1) ? "bq-listrow--divider" : ""}`, "bq-frontdesk-members-client-row")}
             >
               <div className="bq-grow">
-                <div className="bq-frontdesk-members-title">{c.name}</div>
-                <div className="bq-frontdesk-members-meta">
+                <div className="bq-frontdesk-members-client-name">{c.name}</div>
+                <div className="bq-frontdesk-members-client-meta">
                   {plan.title} · {plan.detail}
-                  {soon && <span className="bq-frontdesk-members-part"> · {soon.label}</span>}
-                  {here && !c.homeLocationId && <span className="bq-frontdesk-members-part-2"> · No location</span>}
+                  {soon && <span className="bq-frontdesk-members-ending-soon"> · {soon.label}</span>}
+                  {here && !c.homeLocationId && <span className="bq-frontdesk-members-no-location"> · No location</span>}
                 </div>
               </div>
               <PlanPill client={c} />

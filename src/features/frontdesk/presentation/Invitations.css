@@ -1,6 +1,6 @@
 /* Styles for Invitations.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-invitations-card {
+.bq-frontdesk-invitations-intro-card {
   padding: var(--space-4) var(--space-4);
   display: flex;
   gap: var(--space-3);
@@ -8,18 +8,18 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-frontdesk-invitations-row {
+.bq-frontdesk-invitations-intro-icon {
   color: var(--color-bg-fill-primary-active);
   display: flex;
   margin-top: var(--space-0-5);
 }
 
-.bq-frontdesk-invitations-meta {
+.bq-frontdesk-invitations-intro-text {
   font: 400 var(--text-footnote-size)/1.5 var(--font-family-mono);
   color: var(--color-text-secondary-default);
 }
 
-.bq-frontdesk-invitations-text {
+.bq-frontdesk-invitations-done {
   margin-bottom: var(--space-4);
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-paid-default);
@@ -28,29 +28,29 @@
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-frontdesk-invitations-card-2 {
+.bq-frontdesk-invitations-member-card {
   padding: var(--space-4) var(--space-4);
   margin-bottom: var(--space-4);
 }
 
-.bq-frontdesk-invitations-title {
+.bq-frontdesk-invitations-member-name {
   font: 800 var(--text-title-2-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-frontdesk-invitations-btn {
+.bq-frontdesk-invitations-change {
   height: var(--size-control-sm);
   padding: 0 var(--space-3);
 }
 
-.bq-frontdesk-invitations-title-2 {
+.bq-frontdesk-invitations-left-count {
   font: 800 var(--text-large-title-size)/1 var(--font-family-body);
   letter-spacing: -.02em;
 }
 
-.bq-frontdesk-invitations-meta-2 {
+.bq-frontdesk-invitations-left-label {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
 }

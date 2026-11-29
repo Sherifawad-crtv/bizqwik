@@ -1,6 +1,6 @@
 /* Styles for Members.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-members-row {
+.bq-frontdesk-members-filters {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -8,12 +8,12 @@
   overflow-x: auto;
 }
 
-.bq-frontdesk-members-btn {
+.bq-frontdesk-members-new-client {
   height: var(--size-control-sm);
   padding: 0 var(--space-4);
 }
 
-.bq-frontdesk-members-btn-2 {
+.bq-frontdesk-members-client-row {
   width: 100%;
   min-height: 64px;
   background: none;
@@ -21,14 +21,14 @@
   text-align: left;
 }
 
-.bq-frontdesk-members-title {
+.bq-frontdesk-members-client-name {
   font: 700 var(--text-callout-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.bq-frontdesk-members-meta {
+.bq-frontdesk-members-client-meta {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   overflow: hidden;
@@ -36,12 +36,12 @@
   white-space: nowrap;
 }
 
-.bq-frontdesk-members-part {
+.bq-frontdesk-members-ending-soon {
   color: var(--color-text-status-logging-default);
   font-weight: 700;
 }
 
-.bq-frontdesk-members-part-2 {
+.bq-frontdesk-members-no-location {
   color: var(--color-text-status-danger-default);
   font-weight: 700;
 }

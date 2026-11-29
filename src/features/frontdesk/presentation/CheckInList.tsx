@@ -36,22 +36,22 @@ export function CheckInList() {
           const plan = planSummary(c, bundleTypes);
           const r = results[c.id];
           return (
-            <div className="bq-frontdesk-check-in-list-spacing" key={c.id} data-testid="checkin-row" style={{ borderBottom: i === shown.length - 1 ? "none" : "var(--border-divider)" }}>
+            <div className="bq-frontdesk-check-in-list-row" key={c.id} data-testid="checkin-row" style={{ borderBottom: i === shown.length - 1 ? "none" : "var(--border-divider)" }}>
               <div className="bq-flex bq-items-center bq-gap-3">
                 <div className="bq-grow">
-                  <div className="bq-frontdesk-check-in-list-title">{c.name}</div>
+                  <div className="bq-frontdesk-check-in-list-name">{c.name}</div>
                   <div className="bq-flex bq-items-center bq-gap-2 bq-mt-0-5">
                     <PlanPill client={c} />
-                    <span className="bq-frontdesk-check-in-list-meta">{plan.detail}</span>
+                    <span className="bq-frontdesk-check-in-list-plan-detail">{plan.detail}</span>
                   </div>
                 </div>
                 {r?.state === "done" ? (
-                  <span className="bq-frontdesk-check-in-list-title-2">
+                  <span className="bq-frontdesk-check-in-list-done">
                     <Icon name="check" size={18} /> Done
                   </span>
                 ) : (
                   <button
-                    className="bq-scale bq-frontdesk-check-in-list-btn"
+                    className="bq-scale bq-frontdesk-check-in-list-check-in"
                     disabled={r?.state === "busy"}
                     onClick={() => checkIn(c)}
                     style={{ opacity: r?.state === "busy" ? 0.6 : 1 }}
@@ -60,9 +60,9 @@ export function CheckInList() {
                   </button>
                 )}
               </div>
-              {r?.state === "done" && <div className="bq-frontdesk-check-in-list-meta-2">{r.note}</div>}
+              {r?.state === "done" && <div className="bq-frontdesk-check-in-list-note">{r.note}</div>}
               {r?.state === "error" && (
-                <div className="bq-frontdesk-check-in-list-text" role="alert">
+                <div className="bq-frontdesk-check-in-list-error" role="alert">
                   {r.text}
                 </div>
               )}

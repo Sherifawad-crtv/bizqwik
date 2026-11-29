@@ -6,7 +6,7 @@
   margin: 0 var(--space-0-5) var(--space-4);
 }
 
-.bq-frontdesk-check-in-confirm-check-in-sheet-box {
+.bq-frontdesk-check-in-confirm-check-in-sheet-plan-box {
   background: var(--color-bg-surface-secondary-default);
   border: var(--border-outline);
   border-radius: var(--radius-item);
@@ -20,17 +20,17 @@
   flex: 1;
 }
 
-.bq-frontdesk-check-in-confirm-check-in-sheet-title {
+.bq-frontdesk-check-in-confirm-check-in-sheet-plan-title {
   font: 700 var(--text-callout-size) var(--font-family-body);
   margin-top: var(--space-1);
 }
 
-.bq-frontdesk-check-in-confirm-check-in-sheet-meta {
+.bq-frontdesk-check-in-confirm-check-in-sheet-plan-detail {
   font: 400 var(--text-footnote-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
 }
 
-.bq-frontdesk-check-in-confirm-check-in-sheet-text {
+.bq-frontdesk-check-in-confirm-check-in-sheet-uses-session {
   margin-top: var(--space-3);
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-primary-default);
@@ -39,7 +39,7 @@
   padding: var(--space-2) var(--space-4);
 }
 
-.bq-frontdesk-check-in-confirm-check-in-sheet-box-2 {
+.bq-frontdesk-check-in-confirm-check-in-sheet-no-sessions {
   margin-top: var(--space-3);
   background: var(--color-bg-fill-status-danger-default);
   color: var(--color-text-status-danger-default);
@@ -47,16 +47,16 @@
   padding: var(--space-3) var(--space-4);
 }
 
-.bq-frontdesk-check-in-confirm-check-in-sheet-title-2 {
+.bq-frontdesk-check-in-confirm-check-in-sheet-no-sessions-title {
   font: 800 var(--text-body-size) var(--font-family-body);
 }
 
-.bq-frontdesk-check-in-confirm-check-in-sheet-text-2 {
+.bq-frontdesk-check-in-confirm-check-in-sheet-no-sessions-body {
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   margin-top: var(--space-0-5);
 }
 
-.bq-frontdesk-check-in-confirm-check-in-sheet-text-3 {
+.bq-frontdesk-check-in-confirm-check-in-sheet-ineligible-note {
   margin-top: var(--space-3);
   font: 600 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-status-logging-default);
