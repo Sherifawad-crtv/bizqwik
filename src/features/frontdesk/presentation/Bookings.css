@@ -100,3 +100,42 @@
   justify-content: center;
   pointer-events: none;
 }
+
+/* Desktop: range tabs on the left, the calendar button on the right. */
+.bq-frontdesk-bookings-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Wide desktop: the schedule on the left, the roster of the class you picked
+   beside it. */
+.bq-frontdesk-bookings-page {
+  max-width: var(--size-page);
+}
+
+.bq-frontdesk-bookings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--size-aside);
+  column-gap: var(--space-8);
+  align-items: start;
+}
+
+.bq-frontdesk-bookings-list {
+  min-width: 0;
+}
+
+.bq-frontdesk-bookings-panel {
+  position: sticky;
+  top: var(--space-24);
+  max-height: calc(100vh - var(--space-24) - var(--space-6));
+  overflow-y: auto;
+  background: var(--color-bg-surface-primary-default);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+}
+
+.bq-frontdesk-bookings-class-item[data-selected] {
+  background: var(--color-bg-surface-secondary-default);
+}

@@ -55,6 +55,13 @@ export function bookingsView(classes: GymClass[], range: Range, place: string, n
   return { groups: [...map.values()], earlier: live.filter((c) => isOver(c, now)), ahead };
 }
 
+/** The class a wide desk shows the roster of before anyone picks one: what's
+ * on now or next today, else the first class listed (the next day's, when today is over). */
+export function firstClassToShow(view: { groups: DayGroup[]; ahead: DayGroup | null }, now: number): GymClass | null {
+  const first = view.groups[0]?.items ?? view.ahead?.items ?? [];
+  return first.find((c) => !isOver(c, now)) ?? first[0] ?? null;
+}
+
 /** Whether a class is on right now (its first hour). */
 export const isHappening = (c: GymClass, now: number) => {
   const start = Date.parse(c.startsAt);

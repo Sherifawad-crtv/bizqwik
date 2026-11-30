@@ -1,6 +1,6 @@
 import { cx } from "../../design-system/cx";
 import { EmptyState } from "../../design-system/components/EmptyState";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api/backend";
 import { useAsync } from "../api/useAsync";
 import { useAuth } from "../session/auth";
@@ -21,9 +21,7 @@ const ATT_LABEL: Record<BookingAttendance, string> = {
 };
 const ATT_TONE: Record<BookingAttendance, Tone> = { booked: "neutral", arrived: "paid", no_show: "danger", cancelled: "neutral" };
 
-/** Staff roster for one class: mark arrived / no-show and collect a pay-at-desk
- * booking (cash / card / wallet). Used by dept_head (class management) and the
- * front desk. `onChanged` lets the opener refresh its own counts. */
+/** Staff roster for one class as a sheet. See ClassRoster for what's in it. */
 export function ClassRosterSheet({
   open,
   onClose,
@@ -37,10 +35,38 @@ export function ClassRosterSheet({
   title: string;
   onChanged?: () => void;
 }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <Sheet open={open} onClose={busy ? () => {} : onClose}>
+      <ClassRoster classId={classId} title={title} onChanged={onChanged} onClose={onClose} onBusyChange={setBusy} />
+    </Sheet>
+  );
+}
+
+/** Staff roster for one class: mark arrived / no-show and collect a pay-at-desk
+ * booking (cash / card / wallet). Used by dept_head (class management) and the
+ * front desk, in a sheet or, on a wide desk, in a panel beside the schedule
+ * (then it has no Close button). `onChanged` lets the opener refresh its own counts. */
+export function ClassRoster({
+  classId,
+  title,
+  onChanged,
+  onClose,
+  onBusyChange,
+}: {
+  classId: string | null;
+  title: string;
+  onChanged?: () => void;
+  /** Given, a Close button shows at the bottom. */
+  onClose?: () => void;
+  onBusyChange?: (busy: boolean) => void;
+}) {
   const roster = useAsync(() => (classId ? api.classBookings(classId) : Promise.resolve({ bookings: [] })), [classId]);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [collectId, setCollectId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => onBusyChange?.(busyId !== null), [busyId, onBusyChange]);
 
   const bookings = roster.data?.bookings ?? [];
   const live = bookings.filter((b) => b.attendance !== "cancelled");
@@ -61,7 +87,7 @@ export function ClassRosterSheet({
   };
 
   return (
-    <Sheet open={open} onClose={busyId ? () => {} : onClose}>
+    <>
       <div className="bq-label">CLASS ROSTER</div>
       <div className="bq-class-roster-sheet-title">{title}</div>
       <div className="bq-class-roster-sheet-meta">
@@ -82,10 +108,12 @@ export function ClassRosterSheet({
         ))}
       </div>
 
-      <Button className="bq-mt-4" variant="quiet" fullWidth disabled={!!busyId} onClick={onClose}>
-        Close
-      </Button>
-    </Sheet>
+      {onClose && (
+        <Button className="bq-mt-4" variant="quiet" fullWidth disabled={!!busyId} onClick={onClose}>
+          Close
+        </Button>
+      )}
+    </>
   );
 }
 

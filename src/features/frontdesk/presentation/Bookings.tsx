@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
+import { useIsWide } from "../../../design-system/hooks/useIsWide";
+import { Button } from "../../../design-system/components/Button";
 import { cancelClass, useTodaysClasses } from "./hooks/useSchedule";
-import { bookingsView, dayHeading, isHappening, type Range } from "../domain/schedule";
+import { bookingsView, dayHeading, firstClassToShow, isHappening, type Range } from "../domain/schedule";
 import { startOfDay } from "../domain/calendar";
 import { useAuth } from "../../../shared/session/auth";
 import { LocationSwitcher, useCurrentLocation } from "../../../shared/session/locations";
@@ -18,7 +20,7 @@ import { Segmented } from "../../../design-system/components/Segmented";
 import { Spinner } from "../../../design-system/components/Spinner";
 import { EmptyState } from "../../../design-system/components/EmptyState";
 import { Icon } from "../../../design-system/components/Icon";
-import { ClassRosterSheet } from "../../../shared/classes/ClassRosterSheet";
+import { ClassRoster, ClassRosterSheet } from "../../../shared/classes/ClassRosterSheet";
 import { SectionLink } from "./shared";
 import { Card } from "../../../design-system/components/Card";
 import { ClassCalendarScreen } from "./ClassCalendar";
@@ -39,18 +41,24 @@ export function Bookings() {
   // Add class = the same recurring-class flow as the owner's catalog (pick days, time, length).
   const [addingClass, setAddingClass] = useState(false);
   const isMobile = useIsMobile();
+  const wide = useIsWide();
   const { locations, current, ready: locsReady } = useCurrentLocation();
   // The selected location's sessions only (each location is run separately).
   const place = locations.length > 1 ? (current?.id ?? "all") : "all";
   const [cancelling, setCancelling] = useState<GymClass | null>(null);
   const [range, setRange] = useState<Range>("today");
-  const [open, setOpen] = useState<GymClass | null>(null);
+  // The class picked, and whether it was picked beside the list (then it never opens as a sheet,
+  // even if the window is later narrowed).
+  const [open, setOpen] = useState<{ c: GymClass; side: boolean } | null>(null);
   const [showEarlier, setShowEarlier] = useState(false);
   const [month, setMonth] = useState(false);
   const classes = useTodaysClasses();
   const nowMs = useNow();
 
   const { groups, earlier, ahead } = useMemo(() => bookingsView(classes.data?.classes ?? [], range, place, nowMs), [classes.data, range, place, nowMs]);
+  // A wide desk shows a class's roster beside the list: the one picked, else what's next.
+  const split = wide && !solo;
+  const shownClass = split ? (open?.c ?? firstClassToShow({ groups, ahead }, nowMs)) : null;
 
   if (month) return <ClassCalendarScreen onClose={() => setMonth(false)} />;
   if (!locsReady || !classes.data) return <Spinner />;
@@ -62,9 +70,9 @@ export function Bookings() {
     const happening = isHappening(c, nowMs);
     const booked = c.bookedCount ?? 0;
     return (
-      <div className="bq-frontdesk-bookings-class-item" key={c.id} style={{ opacity: muted ? 0.65 : 1 }}>
+      <div className="bq-frontdesk-bookings-class-item" key={c.id} data-selected={split && c.id === shownClass?.id ? "" : undefined} style={{ opacity: muted ? 0.65 : 1 }}>
       <button className="bq-frontdesk-bookings-class-row"
-        onClick={() => (solo ? setForm(formOf(c)) : setOpen(c))}
+        onClick={() => (solo ? setForm(formOf(c)) : setOpen({ c, side: split }))}
       >
         <span className="bq-frontdesk-bookings-class-time" style={{ color: happening ? "var(--color-bg-fill-primary-active)" : "var(--color-text-primary-default)" }}>{clock(c.startsAt)}</span>
         <span className="bq-grow">
@@ -88,8 +96,21 @@ export function Bookings() {
     );
   };
 
-  return (
-    <div>
+  const rangeTabs = (
+    <Segmented
+      value={range}
+      onChange={(v) => setRange(v as Range)}
+      options={[
+        { value: "today", label: "Today" },
+        { value: "tomorrow", label: "Tomorrow" },
+        { value: "week", label: "This week" },
+        ...(solo ? [{ value: "all", label: "All" }] : []),
+      ]}
+    />
+  );
+
+  const switcher = (
+    <>
       <LocationSwitcher />
       {solo && (
         <AddClassPills
@@ -99,22 +120,26 @@ export function Bookings() {
           onRecurring={() => setAddingClass(true)}
         />
       )}
-      <div className="bq-flex bq-justify-center">
-      <Segmented
-        value={range}
-        onChange={(v) => setRange(v as Range)}
-        options={[
-          { value: "today", label: "Today" },
-          { value: "tomorrow", label: "Tomorrow" },
-          { value: "week", label: "This week" },
-          ...(solo ? [{ value: "all", label: "All" }] : []),
-        ]}
-      />
-      </div>
+    </>
+  );
 
-      <div className="bq-flex bq-justify-end bq-mt-1-5">
-        <SectionLink onClick={() => setMonth(true)}>Open full calendar</SectionLink>
-      </div>
+  const listing = (
+    <>
+      {isMobile ? (
+        <>
+          <div className="bq-flex bq-justify-center">{rangeTabs}</div>
+          <div className="bq-flex bq-justify-end bq-mt-1-5">
+            <SectionLink onClick={() => setMonth(true)}>Open full calendar</SectionLink>
+          </div>
+        </>
+      ) : (
+        <div className="bq-frontdesk-bookings-toolbar">
+          {rangeTabs}
+          <Button variant="secondary" size="md" onClick={() => setMonth(true)}>
+            Open full calendar
+          </Button>
+        </div>
+      )}
 
       {ahead && (
         <div className="bq-mt-4" data-testid="next-day">
@@ -152,6 +177,27 @@ export function Bookings() {
         </div>
       )}
 
+    </>
+  );
+
+  return (
+    <div className={split ? "bq-frontdesk-bookings-page" : undefined}>
+      {switcher}
+      {split ? (
+        <div className="bq-frontdesk-bookings-layout">
+          <div className="bq-frontdesk-bookings-list">{listing}</div>
+          <aside className="bq-frontdesk-bookings-panel" aria-label="Class roster">
+            {shownClass ? (
+              <ClassRoster key={shownClass.id} classId={shownClass.id} title={shownClass.title} onChanged={classes.refetch} />
+            ) : (
+              <EmptyState bare icon="calendar" title="No class to show" body="Pick a class from the list to see who's booked." />
+            )}
+          </aside>
+        </div>
+      ) : (
+        listing
+      )}
+
       {solo && isMobile && <div className="bq-frontdesk-bookings-pills-spacer" aria-hidden />}
       {solo && (
         <>
@@ -173,7 +219,7 @@ export function Bookings() {
           />
         </>
       )}
-      {!solo && <ClassRosterSheet open={open !== null} onClose={() => setOpen(null)} classId={open?.id ?? null} title={open?.title ?? "Class"} onChanged={classes.refetch} />}
+      {!solo && !split && <ClassRosterSheet open={open !== null && !open.side} onClose={() => setOpen(null)} classId={open?.c.id ?? null} title={open?.c.title ?? "Class"} onChanged={classes.refetch} />}
     </div>
   );
 }

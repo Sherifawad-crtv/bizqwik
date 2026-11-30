@@ -19,7 +19,7 @@ src/
                   tokens.css / tokens.ts  ← generated (npm run tokens), never edit
     components/   the library: brand-agnostic building blocks (Card, Button, Sheet…)
     motion/       motion scale (motion.ts), useTween, useReducedMotion
-    hooks/        device hooks (useIsMobile, useKeyboardInset, useSticky)
+    hooks/        device hooks (useIsMobile, useIsWide, useKeyboardInset, useSticky)
     theme.ts      setBrandColor(): recolour the app from one hex
     styles.css    all design-system CSS in cascade order: base, interaction,
                   typography, layout, then one Name.css per component
@@ -297,7 +297,7 @@ in `shared/api/` and the types in `shared/types/classes.ts`.
 | A class photo picker | `ClassPhotoField` |
 | Create / edit a class | `ClassSheet` (form helpers in `shared/classes/classForm.ts`) |
 | Create / edit a weekly class series | `SeriesSheet` |
-| A class roster | `ClassRosterSheet` |
+| A class roster | `ClassRosterSheet` (a sheet) or `ClassRoster` (the same content, to put in a panel) |
 
 Feature-only pieces (e.g. `LockedBanner`, `RollupTable`, `DayList`, `DaySessionsSheet` in
 `features/coaches/`; `PaymentSelect`, `PaymentCards` in `features/frontdesk/`)
