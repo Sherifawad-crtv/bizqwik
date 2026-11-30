@@ -75,9 +75,11 @@ export function FrontDeskHome() {
   if (!data) return <Spinner />;
 
   return (
-    <div>
+    <div className="bq-frontdesk-front-desk-home-page">
       <HomeAvatar name={profile.name} avatarUrl={profile.avatarUrl} greeting={`Hi, ${profile.name.split(" ")[0]}`} />
 
+      <div className="bq-frontdesk-front-desk-home-layout">
+      <div className="bq-frontdesk-front-desk-home-main">
       <SearchField value={query} onChange={setQuery} placeholder="Find a client by name or phone" />
       {query.trim() !== "" && (
         <Card className="bq-mt-2 bq-overflow-hidden" pad="none">
@@ -134,6 +136,7 @@ export function FrontDeskHome() {
         </Card>
       )}
 
+      <div className="bq-frontdesk-front-desk-home-quick">
       <button
         className="bq-scale bq-frontdesk-front-desk-home-check-in-cta"
         onClick={() => setModal("checkin")}
@@ -152,8 +155,9 @@ export function FrontDeskHome() {
           </button>
         ))}
       </div>
+      </div>
 
-      <div className="bq-flex bq-gap-2 bq-mt-4 bq-wrap">
+      <div className="bq-frontdesk-front-desk-home-today">
         {[
           { k: "Checked in today", v: data.todayCheckIns },
           { k: "Drop-ins", v: data.todayDropIns },
@@ -165,6 +169,9 @@ export function FrontDeskHome() {
         ))}
       </div>
 
+      </div>
+
+      <div className="bq-frontdesk-front-desk-home-aside">
       <SectionHeader right={<SectionLink onClick={() => navigate("/bookings")}>All bookings</SectionLink>}>Next up</SectionHeader>
       <Card className="bq-overflow-hidden bq-mb-6" pad="none">
         {nextDay && nextUp.length > 0 && (
@@ -209,7 +216,8 @@ export function FrontDeskHome() {
           <EmptyState bare icon="inbox" title="Nothing yet today" body="Check-ins and drop-ins show up here as they happen." />
         )}
       </Card>
-
+      </div>
+      </div>
 
       <Sheet open={modal === "checkin"} onClose={close}>
         <SheetHeading title="Check-In" />

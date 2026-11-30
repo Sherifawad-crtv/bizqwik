@@ -119,6 +119,13 @@
   text-align: center;
 }
 
+.bq-frontdesk-front-desk-home-today {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
 .bq-frontdesk-front-desk-home-today-stat {
   font: 600 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
@@ -195,4 +202,100 @@
   font: 400 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-tertiary-default);
   white-space: nowrap;
+}
+
+/* ── Desktop: a dashboard. The main column (search, actions, today's numbers)
+   sits beside a side column (what's next, what just happened). On a phone the
+   wrappers are transparent and everything stacks exactly as before. ── */
+.bq-frontdesk-front-desk-home-page {
+  max-width: var(--size-page);
+}
+
+.bq-frontdesk-front-desk-home-layout,
+.bq-frontdesk-front-desk-home-main,
+.bq-frontdesk-front-desk-home-aside,
+.bq-frontdesk-front-desk-home-quick {
+  display: contents;
+}
+
+@media (min-width: 1024px) {
+  .bq-frontdesk-front-desk-home-layout {
+    display: block;
+  }
+
+  .bq-frontdesk-front-desk-home-main,
+  .bq-frontdesk-front-desk-home-aside {
+    display: block;
+    min-width: 0;
+  }
+
+  /* Check-in is the big tile; the other three stack beside it. */
+  .bq-frontdesk-front-desk-home-quick {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    grid-template-rows: repeat(3, var(--size-control-lg));
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .bq-frontdesk-front-desk-home-check-in-cta {
+    grid-row: 1 / span 3;
+    height: auto;
+    margin-top: 0;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .bq-frontdesk-front-desk-home-actions {
+    grid-row: 1 / span 3;
+    grid-template-columns: 1fr;
+    grid-template-rows: subgrid;
+    margin-top: 0;
+  }
+
+  .bq-frontdesk-front-desk-home-action {
+    min-height: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    padding: 0 var(--space-5);
+    font-size: var(--text-subheadline-size);
+  }
+
+  /* Today's numbers become tiles. */
+  .bq-frontdesk-front-desk-home-today {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .bq-frontdesk-front-desk-home-today-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-1);
+    border-radius: var(--radius-item);
+    background: var(--color-bg-surface-primary-default);
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-subheadline-size);
+  }
+
+  .bq-frontdesk-front-desk-home-today-stat-value {
+    font: 800 var(--text-stat-md-size) var(--font-family-body);
+    letter-spacing: -0.01em;
+  }
+
+  .bq-frontdesk-front-desk-home-aside > :first-child {
+    margin-top: 0;
+  }
+}
+
+/* Wide enough for two columns: the side column sits beside the main one. */
+@media (min-width: 1280px) {
+  .bq-frontdesk-front-desk-home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--size-aside);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
 }
