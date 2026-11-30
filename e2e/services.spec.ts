@@ -247,17 +247,15 @@ test("front desk: new client needs an email and gets an app invite", async ({ pa
   // Step 1: who they are. Email is required, and can't be one already in use.
   await page.getByLabel("FULL NAME", { exact: true }).fill("Mona K");
   await page.getByLabel("PHONE", { exact: true }).fill("0122");
-  await page.getByRole("button", { name: "Next" }).click();
-  await expect(page.getByText("Enter the client's email — they sign in to the app with it.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next" })).toBeDisabled();
   await page.getByLabel("EMAIL", { exact: true }).fill("omar@x.com");
-  await page.getByRole("button", { name: "Next" }).click();
   await expect(page.getByText("Another client already uses this email.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next" })).toBeDisabled();
   expect(sold).toBeNull();
   await page.getByLabel("EMAIL", { exact: true }).fill(" Mona@X.com ");
   await page.getByRole("button", { name: "Next" }).click();
   // Step 2: the package. Step 3: payment. Step 4: summary, then create.
-  await page.getByRole("button", { name: "Next" }).click();
-  await expect(page.getByText("Choose a plan.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next" })).toBeDisabled();
   await page.getByText("Membership, class monthly or bundle").click();
   await page.getByText(/Sunrise HIIT monthly/).click();
   await page.getByRole("button", { name: "Next" }).click();

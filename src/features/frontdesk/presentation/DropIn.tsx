@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useSetHeader } from "../../../shared/screen/header";
 import { useDropIn, useDropInClasses, usePickableClients } from "./hooks/useDropIn";
-import { dropInAmount, dropInSessions, effectivePay as payableWith, isNewMember, nextSessionId as firstSessionId, tenderLabel, type DropInMode, type DropInSale } from "../domain/dropIn";
+import { checkDropIn, dropInAmount, dropInSessions, effectivePay as payableWith, isNewMember, nextSessionId as firstSessionId, tenderLabel, type DropInMode, type DropInSale } from "../domain/dropIn";
 import { fmt } from "../../../shared/format";
 import { whenLabel } from "../../../shared/classes/classTime";
 import type { ClientWithPackage } from "../../../shared/types";
@@ -185,7 +185,7 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
       </div>
 
       {error && <ErrorBanner text={error} />}
-      <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={submit}>
+      <Button className="bq-mt-4" fullWidth size="lg" disabled={busy || checkDropIn(sale) !== null} onClick={submit}>
         {busy ? "Saving…" : amount !== null ? `Charge ${fmt(amount)} EGP · ${tender}` : "Confirm drop-in"}
       </Button>
 

@@ -19,7 +19,7 @@ import { SheetHeading } from "../../../../design-system/components/SheetHeading"
 import { ErrorBanner } from "../../../../design-system/components/ErrorBanner";
 import { Card } from "../../../../design-system/components/Card";
 import { bundleOptions, coachOptions } from "./offers";
-import { NEW_CLIENT_STEPS as CREATE_STEPS, chosenOffer, isSoloOwner, newClientProblem, normalEmail, sharedTypeOf, type PlanKind } from "../../domain/members";
+import { NEW_CLIENT_STEPS as CREATE_STEPS, chosenOffer, isEmail, isSoloOwner, newClientProblem, normalEmail, sharedTypeOf, type PlanKind } from "../../domain/members";
 import { GroupOfferSelect, PartnerPicker } from "./partners";
 import "./CreateClientSheet.css";
 
@@ -87,6 +87,13 @@ export function CreateClientSheet({
   const sharedType = kind === "plan" ? sharedTypeOf(offer, planTypes) : null;
   const form = { name, phone, email, kind, offer, bundleTypeId, coachId };
   const problem = (s: number) => newClientProblem(s, form, { sharedType, partners: partners.length, created, takenEmails });
+
+  // "Next" stays off until the step is complete. Only an email that is typed but
+  // wrong or already taken gets a line of explanation; an empty field explains itself.
+  const stepIncomplete = step < 3 && problem(step) !== null;
+  const emailHint = step === 0 && mail !== "" ? (!isEmail(mail) ? "Enter a full email, like name@mail.com." : !created && takenEmails.some((e) => normalEmail(e) === mail) ? "Another client already uses this email." : null) : null;
+
+  const partnerHint = step === 1 && sharedType && partners.length < sharedType.sharedSeats! - 1 ? problem(1) : null;
 
   const next = () => {
     const msg = problem(step);
@@ -193,9 +200,11 @@ export function CreateClientSheet({
             </>
           )}
 
+          {emailHint && <ErrorBanner text={emailHint} />}
+          {partnerHint && <ErrorBanner text={partnerHint} />}
           {error && <ErrorBanner text={error} />}
           {step < 3 ? (
-            <Button className="bq-mt-4" fullWidth size="lg" onClick={next}>
+            <Button className="bq-mt-4" fullWidth size="lg" disabled={stepIncomplete} onClick={next}>
               Next
             </Button>
           ) : (

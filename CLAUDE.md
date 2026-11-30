@@ -57,6 +57,9 @@
   branch names or anything pushed.
 - Backend functions are deployed only from a commit on `main`, after merging,
   never from a feature branch.
+- A primary button that needs input stays disabled until the form is valid (see
+  DESIGN_SYSTEM.md, Screen patterns). Only where input is needed; never on
+  buttons that need none.
 - Front-end work goes to the `dev` branch first, never straight to `main`. The
   owner checks the dev preview and says "ship it" before `dev` is merged to `main`.
 - Dev and production share **one database and backend**: local and dev work is

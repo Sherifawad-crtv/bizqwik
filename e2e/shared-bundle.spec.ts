@@ -44,7 +44,7 @@ test("shared bundle: needs the other client, shows the split, and sells both in 
   await expect(page.getByRole("button", { name: "WALLET" })).toHaveCount(0);
 
   // Can't start without the other client.
-  await page.getByRole("button", { name: "Start plan" }).click();
+  await expect(page.getByRole("button", { name: "Start plan" })).toBeDisabled();
   await expect(page.getByText("Choose who Nour Hassan shares this with.")).toBeVisible();
   expect(sold).toHaveLength(0);
 
@@ -87,7 +87,7 @@ test("shared bundle: the new-client form sells it too, with a brand-new second c
   await page.getByRole("button", { name: /^GROUP PLAN\s*\S/ }).filter({ hasNotText: /^GROUP PLAN$/ }).click();
   await page.getByRole("button", { name: /Shared 100/ }).click();
   await expect(page.getByText(/Shared by 2: 50 classes/)).toBeVisible();
-  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.getByRole("button", { name: "Next" })).toBeDisabled();
   await expect(page.getByText("Choose who this client shares the plan with.")).toBeVisible();
 
   await page.getByRole("button", { name: "Add as a new client" }).click();

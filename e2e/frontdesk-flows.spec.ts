@@ -66,9 +66,8 @@ test("new client: step by step, then a summary to check before creating", async 
   await expect(page.getByText("STEP 1 OF 4")).toBeVisible();
   await expect(page.getByText("Client info", { exact: true })).toBeVisible();
 
-  // Can't move on without the client's details.
-  await page.getByRole("button", { name: "Next" }).click();
-  await expect(page.getByText("Name and phone number are required.")).toBeVisible();
+  // Can't move on without the client's details: Next stays off.
+  await expect(page.getByRole("button", { name: "Next" })).toBeDisabled();
   await page.getByLabel("FULL NAME", { exact: true }).fill("Mona K");
   await page.getByLabel("PHONE", { exact: true }).fill("0122");
   await page.getByLabel("EMAIL", { exact: true }).fill("mona@x.com");

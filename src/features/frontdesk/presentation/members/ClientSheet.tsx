@@ -22,7 +22,7 @@ import { PlanPill } from "../../../../shared/components/PlanPill";
 import { ErrorBanner } from "../../../../design-system/components/ErrorBanner";
 import { endingSoon, planSummary, renewalMessage, whatsappUrl } from "../../../../shared/domain/deskStatus";
 import { bundleOptions, coachOptions } from "./offers";
-import { isSoloOwner, renewalPick, sharedTypeOf } from "../../domain/members";
+import { checkAssign, checkInvite, checkRefund, checkSellPackage, checkSellPlan, isSoloOwner, renewalPick, sharedTypeOf } from "../../domain/members";
 import { GroupOfferSelect, PartnerPicker } from "./partners";
 import "./ClientSheet.css";
 
@@ -106,6 +106,20 @@ export function ClientSheet({
   const summary = planSummary(shown, bundleTypes);
   const sharedType = mode === "sell-plan" ? sharedTypeOf(pickId, planTypes) : null;
   const coachName = coaches.find((c) => c.id === shown.assignedCoachId)?.name ?? null;
+
+  // What's still missing in the open step; its button stays off until nothing is.
+  const refundCheck = mode === "refund" ? checkRefund(refundAmount, refundable, shown.name, solo, refundDest, refundNote) : null;
+  const refundOver = !!refundCheck && !refundCheck.ok && !!refundable && Number(refundAmount) > refundable.refundable;
+  const stepProblem = (): string | null => {
+    if (mode === "sell-plan") return checkSellPlan(pickId, sharedType, partners.length, shown.name);
+    if (mode === "renew-package") return checkSellPackage(pickId, solo && me ? me.id : coachId, solo);
+    if (mode === "assign") return checkAssign(coachId);
+    if (mode === "invite") return checkInvite(email);
+    if (refundCheck) return refundCheck.ok ? null : refundCheck.error;
+    return null;
+  };
+
+  const sharedHint = mode === "sell-plan" && sharedType && partners.length < sharedType.sharedSeats! - 1 ? stepProblem() : null;
 
   const confirmMode = () => {
     if (mode === "sell-plan") return act.sellPlan(pickId, payMethod, sharedType, partners);
@@ -247,7 +261,7 @@ export function ClientSheet({
                 <>
                   <TextField label="AMOUNT (EGP)" value={refundAmount} onChange={(e) => setRefundAmount(e.target.value)} inputMode="decimal" placeholder="0" />
                   {refundable && (
-                    <div className="bq-frontdesk-client-sheet-refund-note">
+                    <div className={refundOver ? "bq-error" : "bq-frontdesk-client-sheet-refund-note"}>
                       Up to {fmt(refundable.refundable)} EGP · {fmt(refundable.paid)} paid, {fmt(refundable.refunded)} already refunded.
                     </div>
                   )}
@@ -286,8 +300,9 @@ export function ClientSheet({
                 <PaymentSelect value={payMethod} onChange={setPayMethod} wallet={!sharedType} />
               )}
             </div>
+            {sharedHint && <ErrorBanner text={sharedHint} />}
             {error && <ErrorBanner text={error} />}
-            <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={confirmMode}>
+            <Button className="bq-mt-4" fullWidth size="lg" disabled={busy || stepProblem() !== null} onClick={confirmMode}>
               {busy ? "Saving…" : mode === "assign" ? "Assign coach" : mode === "invite" ? "Send invitation" : mode === "refund" ? "Issue refund" : mode === "sell-plan" ? "Start plan" : mode === "location" ? "Save location" : "Sell package"}
             </Button>
             <Button className="bq-mt-2"

@@ -3,6 +3,7 @@ import { useSetHeader } from "../../../shared/screen/header";
 import { useDeskClients } from "./hooks/useDesk";
 import { useInviteGuest } from "./hooks/useSchedule";
 import { dateLabel, todayIso } from "../../../shared/format";
+import { checkInvitation } from "../domain/schedule";
 import { Button } from "../../../design-system/components/Button";
 import { TextField } from "../../../design-system/components/FormField";
 import { Spinner } from "../../../design-system/components/Spinner";
@@ -100,7 +101,7 @@ export function Invitations({ embedded = false, onCreateClient }: { embedded?: b
                 <TextField label="VISIT DATE" type="date" min={todayIso()} value={visitDate} onChange={(e) => setVisitDate(e.target.value)} />
               </div>
               {error && <ErrorBanner text={error} />}
-              <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={submit}>
+              <Button className="bq-mt-4" fullWidth size="lg" disabled={busy || checkInvitation(guestName, guestPhone, visitDate, todayIso()) !== null} onClick={submit}>
                 {busy ? "Saving…" : "Record invitation"}
               </Button>
             </>

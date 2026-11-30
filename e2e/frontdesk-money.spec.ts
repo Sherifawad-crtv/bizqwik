@@ -31,8 +31,7 @@ test("front desk: walk-in must be recorded against a member", async ({ page }) =
   // No anonymous walk-ins.
   await page.getByPlaceholder("e.g. Open gym").fill("Calisthenics");
   await page.locator('input[type="number"]').fill("120");
-  await page.getByRole("button", { name: /Confirm drop-in|^Charge / }).click();
-  await expect(page.getByText("Link the member or add their details — every walk-in is recorded against a member.")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Confirm drop-in|^Charge / })).toBeDisabled();
   expect(sent).toBeNull();
 
   // Add a new member; wallet isn't offered for someone with no wallet yet.
@@ -40,9 +39,9 @@ test("front desk: walk-in must be recorded against a member", async ({ page }) =
   await expect(page.getByText("WALLET", { exact: true })).toHaveCount(0);
   await page.getByLabel("FULL NAME", { exact: true }).fill("Nour Adel");
   await page.getByLabel("PHONE", { exact: true }).fill("0100");
-  await page.getByRole("button", { name: /Confirm drop-in|^Charge / }).click();
-  await expect(page.getByText("Enter the member's email — they sign in to the app with it.")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Confirm drop-in|^Charge / })).toBeDisabled();
   await page.getByLabel("EMAIL", { exact: true }).fill("Nour@Example.com");
+  await expect(page.getByRole("button", { name: /Confirm drop-in|^Charge / })).toBeEnabled();
   await page.getByText("CARD", { exact: true }).click();
   await page.getByRole("button", { name: /Confirm drop-in|^Charge / }).click();
 

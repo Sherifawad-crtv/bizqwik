@@ -343,6 +343,13 @@ height, a width that animates, a colour from data).
 - Tabs switch with a fade; going deeper slides in; Back slides out.
 - One primary action per screen; destructive actions go through `ConfirmSheet`.
 - Money figures are `tabular`; changing figures use `Num`.
+- **A button that needs input stays disabled until the input is valid** (drop-in,
+  guest invitation, new client steps, refund, invite to app, assign coach, sell
+  plan or package). Say why only when it isn't obvious (an email that is taken
+  or malformed, a refund above the limit); an empty field explains itself. The
+  check still runs on submit. Buttons that need no input (check-in, Arrived,
+  confirmations, Back, Cancel) are never disabled for lack of it. Server errors
+  still show in an `ErrorBanner`.
 
 ---
 
