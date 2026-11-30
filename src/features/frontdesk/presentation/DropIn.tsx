@@ -8,6 +8,7 @@ import { whenLabel } from "../../../shared/classes/classTime";
 import type { ClientWithPackage } from "../../../shared/types";
 import { Button } from "../../../design-system/components/Button";
 import { Sheet } from "../../../design-system/components/Sheet";
+import { useSheetSaved } from "../../../design-system/components/useSheetSaved";
 import { Segmented } from "../../../design-system/components/Segmented";
 import { ConfirmSheet } from "../../../design-system/components/ConfirmSheet";
 import { TextField, SelectField } from "../../../design-system/components/FormField";
@@ -85,9 +86,12 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
     setNewEmail("");
   };
 
+  const sheetSaved = useSheetSaved();
   const recorded = (label: string) => {
     setDone(label);
     reset();
+    // Saved and cleared: closing the sheet now has nothing to discard.
+    sheetSaved();
   };
   const submit = () => charge(sale, recorded);
 

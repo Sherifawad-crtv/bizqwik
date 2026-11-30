@@ -6,6 +6,7 @@ import { dateLabel, todayIso } from "../../../shared/format";
 import { checkInvitation } from "../domain/schedule";
 import { Button } from "../../../design-system/components/Button";
 import { TextField } from "../../../design-system/components/FormField";
+import { useSheetSaved } from "../../../design-system/components/useSheetSaved";
 import { Spinner } from "../../../design-system/components/Spinner";
 import { ClientPicker } from "./shared";
 import { ErrorBanner } from "../../../design-system/components/ErrorBanner";
@@ -25,6 +26,7 @@ export function Invitations({ embedded = false, onCreateClient }: { embedded?: b
   const [guestPhone, setGuestPhone] = useState("");
   const [visitDate, setVisitDate] = useState("");
   const { busy, error, setError, invite } = useInviteGuest();
+  const sheetSaved = useSheetSaved();
   const [done, setDone] = useState<string | null>(null);
 
   if (!data) return <Spinner />;
@@ -41,6 +43,8 @@ export function Invitations({ embedded = false, onCreateClient }: { embedded?: b
     setGuestName("");
     setGuestPhone("");
     setVisitDate("");
+    // Saved and cleared: closing the sheet now has nothing to discard.
+    sheetSaved();
   };
 
   return (

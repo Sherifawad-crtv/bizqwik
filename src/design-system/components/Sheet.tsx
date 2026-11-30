@@ -4,6 +4,7 @@ import { useIsMobile } from "../hooks/useIsMobile";
 import { Button } from "./Button";
 import { EASE, QUICK_MS, SHEET_IN_MS, SHEET_OUT_MS, SPRING, STANDARD_MS } from "../motion/motion";
 import { useReducedMotion } from "../motion/useReducedMotion";
+import { SheetSavedContext } from "./useSheetSaved";
 
 interface SheetProps {
   open: boolean;
@@ -40,6 +41,9 @@ export function Sheet({ open, onClose, children, width = 460, placement = "cente
   const panelRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const dirty = useRef(false);
+  const markSaved = useRef(() => {
+    dirty.current = false;
+  });
   const opener = useRef<HTMLElement | null>(null);
   const id = useRef(Symbol("sheet"));
   const drag = useRef({ active: false, startY: 0, y: 0, samples: [] as { y: number; t: number }[] });
@@ -278,7 +282,7 @@ export function Sheet({ open, onClose, children, width = 460, placement = "cente
               <div className="bq-sheet-grabber-bar" />
             </div>
             <div className="bq-sheet-scroll" ref={scrollRef} data-scroll>
-              {children}
+              <SheetSavedContext.Provider value={markSaved.current}>{children}</SheetSavedContext.Provider>
             </div>
           </div>
         </div>
@@ -303,7 +307,7 @@ export function Sheet({ open, onClose, children, width = 460, placement = "cente
         onClick={stop}
         className={side ? "bq-card bq-sheet-dialog-panel bq-sheet-dialog-panel--side" : "bq-card bq-sheet-dialog-panel"} style={{ width: `min(${width}px, 90vw)`, animation: reduced ? `bqFade ${STANDARD_MS}ms ${EASE}` : `${side ? "bqDrawer" : "bqPop"} ${STANDARD_MS}ms ${side ? EASE : SPRING}` }}
       >
-        {children}
+        <SheetSavedContext.Provider value={markSaved.current}>{children}</SheetSavedContext.Provider>
       </div>
       {discardPrompt}
     </div>,
