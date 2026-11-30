@@ -1,5 +1,7 @@
 /* Card: every surface on a page. */
 .bq-card { background: var(--color-bg-surface-primary-default); border-radius: var(--radius-card); }
+/* A card that is a button must not wear the browser's own button border. */
+button.bq-card { border: 0; }
 .bq-card--sm { padding: var(--space-4) var(--space-4); }
 .bq-card--md { padding: var(--space-5); }
 .bq-card--lg { padding: var(--space-8); }
