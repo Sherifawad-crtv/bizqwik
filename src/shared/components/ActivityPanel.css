@@ -69,3 +69,63 @@
   font: 700 var(--text-caption-1-size) var(--font-family-mono);
   color: var(--color-text-secondary-default);
 }
+
+/* Desktop: the page is as wide as the app allows, and both tabs are tables. */
+.bq-activity-panel-page {
+  max-width: var(--size-page);
+}
+
+.bq-activity-panel-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bq-activity-panel-table-head {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-divider);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.bq-activity-panel-table-row + .bq-activity-panel-table-row .bq-activity-panel-table-cell {
+  border-top: var(--border-divider);
+}
+
+.bq-activity-panel-table-row:hover {
+  background: var(--color-bg-surface-secondary-default);
+}
+
+.bq-activity-panel-table-cell {
+  padding: var(--space-3) var(--space-4);
+  font: 400 var(--text-subheadline-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.bq-activity-panel-table-when,
+.bq-activity-panel-table-by {
+  color: var(--color-text-secondary-default);
+}
+
+/* What happened takes the space that's left and shortens with an ellipsis. */
+.bq-activity-panel-table-what {
+  width: 100%;
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.bq-activity-panel-table-event {
+  font: 700 var(--text-caption-1-size) var(--font-family-mono);
+  letter-spacing: .04em;
+  color: var(--color-text-secondary-default);
+}
+
+.bq-activity-panel-table-amount {
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--tone-fg, var(--color-text-secondary-default));
+}

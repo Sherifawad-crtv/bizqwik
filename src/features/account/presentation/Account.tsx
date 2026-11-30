@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { SwitchVisual } from "../../../design-system/components/Switch";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../shared/session/auth";
+import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
 import { useSetHeader } from "../../../shared/screen/header";
 import { Avatar } from "../../../design-system/components/Avatar";
 import { Button } from "../../../design-system/components/Button";
@@ -14,6 +15,7 @@ import "./Account.css";
 export function Account() {
   const { profile, logout } = useAuth();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
 
   useSetHeader({ kicker: "ACCOUNT", title: "Account" }, []);
 
@@ -25,11 +27,13 @@ export function Account() {
   };
 
   return (
-    <div>
+    <div className={isMobile ? undefined : "bq-account-page"}>
       <div className="bq-account-header">
-        <Avatar name={profile.name} size={120} src={profile.avatarUrl} />
-        <div className="bq-account-name">{profile.name}</div>
-        <div className="bq-account-role">{ROLE_LABELS[profile.role]}</div>
+        <Avatar name={profile.name} size={isMobile ? 120 : 80} src={profile.avatarUrl} />
+        <div className="bq-account-who">
+          <div className="bq-account-name">{profile.name}</div>
+          <div className="bq-account-role">{ROLE_LABELS[profile.role]}</div>
+        </div>
       </div>
 
       <div className="bq-card bq-account-settings-card">
@@ -38,7 +42,7 @@ export function Account() {
         <SettingsRow icon="lock" label="Password Settings" onClick={() => navigate("/account/password")} last />
       </div>
 
-      <Button className="bq-gap-2" variant="danger" fullWidth size="lg" onClick={doLogout}>
+      <Button className="bq-gap-2" variant="danger" fullWidth={isMobile} size={isMobile ? "lg" : "md"} onClick={doLogout}>
         <Icon name="logout" size={18} /> Sign out
       </Button>
     </div>

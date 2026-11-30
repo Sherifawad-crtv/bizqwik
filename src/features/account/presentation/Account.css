@@ -79,3 +79,31 @@
   color: var(--color-text-primary-default);
   text-align: left;
 }
+
+/* The name and role are one block on desktop; on a phone they stay separate
+   rows of the centred column. */
+.bq-account-who {
+  display: contents;
+}
+
+/* Desktop: a settings page of a readable width, with the person on one line. */
+@media (min-width: 1024px) {
+  .bq-account-page {
+    max-width: var(--size-form);
+  }
+
+  .bq-account-header {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-5);
+    padding: 0 0 var(--space-6);
+  }
+
+  .bq-account-who {
+    display: block;
+  }
+
+  .bq-account-name {
+    margin-top: 0;
+  }
+}

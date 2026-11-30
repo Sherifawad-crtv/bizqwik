@@ -1,0 +1,75 @@
+import { test, expect } from "@playwright/test";
+import { mockBackend } from "./mocks";
+
+// The front desk on a desktop window: tables for what you look things up in,
+// a panel beside the page for what you open from it, no phone-style Back link.
+
+const at = (d: number, h: number) => {
+  const t = new Date();
+  t.setDate(t.getDate() + d);
+  t.setHours(h, 0, 0, 0);
+  return t.toISOString();
+};
+const CLIENT = {
+  id: "c1", name: "Mona Salah", age: 29, phone: "01000000001", email: null, conditions: null, assignedCoachId: "co1", currentPackage: null,
+  groupPlan: { id: "g1", clientId: "c1", kind: "membership", planTypeId: "p1", seriesId: null, name: "1 Month", priceAtSale: 4000, payMethod: "card", creditsTotal: null, creditsRemaining: null, invitationsRemaining: 1, startsAt: at(-20, 10), expiresAt: at(10, 10), status: "active" },
+};
+const DATA = {
+  clients: { clients: [CLIENT] },
+  coaches: { coaches: [{ id: "co1", name: "Ali Wael", avatarUrl: null }] },
+  activity: {
+    activity: [
+      { id: "a1", type: "sale_plan", at: at(0, 9), actorName: "Youssef Tarek", clientName: "Mona Salah", amount: 4000, meta: { name: "1 Month", payMethod: "card" } },
+      { id: "a2", type: "check_in", at: at(0, 8), actorName: "Youssef Tarek", clientName: "Karim Fathy", amount: null, meta: {} },
+    ],
+  },
+};
+
+test.use({ viewport: { width: 1440, height: 900 } });
+
+test("clients: a table with columns, and a client opens in a side panel", async ({ page }) => {
+  await mockBackend(page, "front_desk", DATA);
+  await page.goto("/members");
+  for (const h of ["Client", "Phone", "Plan", "Status", "Ends / left", "Coach"]) await expect(page.getByRole("columnheader", { name: h })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "01000000001" })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Ali Wael" })).toBeVisible();
+
+  await page.getByRole("row", { name: /Mona Salah/ }).click();
+  const panel = page.getByRole("dialog");
+  await expect(panel.getByText("Mona Salah")).toBeVisible();
+  // Docked to the right edge, beside the table, not a dialog in the middle.
+  const box = await panel.locator(".bq-sheet-dialog-panel").boundingBox();
+  expect(box && box.x > 900).toBe(true);
+});
+
+test("activity: the feed and the log are tables, with no phone-style Back link or second title", async ({ page }) => {
+  await mockBackend(page, "front_desk", DATA);
+  await page.goto("/activity");
+  for (const h of ["When", "Type", "What happened", "By", "Amount"]) await expect(page.getByRole("columnheader", { name: h })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Mona Salah bought 1 Month" })).toBeVisible();
+  await page.getByRole("button", { name: /Logs/i }).first().click();
+  await expect(page.getByRole("columnheader", { name: "Event" })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "sale_plan" })).toBeVisible();
+  // The sidebar already goes back to the desk; the title is in the page header once.
+  await expect(page.getByRole("button", { name: "Front Desk" })).toHaveCount(0);
+  await expect(page.getByText("Activity", { exact: true })).toHaveCount(2); // sidebar link + page title
+});
+
+test("account: a settings page of a readable width, not stretched edge to edge", async ({ page }) => {
+  await mockBackend(page, "front_desk", DATA);
+  await page.goto("/account");
+  const card = page.getByRole("button", { name: "Account Settings" });
+  await expect(card).toBeVisible();
+  const w = (await card.boundingBox())?.width ?? 0;
+  expect(w).toBeLessThan(700);
+  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+});
+
+test("desk home: two columns on a wide window", async ({ page }) => {
+  await mockBackend(page, "front_desk", { ...DATA, "front-desk/summary": { todayCheckIns: 1, todayDropIns: 0, activeNow: 0, recent: [] }, classes: { classes: [] } });
+  await page.goto("/");
+  const quick = await page.getByRole("button", { name: "Check someone in", exact: true }).boundingBox();
+  const next = await page.getByText("Next up", { exact: true }).boundingBox();
+  // "Next up" sits in the side column, to the right of the quick actions.
+  expect(quick && next && next.x > quick.x + quick.width).toBe(true);
+});

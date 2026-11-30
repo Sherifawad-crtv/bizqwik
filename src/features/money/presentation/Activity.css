@@ -1,18 +1,5 @@
 /* Styles for Activity.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-money-activity-back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  border: 0;
-  background: none;
-  color: var(--color-text-secondary-default);
-  cursor: pointer;
-  font: 700 var(--text-subheadline-size) var(--font-family-body);
-  margin-bottom: var(--space-4);
-  padding: 0;
-}
-
 .bq-money-activity-heading {
   font: 800 var(--text-title-1-size)/1.1 var(--font-family-body);
   letter-spacing: -.02em;

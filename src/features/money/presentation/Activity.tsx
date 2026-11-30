@@ -5,7 +5,6 @@ import { useAuth } from "../../../shared/session/auth";
 import { useSetHeader } from "../../../shared/screen/header";
 import { egp } from "../../../shared/format";
 import { InlineSpinner } from "../../../design-system/components/Spinner";
-import { Icon } from "../../../design-system/components/Icon";
 import { Segmented } from "../../../design-system/components/Segmented";
 import { useBackAction } from "../../../shared/screen/floatingActions";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
@@ -18,24 +17,17 @@ import "./Activity.css";
 export function Activity() {
   const { profile, orgMode } = useAuth();
   const navigate = useNavigate();
-  useSetHeader({ kicker: "MEMBER APP", title: "Activity" }, []);
+  const solo = profile?.role === "dept_head" && orgMode === "solo";
+  useSetHeader({ kicker: profile?.role === "front_desk" ? "FRONT DESK" : solo ? "SESSIONS" : "HISTORY", title: "Activity" }, [profile?.role, solo]);
   // The desk and a solo owner come from their home screen; a team owner from History.
   const fromHome = profile?.role === "front_desk" || (profile?.role === "dept_head" && orgMode === "solo");
   const back = fromHome ? "/" : "/history";
-  const backLabel = profile?.role === "front_desk" ? "Front Desk" : fromHome ? "Today" : "History";
   useBackAction(() => navigate(back));
   const isMobile = useIsMobile();
 
   return (
     <div>
-      {!isMobile && (
-      <button className="bq-money-activity-back"
-        onClick={() => navigate(back)}
-      >
-        <Icon name="chevron-left" size={16} /> {backLabel}
-      </button>
-      )}
-      <div className="bq-money-activity-heading">Activity</div>
+      {isMobile && <div className="bq-money-activity-heading">Activity</div>}
       <ActivityPanel />
     </div>
   );

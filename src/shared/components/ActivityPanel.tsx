@@ -1,6 +1,7 @@
 import { cx } from "../../design-system/cx";
 import { EmptyState } from "../../design-system/components/EmptyState";
 import { useSticky } from "../../design-system/hooks/useSticky";
+import { useIsMobile } from "../../design-system/hooks/useIsMobile";
 import { api } from "../api/backend";
 import { useAsync } from "../api/useAsync";
 import { egp } from "../format";
@@ -102,9 +103,10 @@ export function ActivityPanel() {
   const [tab, setTab] = useSticky<"feed" | "logs">("activityTab", "feed", { valid: (v) => v === "feed" || v === "logs" });
   const { data, loading, error } = useAsync(() => api.activity(300), []);
   const entries = data?.activity ?? [];
+  const isMobile = useIsMobile();
 
   return (
-    <div>
+    <div className={isMobile ? undefined : "bq-activity-panel-page"}>
       <div className="bq-flex bq-items-center bq-gap-3 bq-mb-4">
         <Segmented
           value={tab}
@@ -127,7 +129,44 @@ export function ActivityPanel() {
         <EmptyState icon="history" title="Nothing has happened yet" body="Sales, check-ins, bookings, refunds and wallet changes are listed here as they happen." />
       )}
 
-      {tab === "feed" ? <Feed entries={entries} /> : <Logs entries={entries} />}
+      {isMobile ? tab === "feed" ? <Feed entries={entries} /> : <Logs entries={entries} /> : <ActivityTable entries={entries} variant={tab} />}
+    </div>
+  );
+}
+
+/** The desktop view of both tabs: one row per event, one column per thing you
+ * look up. The feed says what happened in words; the log shows the event's own name. */
+function ActivityTable({ entries, variant }: { entries: ActivityEntry[]; variant: "feed" | "logs" }) {
+  if (entries.length === 0) return null;
+  const heads = variant === "feed" ? ["When", "Type", "What happened", "By", "Amount"] : ["When", "Event", "Member", "By", "Amount"];
+  return (
+    <div className="bq-panel">
+      <table className="bq-activity-panel-table">
+        <thead>
+          <tr>
+            {heads.map((h) => (
+              <th key={h} scope="col" className={cx("bq-label", "bq-activity-panel-table-head", h === "Amount" && "bq-activity-panel-table-amount")}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {entries.map((e) => {
+            const tone = CAT_TONE[catOf(e.type)];
+            const amt = amountLabel(e);
+            return (
+              <tr key={e.id} className="bq-activity-panel-table-row">
+                <td className={cx("bq-activity-panel-table-cell", "bq-activity-panel-table-when")}>{timeLabel(e.at)}</td>
+                <td className="bq-activity-panel-table-cell">{variant === "feed" ? <Tag tone={tone.tone}>{tone.label}</Tag> : <span className="bq-activity-panel-table-event">{e.type}</span>}</td>
+                <td className={cx("bq-activity-panel-table-cell", "bq-activity-panel-table-what")}>{variant === "feed" ? describe(e) : (e.clientName ?? "—")}</td>
+                <td className={cx("bq-activity-panel-table-cell", "bq-activity-panel-table-by")}>{e.actorName ?? "—"}</td>
+                <td className={cx("bq-activity-panel-table-cell", "bq-activity-panel-table-amount", amt && `bq-tone-${tone.tone}`)}>{amt ?? ""}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }
