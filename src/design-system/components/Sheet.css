@@ -92,3 +92,14 @@
   overflow-y: auto;
   padding: var(--space-6);
 }
+
+/* placement="side": docked to the right edge, full height, floating a little off it. */
+.bq-sheet-dialog-root--side {
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.bq-sheet-dialog-panel--side {
+  max-height: none;
+  margin: var(--space-3);
+}

@@ -248,7 +248,7 @@ Cards don't have shadows.
 
 | I need | Use | Notes |
 |---|---|---|
-| A bottom sheet (dialog on desktop) | `Sheet` | drag to dismiss, "Discard changes?" built in |
+| A bottom sheet (dialog on desktop) | `Sheet` | drag to dismiss, "Discard changes?" built in; `placement="side"` docks it to the right on desktop (a client's details) |
 | "Are you sure?" | `ConfirmSheet` | |
 | A sheet's heading (title, optional kicker over it) | `SheetHeading` | |
 | A done tick at the end of a save | `SheetSuccessIcon` + `useSheetSuccess` (`quiet` for routine edits) | |

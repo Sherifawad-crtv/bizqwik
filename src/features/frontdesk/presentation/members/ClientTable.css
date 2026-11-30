@@ -1,0 +1,87 @@
+/* Styles for ClientTable.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-frontdesk-client-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bq-frontdesk-client-table-head {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-divider);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.bq-frontdesk-client-table-row {
+  cursor: pointer;
+}
+
+.bq-frontdesk-client-table-row + .bq-frontdesk-client-table-row .bq-frontdesk-client-table-cell {
+  border-top: var(--border-divider);
+}
+
+.bq-frontdesk-client-table-row:hover,
+.bq-frontdesk-client-table-row[data-selected] {
+  background: var(--color-bg-surface-secondary-default);
+}
+
+.bq-frontdesk-client-table-cell {
+  padding: var(--space-3) var(--space-4);
+  font: 400 var(--text-subheadline-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* The name takes the space that's left and shortens with an ellipsis. */
+.bq-frontdesk-client-table-who {
+  width: 100%;
+  max-width: 0;
+  overflow: hidden;
+}
+
+.bq-frontdesk-client-table-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 700 var(--text-callout-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+  text-align: left;
+  cursor: pointer;
+}
+
+.bq-frontdesk-client-table-phone {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-footnote-size);
+  color: var(--color-text-secondary-default);
+  white-space: nowrap;
+}
+
+.bq-frontdesk-client-table-detail {
+  color: var(--color-text-secondary-default);
+}
+
+.bq-frontdesk-client-table-soon {
+  color: var(--color-text-status-logging-default);
+  font-weight: 700;
+}
+
+.bq-frontdesk-client-table-no-location {
+  display: block;
+  font: 700 var(--text-caption-1-size) var(--font-family-body);
+  color: var(--color-text-status-danger-default);
+}
+
+/* Narrower desktop windows: tighter cells, and the coach column steps aside. */
+@media (max-width: 1279px) {
+  .bq-frontdesk-client-table-head,
+  .bq-frontdesk-client-table-cell {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  .bq-frontdesk-client-table-coach {
+    display: none;
+  }
+}

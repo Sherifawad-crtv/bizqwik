@@ -1,0 +1,69 @@
+import { cx } from "../../../../design-system/cx";
+import { PlanPill } from "../../../../shared/components/PlanPill";
+import { endingSoon, planSummary } from "../../../../shared/domain/deskStatus";
+import type { BundleType, ClientWithPackage } from "../../../../shared/types";
+import type { CoachOption } from "../../domain/types";
+import "./ClientTable.css";
+
+/** The desktop clients list: one row per client, one column per thing the desk
+ * looks up (who, phone, plan, status, when it ends, coach). Opening a row shows
+ * the client beside the table. */
+export function ClientTable({
+  clients,
+  bundleTypes,
+  coaches,
+  showCoach,
+  locationScoped,
+  selectedId,
+  onOpen,
+}: {
+  clients: ClientWithPackage[];
+  bundleTypes: BundleType[];
+  coaches: CoachOption[];
+  /** A team gym with coaches shows who each client's coach is. */
+  showCoach: boolean;
+  /** The gym has several locations, so a client with none is flagged. */
+  locationScoped: boolean;
+  selectedId: string | null;
+  onOpen: (id: string) => void;
+}) {
+  return (
+    <table className="bq-frontdesk-client-table">
+      <thead>
+        <tr>
+          {["Client", "Phone", "Plan", "Status", "Ends / left", ...(showCoach ? ["Coach"] : [])].map((h) => (
+            <th key={h} scope="col" className={cx("bq-label", "bq-frontdesk-client-table-head", h === "Coach" && "bq-frontdesk-client-table-coach")}>
+              {h}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {clients.map((c) => {
+          const plan = planSummary(c, bundleTypes);
+          const soon = endingSoon(c);
+          return (
+            <tr key={c.id} className="bq-frontdesk-client-table-row" data-selected={c.id === selectedId || undefined} onClick={() => onOpen(c.id)}>
+              <td className="bq-frontdesk-client-table-cell bq-frontdesk-client-table-who">
+                <button type="button" className="bq-plain bq-frontdesk-client-table-name">
+                  {c.name}
+                </button>
+                {locationScoped && !c.homeLocationId && <span className="bq-frontdesk-client-table-no-location">No location</span>}
+              </td>
+              <td className="bq-frontdesk-client-table-cell bq-frontdesk-client-table-phone">{c.phone || "—"}</td>
+              <td className="bq-frontdesk-client-table-cell">{plan.title}</td>
+              <td className="bq-frontdesk-client-table-cell">
+                <PlanPill client={c} />
+              </td>
+              <td className="bq-frontdesk-client-table-cell bq-frontdesk-client-table-detail">
+                {plan.detail}
+                {soon && <span className="bq-frontdesk-client-table-soon"> · {soon.label}</span>}
+              </td>
+              {showCoach && <td className={cx("bq-frontdesk-client-table-cell", "bq-frontdesk-client-table-coach")}>{coaches.find((k) => k.id === c.assignedCoachId)?.name ?? "—"}</td>}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}

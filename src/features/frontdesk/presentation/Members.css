@@ -45,3 +45,26 @@
   color: var(--color-text-status-danger-default);
   font-weight: 700;
 }
+
+/* Desktop: the page is as wide as the app allows; search, filters and the
+   new-client button share one line. */
+.bq-frontdesk-members-page {
+  max-width: var(--size-page);
+}
+
+.bq-frontdesk-members-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.bq-frontdesk-members-search {
+  flex: 0 1 360px;
+  min-width: 240px;
+}
+
+.bq-frontdesk-members-toolbar .bq-frontdesk-members-new-client {
+  margin-left: auto;
+}

@@ -10,6 +10,9 @@ interface SheetProps {
   onClose: () => void;
   children: ReactNode;
   width?: number;
+  /** On desktop: a centred dialog (default) or a panel docked to the right edge,
+   * for something you look at beside the page (a client's details). A phone always gets the bottom sheet. */
+  placement?: "center" | "side";
 }
 
 // How a sheet leaves, the way iOS does it: past a third of its height, or
@@ -25,7 +28,7 @@ const openStack: symbol[] = [];
 /** The sheet's own ways to leave — backdrop tap, swipe down, Escape — all come
  * through here. If something has been typed and not saved, it asks first
  * (the Cancel / Save buttons inside a sheet call onClose directly and never ask). */
-export function Sheet({ open, onClose, children, width = 460 }: SheetProps) {
+export function Sheet({ open, onClose, children, width = 460, placement = "center" }: SheetProps) {
   const reduced = useReducedMotion();
   const isMobile = useIsMobile();
   const [visible, setVisible] = useState(open);
@@ -285,8 +288,9 @@ export function Sheet({ open, onClose, children, width = 460 }: SheetProps) {
     );
   }
 
+  const side = placement === "side";
   return createPortal(
-    <div className="bq-sheet-dialog-root"
+    <div className={side ? "bq-sheet-dialog-root bq-sheet-dialog-root--side" : "bq-sheet-dialog-root"}
       ref={rootRef}
       tabIndex={-1}
       role="dialog"
@@ -297,7 +301,7 @@ export function Sheet({ open, onClose, children, width = 460 }: SheetProps) {
     >
       <div
         onClick={stop}
-        className="bq-card bq-sheet-dialog-panel" style={{ width: `min(${width}px, 90vw)`, animation: reduced ? `bqFade ${STANDARD_MS}ms ${EASE}` : `bqPop ${STANDARD_MS}ms ${SPRING}` }}
+        className={side ? "bq-card bq-sheet-dialog-panel bq-sheet-dialog-panel--side" : "bq-card bq-sheet-dialog-panel"} style={{ width: `min(${width}px, 90vw)`, animation: reduced ? `bqFade ${STANDARD_MS}ms ${EASE}` : `${side ? "bqDrawer" : "bqPop"} ${STANDARD_MS}ms ${side ? EASE : SPRING}` }}
       >
         {children}
       </div>

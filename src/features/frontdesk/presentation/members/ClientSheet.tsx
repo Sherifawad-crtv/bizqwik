@@ -147,7 +147,7 @@ export function ClientSheet({
 
   return (
     <>
-      <Sheet open={open} onClose={onClose}>
+      <Sheet open={open} onClose={onClose} placement="side" width={440}>
         {confirmed ? (
           <SheetSuccessIcon label={successLabel} iconIn={iconIn} />
         ) : mode === "view" ? (

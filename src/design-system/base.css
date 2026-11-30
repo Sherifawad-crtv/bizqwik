@@ -135,6 +135,16 @@ textarea {
     opacity: 1;
   }
 }
+@keyframes bqDrawer {
+  from {
+    opacity: 0;
+    transform: translateX(var(--space-6));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
 @keyframes bqPop {
   from {
     opacity: 0;
