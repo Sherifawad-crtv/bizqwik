@@ -73,3 +73,15 @@ test("desk home: two columns on a wide window", async ({ page }) => {
   // "Next up" sits in the side column, to the right of the quick actions.
   expect(quick && next && next.x > quick.x + quick.width).toBe(true);
 });
+
+test("drop-in: the Class session / Walk-in switch never shows a scrollbar", async ({ page }) => {
+  await mockBackend(page, "front_desk", { ...DATA, "front-desk/summary": { todayCheckIns: 0, todayDropIns: 0, activeNow: 0, recent: [] }, classes: { classes: [] } });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Drop-in pass", exact: true }).click();
+  const track = page.locator(".bq-segmented-track").first();
+  await expect(track).toBeVisible();
+  // The control may scroll sideways for a long list, but must never draw a bar: a desktop browser
+  // would show a full one for a single pixel of rounding (this one is 239px wide with 240px of content).
+  const noBar = await track.evaluate((el) => getComputedStyle(el).scrollbarWidth === "none" && getComputedStyle(el, "::-webkit-scrollbar").display === "none");
+  expect(noBar).toBe(true);
+});

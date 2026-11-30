@@ -13,6 +13,13 @@
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
+  /* Scrolls sideways when a long list needs it, but never draws a bar: a desktop
+     browser would show one for a single pixel of rounding. */
+  scrollbar-width: none;
+}
+
+.bq-segmented-track::-webkit-scrollbar {
+  display: none;
 }
 
 .bq-segmented-option {
