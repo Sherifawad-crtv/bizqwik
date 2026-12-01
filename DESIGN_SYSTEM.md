@@ -164,6 +164,7 @@ A value between two steps goes to the nearest one; a tie goes to the multiple of
 | `--size-touch` | 44 | smallest size of anything tappable |
 | `--size-control-lg` | 56 | height of a prominent action on a desktop page (the desk's quick-action tiles) |
 | `--size-page` | 1360 | max width of a desktop page's content, so wide monitors don't stretch it |
+| `--size-dashboard` | 1100 | max width of a desktop dashboard page, two columns inside it (the front desk home) |
 | `--size-form` | 640 | max width of a settings or form page on desktop (Account) |
 | `--size-aside` | 400 | width of the side column on a desktop page (next to the main column) |
 | `--size-column` | 420 | max width of one-column content: sheets, the QR scanner, phone sign-in cards, the floating bookings bar |
@@ -240,6 +241,7 @@ Cards don't have shadows.
 | Months to pick from | `YearMonthStrip` | |
 | On / off | `SwitchVisual` inside a row button | |
 | A stepper (− 1 +) | `Stepper` | |
+| A search box | `SearchField` | magnifier + text; a sheet never asks to discard what's typed in it |
 | A text / number field | `TextField` | from `FormField.tsx` |
 | A choice from a list | `SelectField` | from `FormField.tsx` |
 | A date | `DateField` · a time: `TimeWheelField` | |
@@ -298,10 +300,11 @@ in `shared/api/` and the types in `shared/types/classes.ts`.
 | A class photo picker | `ClassPhotoField` |
 | Create / edit a class | `ClassSheet` (form helpers in `shared/classes/classForm.ts`) |
 | Create / edit a weekly class series | `SeriesSheet` |
+| Choose a client (search, Add new client, Walk-in, then clients) | `ClientPicker` | check-in, drop-in, guest invitations, renewals: one picker everywhere |
 | A class roster | `ClassRosterSheet` (a sheet) or `ClassRoster` (the same content, to put in a panel) |
 
 Feature-only pieces (e.g. `LockedBanner`, `RollupTable`, `DayList`, `DaySessionsSheet` in
-`features/coaches/`; `PaymentSelect`, `PaymentCards` in `features/frontdesk/`)
+`features/coaches/`; `PaymentCards` in `features/frontdesk/`)
 stay in their feature until a second feature needs them.
 
 ### App frame (used by `app/`, not by screens)

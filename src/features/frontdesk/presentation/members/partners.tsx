@@ -7,7 +7,7 @@ import { atLocation, useCurrentLocation } from "../../../../shared/session/locat
 import { Button } from "../../../../design-system/components/Button";
 import { TextField, SelectField } from "../../../../design-system/components/FormField";
 import { useAuth } from "../../../../shared/session/auth";
-import { SearchField } from "../shared";
+import { SearchField } from "../../../../design-system/components/SearchField";
 import { ErrorBanner } from "../../../../design-system/components/ErrorBanner";
 import { matchesClient } from "../../../../shared/domain/deskStatus";
 import { groupOfferOptions } from "./offers";

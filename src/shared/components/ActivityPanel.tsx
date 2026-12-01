@@ -7,6 +7,11 @@ import { useAsync } from "../api/useAsync";
 import { egp } from "../format";
 import type { ActivityEntry } from "../types";
 import { InlineSpinner } from "../../design-system/components/Spinner";
+import { Chip } from "../../design-system/components/Chip";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../session/auth";
+import { useNow } from "../hooks/useNow";
+import { ACTIVITY_SHOW_LABEL, filterActivity, type ActivityShow } from "../domain/activityFilter";
 import { Segmented } from "../../design-system/components/Segmented";
 import { Tag, type Tone } from "../../design-system/components/Tag";
 import "./ActivityPanel.css";
@@ -99,10 +104,13 @@ function timeLabel(iso: string): string {
 
 /** Member feed + full transaction log. Embedded in the dept_head's History
  * tab and in the front desk's Activity screen. */
-export function ActivityPanel() {
+export function ActivityPanel({ show = null, onClearShow }: { show?: ActivityShow | null; onClearShow?: () => void } = {}) {
   const [tab, setTab] = useSticky<"feed" | "logs">("activityTab", "feed", { valid: (v) => v === "feed" || v === "logs" });
   const { data, loading, error } = useAsync(() => api.activity(300), []);
-  const entries = data?.activity ?? [];
+  const now = useNow();
+  const navigate = useNavigate();
+  const { profile } = useAuth();
+  const entries = filterActivity(data?.activity ?? [], show, now);
   const isMobile = useIsMobile();
 
   return (
@@ -121,12 +129,20 @@ export function ActivityPanel() {
         </span>
       </div>
 
+      {show && (
+        <div className="bq-mb-4">
+          <Chip on onClick={() => onClearShow?.()}>
+            {ACTIVITY_SHOW_LABEL[show]} ✕
+          </Chip>
+        </div>
+      )}
+
       {loading && <InlineSpinner />}
       {error && (
         <div  className="bq-error">{error}</div>
       )}
       {!loading && entries.length === 0 && (
-        <EmptyState icon="history" title="Nothing has happened yet" body="Sales, check-ins, bookings, refunds and wallet changes are listed here as they happen." />
+        <EmptyState icon="history" title={show ? "Nothing matches that yet" : "Nothing has happened yet"} body={show ? "It will appear here as it happens." : "Sales, check-ins, bookings, refunds and wallet changes are listed here as they happen."} action={show || profile?.role !== "front_desk" ? undefined : { label: "Check someone in", onClick: () => navigate("/checkin") }} />
       )}
 
       {isMobile ? tab === "feed" ? <Feed entries={entries} /> : <Logs entries={entries} /> : <ActivityTable entries={entries} variant={tab} />}

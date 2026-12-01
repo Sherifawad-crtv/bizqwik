@@ -154,7 +154,7 @@ export function Bookings() {
       {groups.length === 0 && earlier.length === 0 && !ahead && (
         <div className="bq-mt-4">
           <Card pad="none">
-            <EmptyState bare icon="calendar" title={range === "today" ? (solo ? "No more classes today" : "Nothing booked for the rest of today") : "No classes in this range"} body={solo ? "Add a class and your members are reminded before it starts." : "Classes appear here as soon as they're scheduled."} />
+            <EmptyState bare icon="calendar" title={range === "today" ? (solo ? "No more classes today" : "Nothing booked for the rest of today") : "No classes in this range"} body={solo ? "Add a class and your members are reminded before it starts." : "Classes appear here as soon as they're scheduled."} action={range === "today" ? { label: "Show the whole week", onClick: () => setRange("week") } : undefined} />
           </Card>
         </div>
       )}

@@ -13,7 +13,7 @@ import { Sheet } from "../../../../design-system/components/Sheet";
 import { Segmented } from "../../../../design-system/components/Segmented";
 import { SheetSuccessIcon } from "../../../../design-system/components/SheetSuccessIcon";
 import { TextField, SelectField } from "../../../../design-system/components/FormField";
-import { PaymentSelect } from "../PaymentSelect";
+import { PaymentCards } from "../PaymentCards";
 import { Icon } from "../../../../design-system/components/Icon";
 import type { PayMethod } from "../../../../shared/types";
 import { useAuth } from "../../../../shared/session/auth";
@@ -297,7 +297,7 @@ export function ClientSheet({
                 <SelectField label="COACH" value={coachId} onChange={setCoachId} placeholder="Choose a coach" options={coachOptions(coaches)} empty={{ title: "No coaches yet", body: "The department head invites coaches from Team → Team & tiers. They appear here once they sign up." }} />
               )}
               {(mode === "sell-plan" || mode === "renew-package") && (
-                <PaymentSelect value={payMethod} onChange={setPayMethod} wallet={!sharedType} />
+                <PaymentCards size="compact" label="PAYMENT" value={payMethod} onChange={setPayMethod} wallet={!sharedType} />
               )}
             </div>
             {sharedHint && <ErrorBanner text={sharedHint} />}

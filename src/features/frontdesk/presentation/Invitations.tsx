@@ -8,18 +8,16 @@ import { Button } from "../../../design-system/components/Button";
 import { TextField } from "../../../design-system/components/FormField";
 import { useSheetSaved } from "../../../design-system/components/useSheetSaved";
 import { Spinner } from "../../../design-system/components/Spinner";
-import { ClientPicker } from "./shared";
+import { ClientPicker } from "../../../shared/components/ClientPicker";
 import { ErrorBanner } from "../../../design-system/components/ErrorBanner";
 import { Card } from "../../../design-system/components/Card";
 import { SectionHeader } from "../../../design-system/components/SectionHeader";
 import { useNewClient } from "./NewClientModal";
-import { useFrontDeskCatalog } from "./hooks/useMembers";
 import "./Invitations.css";
 
 export function Invitations({ embedded = false, onCreateClient }: { embedded?: boolean; onCreateClient?: () => void } = {}) {
   useSetHeader(embedded ? null : { kicker: "FRONT DESK", title: "Invitations" }, []);
   const { data } = useDeskClients();
-  const { bundleTypes } = useFrontDeskCatalog();
   const newClient = useNewClient();
   const [memberId, setMemberId] = useState<string | null>(null);
   const [guestName, setGuestName] = useState("");
@@ -60,7 +58,6 @@ export function Invitations({ embedded = false, onCreateClient }: { embedded?: b
           <SectionHeader>Choose the member</SectionHeader>
           <ClientPicker
             clients={data.clients}
-            bundleTypes={bundleTypes}
             filter={(c) => (c.groupPlan?.invitationsRemaining ?? 0) > 0}
             emptyTitle="No one has guest passes left"
             emptyBody="Guest passes come with membership plans that include them. Set a plan's guest passes in Catalog, then sell it to a member."

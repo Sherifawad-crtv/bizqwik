@@ -59,3 +59,23 @@
   border-radius: var(--radius-item);
   padding: var(--space-2) var(--space-4);
 }
+
+/* Today's check-ins: who, what plan, when. */
+.bq-check-in-checked-name {
+  font: 700 var(--text-body-size) var(--font-family-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bq-check-in-checked-what {
+  font: 400 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+.bq-check-in-checked-time {
+  flex: none;
+  font: 600 var(--text-subheadline-size) var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary-default);
+}

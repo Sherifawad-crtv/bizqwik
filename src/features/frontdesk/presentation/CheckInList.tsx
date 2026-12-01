@@ -5,7 +5,7 @@ import { useQuickCheckIn } from "./hooks/useCheckIn";
 import { Icon } from "../../../design-system/components/Icon";
 import { Spinner } from "../../../design-system/components/Spinner";
 import { EmptyState } from "../../../design-system/components/EmptyState";
-import { SearchField } from "./shared";
+import { SearchField } from "../../../design-system/components/SearchField";
 import { PlanPill } from "../../../shared/components/PlanPill";
 import { Card } from "../../../design-system/components/Card";
 import { matchesClient, planSummary } from "../../../shared/domain/deskStatus";

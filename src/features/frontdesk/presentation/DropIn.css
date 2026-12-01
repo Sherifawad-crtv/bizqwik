@@ -35,3 +35,8 @@
 }
 
 
+
+.bq-frontdesk-drop-in-hint {
+  font: 400 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}

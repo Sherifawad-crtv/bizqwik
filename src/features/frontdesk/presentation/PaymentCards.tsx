@@ -1,3 +1,4 @@
+import { cx } from "../../../design-system/cx";
 import { Icon } from "../../../design-system/components/Icon";
 import { useAuth } from "../../../shared/session/auth";
 import { isSoloOwner } from "../../../shared/screen/nav";
@@ -8,46 +9,33 @@ const OPTIONS: { value: PayMethod; label: string; icon: "cash" | "card" | "walle
   { value: "cash", label: "Cash", icon: "cash", note: "Paid in cash" },
   { value: "card", label: "Card", icon: "card", note: "Paid by card" },
   { value: "instapay", label: "InstaPay", icon: "wallet", note: "Bank transfer" },
+  { value: "wallet", label: "Wallet", icon: "wallet", note: "From their balance" },
 ];
 
-/** Cash, card or InstaPay as big cards, for a sale where the client has no wallet yet. */
-export function PaymentCards({ value, onChange }: { value: PayMethod; onChange: (v: PayMethod) => void }) {
+/** How a desk sale is paid: cash, card, InstaPay (and Wallet, for a member who has one) as tiles.
+ * `size="compact"` for inside a sheet next to the amount; the default is the big tiles of a step on its own. */
+export function PaymentCards({ value, onChange, wallet = false, size = "regular", label }: { value: PayMethod; onChange: (v: PayMethod) => void; wallet?: boolean; size?: "regular" | "compact"; label?: string }) {
   const { profile, orgMode } = useAuth();
   // A solo business has no card machine: cash or InstaPay only.
-  const options = profile && isSoloOwner(profile.role, orgMode) ? OPTIONS.filter((o) => o.value !== "card") : OPTIONS;
+  const solo = !!profile && isSoloOwner(profile.role, orgMode);
+  const options = OPTIONS.filter((o) => (solo ? o.value === "cash" || o.value === "instapay" : o.value !== "wallet" || wallet));
   return (
-    <div className="bq-grid bq-gap-2" role="radiogroup" aria-label="Payment" style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}>
+    <div className="bq-payment-cards-field">
+      {label && <div className="bq-payment-cards-label">{label}</div>}
+      <div className={cx("bq-payment-cards", size === "compact" && "bq-payment-cards--compact")} role="radiogroup" aria-label="Payment" data-count={options.length}>
       {options.map((o) => {
         const on = value === o.value;
         return (
-          <button
-            key={o.value}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            onClick={() => onChange(o.value)}
-            style={{
-              minHeight: 130,
-              padding: 14,
-              cursor: "pointer",
-              textAlign: "left",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              borderRadius: "var(--radius-card)",
-              border: on ? "2px solid var(--color-bg-fill-primary-default)" : "1px solid var(--color-border-primary-default)",
-              background: on ? "var(--color-bg-fill-accent-default)" : "var(--color-bg-surface-primary-default)",
-              color: on ? "var(--color-bg-fill-primary-active)" : "var(--color-text-primary-default)",
-            }}
-          >
-            <Icon name={o.icon} size={40} solid={on} />
+          <button key={o.value} type="button" role="radio" aria-checked={on} className="bq-payment-cards-tile" onClick={() => onChange(o.value)}>
+            <Icon name={o.icon} size={size === "compact" ? 24 : 40} solid={on} />
             <span>
               <span className="bq-payment-cards-title">{o.label}</span>
-              <span className="bq-payment-cards-meta">{o.note}</span>
+              {size === "regular" && <span className="bq-payment-cards-meta">{o.note}</span>}
             </span>
           </button>
         );
       })}
+      </div>
     </div>
   );
 }

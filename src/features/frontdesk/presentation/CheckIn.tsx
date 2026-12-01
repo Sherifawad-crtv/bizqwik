@@ -4,14 +4,20 @@ import { useSetHeader } from "../../../shared/screen/header";
 import { useSheetSuccess } from "../../../design-system/components/useSheetSuccess";
 import { useLatch } from "../../../shared/hooks/useLatch";
 import { useDeskClients } from "./hooks/useDesk";
-import { useConfirmCheckIn } from "./hooks/useCheckIn";
+import { useConfirmCheckIn, useFrontDeskSummary } from "./hooks/useCheckIn";
 import { checkInState } from "../domain/checkIn";
 import type { ClientWithPackage } from "../../../shared/types";
 import { Button } from "../../../design-system/components/Button";
 import { Sheet } from "../../../design-system/components/Sheet";
 import { SheetSuccessIcon } from "../../../design-system/components/SheetSuccessIcon";
 import { Spinner } from "../../../design-system/components/Spinner";
-import { ClientPicker } from "./shared";
+import { ClientPicker } from "../../../shared/components/ClientPicker";
+import { Card } from "../../../design-system/components/Card";
+import { EmptyState } from "../../../design-system/components/EmptyState";
+import { SectionHeader } from "../../../design-system/components/SectionHeader";
+import { Avatar } from "../../../design-system/components/Avatar";
+import { listRowClass } from "../../../design-system/components/ListRow";
+import { timeLabel, pad } from "../../../shared/classes/classTime";
 import { PlanPill } from "../../../shared/components/PlanPill";
 import { ErrorBanner } from "../../../design-system/components/ErrorBanner";
 import { planSummary } from "../../../shared/domain/deskStatus";
@@ -24,30 +30,72 @@ import { dateLabel } from "../../../shared/format";
 import { useNow } from "../../../shared/hooks/useNow";
 import "./CheckIn.css";
 
+const clockOf = (iso: string) => {
+  const d = new Date(iso);
+  return timeLabel(`${pad(d.getHours())}:${pad(d.getMinutes())}`);
+};
+
 // Clients normally check themselves in by scanning the desk's QR code in the
-// client app; this is the desk's manual fallback.
+// client app; this is the desk's manual fallback: find them, then confirm.
+// On its own page, under the search, it lists who has checked in so far today.
 export function CheckIn({ embedded = false, onDropIn, onCreateClient }: { embedded?: boolean; onDropIn?: (c: ClientWithPackage) => void; onCreateClient?: () => void } = {}) {
-  useSetHeader(embedded ? null : { kicker: "FRONT DESK", title: "Check-In" }, []);
+  useSetHeader(embedded ? null : { kicker: "FRONT DESK", title: "Check-in" }, []);
   const newClient = useNewClient();
   // Reached on its own, a check-in that needs a drop-in opens it right here.
   const [dropInFor, setDropInFor] = useState<{ id: string; name: string } | null>(null);
+  const [dropInOpen, setDropInOpen] = useState(false);
+  const [walkIn, setWalkIn] = useState(false);
   const { data } = useDeskClients();
-  const { bundleTypes } = useFrontDeskCatalog();
+  const { data: summary } = useFrontDeskSummary();
   const [picked, setPicked] = useState<ClientWithPackage | null>(null);
 
   if (!data) return <Spinner />;
 
+  const checkIns = (summary?.recent ?? []).filter((r) => r.kind === "check_in");
+  const closeDropIn = () => {
+    setDropInOpen(false);
+    setDropInFor(null);
+    setWalkIn(false);
+  };
+
   return (
     <div>
-      <ClientPicker clients={data.clients} bundleTypes={bundleTypes} onPick={setPicked} onCreate={onCreateClient ?? newClient.open} />
+      <ClientPicker
+        clients={data.clients}
+        onPick={setPicked}
+        onCreate={onCreateClient ?? newClient.open}
+        onWalkIn={() => {
+          setWalkIn(true);
+          setDropInOpen(true);
+        }}
+        listWhenEmpty={embedded}
+      />
+      {!embedded && (
+        <section className="bq-mt-6">
+          <SectionHeader count={summary?.todayCheckIns}>Today's check-ins so far</SectionHeader>
+          <Card className="bq-overflow-hidden" pad="none">
+            {checkIns.map((r, i) => (
+              <div key={r.id} className={listRowClass(i < checkIns.length - 1, "compact")}>
+                <Avatar name={r.name} size={36} />
+                <div className="bq-grow">
+                  <div className="bq-check-in-checked-name">{r.name}</div>
+                  <div className="bq-check-in-checked-what">{r.detail}</div>
+                </div>
+                <span className="bq-check-in-checked-time">{clockOf(r.at)}</span>
+              </div>
+            ))}
+            {checkIns.length === 0 && <EmptyState bare icon="check" title="No one has checked in yet" body="Check-ins appear here as they happen." action={{ label: "Walk-in", onClick: () => { setWalkIn(true); setDropInOpen(true); } }} />}
+          </Card>
+        </section>
+      )}
       <ConfirmCheckInSheet
         client={picked}
         onClose={() => setPicked(null)}
-        onDropIn={(c) => (onDropIn ? onDropIn(c) : setDropInFor({ id: c.id, name: c.name }))}
+        onDropIn={(c) => (onDropIn ? onDropIn(c) : (setDropInFor({ id: c.id, name: c.name }), setWalkIn(false), setDropInOpen(true)))}
       />
-      <Sheet open={!!dropInFor} onClose={() => setDropInFor(null)}>
+      <Sheet open={dropInOpen || !!dropInFor} onClose={closeDropIn}>
         <SheetHeading title="Drop-In" />
-        <DropIn embedded initialClient={dropInFor} />
+        <DropIn embedded initialClient={dropInFor} initialMode={walkIn ? "walkin" : "class"} />
       </Sheet>
       {newClient.modal}
     </div>

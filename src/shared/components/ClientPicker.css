@@ -1,0 +1,41 @@
+/* Styles for ClientPicker.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-client-picker-row {
+  width: 100%;
+  min-height: var(--size-touch);
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-text-primary-default);
+}
+
+.bq-client-picker-pinned-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-fill-accent-default);
+  color: var(--color-bg-fill-primary-active);
+}
+
+.bq-client-picker-pinned-label {
+  font: 700 var(--text-callout-size) var(--font-family-body);
+  color: var(--color-bg-fill-primary-active);
+}
+
+.bq-client-picker-name {
+  display: block;
+  font: 700 var(--text-callout-size) var(--font-family-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bq-client-picker-phone {
+  display: block;
+  font: 400 var(--text-footnote-size) var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary-default);
+}

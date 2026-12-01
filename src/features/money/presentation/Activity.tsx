@@ -1,6 +1,7 @@
 import { EmptyState } from "../../../design-system/components/EmptyState";
 import { useSticky } from "../../../design-system/hooks/useSticky";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { asActivityShow } from "../../../shared/domain/activityFilter";
 import { useAuth } from "../../../shared/session/auth";
 import { useSetHeader } from "../../../shared/screen/header";
 import { egp } from "../../../shared/format";
@@ -17,6 +18,7 @@ import "./Activity.css";
 export function Activity() {
   const { profile, orgMode } = useAuth();
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
   const solo = profile?.role === "dept_head" && orgMode === "solo";
   useSetHeader({ kicker: profile?.role === "front_desk" ? "FRONT DESK" : solo ? "SESSIONS" : "HISTORY", title: "Activity" }, [profile?.role, solo]);
   // The desk and a solo owner come from their home screen; a team owner from History.
@@ -28,7 +30,7 @@ export function Activity() {
   return (
     <div>
       {isMobile && <div className="bq-money-activity-heading">Activity</div>}
-      <ActivityPanel />
+      <ActivityPanel show={asActivityShow(params.get("show"))} onClearShow={() => setParams({}, { replace: true })} />
     </div>
   );
 }

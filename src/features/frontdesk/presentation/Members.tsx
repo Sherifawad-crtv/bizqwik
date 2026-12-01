@@ -1,3 +1,4 @@
+import { Avatar } from "../../../design-system/components/Avatar";
 import { cx } from "../../../design-system/cx";
 import { EmptyState } from "../../../design-system/components/EmptyState";
 import { useEffect, useMemo, useState } from "react";
@@ -14,7 +15,7 @@ import { Sheet } from "../../../design-system/components/Sheet";
 import { Spinner } from "../../../design-system/components/Spinner";
 import { Icon } from "../../../design-system/components/Icon";
 import { useSticky } from "../../../design-system/hooks/useSticky";
-import { SearchField } from "./shared";
+import { SearchField } from "../../../design-system/components/SearchField";
 import { SheetHeading } from "../../../design-system/components/SheetHeading";
 import { PlanPill } from "../../../shared/components/PlanPill";
 import { Card } from "../../../design-system/components/Card";
@@ -40,7 +41,14 @@ export function Members() {
   const { profile, orgMode } = useAuth();
 
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useSticky<"all" | "active" | "soon" | "expired" | "none">("memberFilter", "all", { valid: (v) => ["all", "active", "soon", "expired", "none"].includes(v) });
+  const [stickyFilter, setStickyFilter] = useSticky<"all" | "active" | "soon" | "expired" | "none">("memberFilter", "all", { valid: (v) => ["all", "active", "soon", "expired", "none"].includes(v) });
+  // The desk home's "needs attention" rows land here already narrowed (?filter=soon).
+  const urlFilter = (["active", "soon", "expired", "none"] as const).find((f) => f === params.get("filter")) ?? null;
+  const filter = urlFilter ?? stickyFilter;
+  const setFilter = (f: typeof stickyFilter) => {
+    setStickyFilter(f);
+    if (urlFilter) setParams({}, { replace: true });
+  };
   const [creating, setCreating] = useState(false);
   const [checkInFor, setCheckInFor] = useState<ClientWithPackage | null>(null);
   const [dropInFor, setDropInFor] = useState<{ id: string; name: string } | null>(null);
@@ -74,9 +82,9 @@ export function Members() {
   const countOf = (f: (typeof FILTERS)[number]) => (f === "all" ? clients.length : f === "soon" ? clients.filter((c) => endingSoon(c) !== null).length : clients.filter((c) => planSummary(c, bundleTypes).tone === f).length);
   const empty =
     clients.length === 0 ? (
-      <EmptyState bare icon="clients" title="No clients yet" body="Register your first client with + New client. You'll sell them a plan or PT package in the same step, and they get an app invite." />
+      <EmptyState bare icon="clients" title="No clients yet" body="Register your first client with + New client. You'll sell them a plan or PT package in the same step, and they get an app invite." action={{ label: "+ New client", onClick: () => setCreating(true) }} />
     ) : (
-      <EmptyState bare icon="search" title="No one matches that search" body="Check the spelling, or search by phone number instead." />
+      <EmptyState bare icon="search" title="No one matches that search" body="Check the spelling, or search by phone number instead." action={{ label: "+ New client", onClick: () => setCreating(true) }} />
     );
 
   const sheets = (
@@ -134,22 +142,13 @@ export function Members() {
     <div>
       <LocationSwitcher />
       <SearchField value={query} onChange={setQuery} />
-      <div className="bq-frontdesk-members-filters">
-        {(["all", "active", "soon", "expired", "none"] as const).map((f) => {
-          const n = f === "all" ? clients.length : f === "soon" ? clients.filter((c) => endingSoon(c) !== null).length : clients.filter((c) => planSummary(c, bundleTypes).tone === f).length;
-          const on = filter === f;
-          return (
-            <button
-              key={f}
-              className="bq-scale"
-              onClick={() => setFilter(f)}
-              style={{ flex: "none", height: "var(--size-control-sm)", padding: "0 14px", borderRadius: "var(--radius-full)", border: on ? 0 : "1px solid var(--color-border-primary-default)", background: on ? "var(--color-bg-fill-primary-default)" : "var(--color-bg-surface-primary-default)", color: on ? "var(--color-bg-surface-primary-default)" : "var(--color-text-primary-default)", font: "700 var(--text-footnote-size) var(--font-family-body)", cursor: "pointer" }}
-            >
-              {{ all: "All", active: "Active", soon: "Ending soon", expired: "Expired", none: "No plan" }[f]} · {n}
-            </button>
-          );
-        })}
-      </div>
+      <div className="bq-frontdesk-members-filters"><ChipGroup>
+        {FILTERS.map((f) => (
+          <Chip key={f} size="sm" on={filter === f} onClick={() => setFilter(f)}>
+            {FILTER_LABEL[f]} · {countOf(f)}
+          </Chip>
+        ))}
+      </ChipGroup></div>
 
       <div className="bq-mt-4">
         <SectionHeader
@@ -174,6 +173,7 @@ export function Members() {
               onClick={() => setSelectedId(c.id)}
               className={cx(`bq-plain bq-listrow bq-listrow--compact ${!(i === shown.length - 1) ? "bq-listrow--divider" : ""}`, "bq-frontdesk-members-client-row")}
             >
+              <Avatar name={c.name} size={40} />
               <div className="bq-grow">
                 <div className="bq-frontdesk-members-client-name">{c.name}</div>
                 <div className="bq-frontdesk-members-client-meta">

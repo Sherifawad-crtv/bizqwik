@@ -1,0 +1,22 @@
+/* Styles for SearchField.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--color-bg-surface-secondary-default);
+  border: var(--border-outline);
+  border-radius: var(--radius-item);
+  padding: 0 var(--space-4);
+  height: 52px;
+}
+
+.bq-search-field-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font: 600 var(--text-callout-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+}

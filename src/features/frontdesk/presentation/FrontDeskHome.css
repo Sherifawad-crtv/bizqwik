@@ -1,18 +1,48 @@
 /* Styles for FrontDeskHome.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
+.bq-frontdesk-front-desk-home-page {
+  max-width: var(--size-dashboard);
+}
+
+/* A phone stacks the blocks; a desktop puts them in two columns (below). */
+.bq-frontdesk-front-desk-home-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.bq-frontdesk-front-desk-home-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: var(--space-8);
+  align-items: start;
+}
+
+.bq-frontdesk-front-desk-home-left,
+.bq-frontdesk-front-desk-home-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+/* Walk-in and New client: quiet links under the search. */
+.bq-frontdesk-front-desk-home-links {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* Search results */
 .bq-frontdesk-front-desk-home-result {
-  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  gap: var(--space-3);
 }
 
 .bq-frontdesk-front-desk-home-result-open {
-  min-width: 0;
   flex: 1;
-  display: block;
-  border: 0;
-  background: none;
-  padding: var(--space-1) 0;
-  cursor: pointer;
+  min-width: 0;
   text-align: left;
+  cursor: pointer;
   color: var(--color-text-primary-default);
 }
 
@@ -25,11 +55,12 @@
 }
 
 .bq-frontdesk-front-desk-home-result-plan {
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
-  color: var(--color-text-tertiary-default);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
   min-width: 0;
 }
 
@@ -37,130 +68,92 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1-5);
+  flex: none;
   color: var(--color-text-status-paid-default);
   font: 800 var(--text-subheadline-size) var(--font-family-body);
-  flex: none;
-}
-
-.bq-frontdesk-front-desk-home-result-check-in {
-  flex: none;
-  height: 42px;
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: var(--radius-full);
-  background: var(--color-bg-fill-primary-default);
-  color: var(--color-text-on-fill-default);
-  font: 700 var(--text-subheadline-size) var(--font-family-body);
-  cursor: pointer;
-}
-
-.bq-frontdesk-front-desk-home-result-options {
-  flex: none;
-  height: 42px;
-  padding: 0 var(--space-4);
-  border: var(--border-outline);
-  border-radius: var(--radius-full);
-  background: var(--color-bg-surface-primary-default);
-  color: var(--color-text-primary-default);
-  font: 700 var(--text-subheadline-size) var(--font-family-body);
-  cursor: pointer;
 }
 
 .bq-frontdesk-front-desk-home-result-note {
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  padding: 0 var(--space-4) var(--space-2);
+  font: 600 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-status-paid-default);
-  margin-top: var(--space-1);
 }
 
-.bq-frontdesk-front-desk-home-result-error {
-  font: 600 var(--text-caption-1-size)/1.5 var(--font-family-body);
-  color: var(--color-text-status-danger-default);
-  background: var(--color-bg-fill-status-danger-default);
-  border-radius: var(--radius-item);
-  padding: var(--space-2) var(--space-2);
-  margin-top: var(--space-1-5);
-}
-
-.bq-frontdesk-front-desk-home-check-in-cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Today's numbers: three tiles, each a link to the activity it counts. */
+.bq-frontdesk-front-desk-home-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
-  width: 100%;
-  height: 64px;
-  margin-top: var(--space-4);
-  border: 0;
-  border-radius: var(--radius-card);
-  background: var(--color-bg-fill-primary-default);
-  color: var(--color-bg-surface-primary-default);
-  font: 800 var(--text-title-3-size) var(--font-family-body);
-  cursor: pointer;
-  box-shadow: var(--shadow-cta);
 }
 
+.bq-frontdesk-front-desk-home-kpi {
+  display: flex;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bq-frontdesk-front-desk-home-kpi > * {
+  flex: 1;
+}
+
+/* The three jobs besides checking in: equal, tonal (a tint, no outline). */
 .bq-frontdesk-front-desk-home-actions {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
-  margin-top: var(--space-2);
 }
 
 .bq-frontdesk-front-desk-home-action {
-  min-height: 76px;
-  color: var(--color-text-primary-default);
-  display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   gap: var(--space-1-5);
-  padding: var(--space-2);
-  cursor: pointer;
+  height: auto;
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius-item);
   font: 700 var(--text-footnote-size)/1.2 var(--font-family-body);
   text-align: center;
 }
 
-.bq-frontdesk-front-desk-home-today {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-4);
-}
-
-.bq-frontdesk-front-desk-home-today-stat {
-  font: 600 var(--text-footnote-size) var(--font-family-body);
-  color: var(--color-text-secondary-default);
-  background: var(--color-bg-surface-secondary-default);
-  border-radius: var(--radius-full);
-  padding: var(--space-1-5) var(--space-3);
-}
-
-.bq-frontdesk-front-desk-home-today-stat-value {
-  color: var(--color-text-primary-default);
-  font: 800 var(--text-subheadline-size) var(--font-family-mono);
-}
-
-.bq-frontdesk-front-desk-home-next-day-label {
-  padding: var(--space-3) var(--space-4) 0;
-  font: 600 var(--text-footnote-size) var(--font-family-body);
-  color: var(--color-text-secondary-default);
-}
-
-.bq-frontdesk-front-desk-home-next-class-row {
+/* Needs attention */
+.bq-frontdesk-front-desk-home-attention-row {
   width: 100%;
-  min-height: 60px;
-  background: none;
-  cursor: pointer;
   text-align: left;
+  cursor: pointer;
+  color: var(--color-text-primary-default);
+  font: 600 var(--text-subheadline-size) var(--font-family-body);
 }
 
-.bq-frontdesk-front-desk-home-next-class-time {
+.bq-frontdesk-front-desk-home-attention-icon {
+  display: flex;
+  flex: none;
+  color: var(--color-text-status-logging-default);
+}
+
+.bq-frontdesk-front-desk-home-attention-count {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Today's classes */
+.bq-frontdesk-front-desk-home-class-row {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: var(--color-text-primary-default);
+}
+
+.bq-frontdesk-front-desk-home-class-row[data-state="done"] {
+  opacity: 0.6;
+}
+
+.bq-frontdesk-front-desk-home-class-time {
   width: 84px;
   flex: none;
   white-space: nowrap;
-  font: 700 var(--text-subheadline-size) var(--font-family-mono);
+  font: 700 var(--text-subheadline-size) var(--font-family-body);
 }
 
-.bq-frontdesk-front-desk-home-next-class-title {
+.bq-frontdesk-front-desk-home-class-title {
   display: block;
   font: 700 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
@@ -168,29 +161,13 @@
   white-space: nowrap;
 }
 
-.bq-frontdesk-front-desk-home-next-class-booked {
+.bq-frontdesk-front-desk-home-class-booked {
   display: block;
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
-  color: var(--color-text-tertiary-default);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
 }
 
-.bq-frontdesk-front-desk-home-recent-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-4);
-}
-
-.bq-frontdesk-front-desk-home-recent-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
+/* Recent activity: who, then what, then when. */
 .bq-frontdesk-front-desk-home-recent-name {
   font: 700 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
@@ -198,104 +175,23 @@
   white-space: nowrap;
 }
 
+.bq-frontdesk-front-desk-home-recent-what {
+  font: 400 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .bq-frontdesk-front-desk-home-recent-time {
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  flex: none;
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   white-space: nowrap;
 }
 
-/* ── Desktop: a dashboard. The main column (search, actions, today's numbers)
-   sits beside a side column (what's next, what just happened). On a phone the
-   wrappers are transparent and everything stacks exactly as before. ── */
-.bq-frontdesk-front-desk-home-page {
-  max-width: var(--size-page);
-}
-
-.bq-frontdesk-front-desk-home-layout,
-.bq-frontdesk-front-desk-home-main,
-.bq-frontdesk-front-desk-home-aside,
-.bq-frontdesk-front-desk-home-quick {
-  display: contents;
-}
-
-@media (min-width: 1024px) {
-  .bq-frontdesk-front-desk-home-layout {
-    display: block;
-  }
-
-  .bq-frontdesk-front-desk-home-main,
-  .bq-frontdesk-front-desk-home-aside {
-    display: block;
-    min-width: 0;
-  }
-
-  /* Check-in is the big tile; the other three stack beside it. */
-  .bq-frontdesk-front-desk-home-quick {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    grid-template-rows: repeat(3, var(--size-control-lg));
-    gap: var(--space-2);
-    margin-top: var(--space-4);
-  }
-
-  .bq-frontdesk-front-desk-home-check-in-cta {
-    grid-row: 1 / span 3;
-    height: auto;
-    margin-top: 0;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .bq-frontdesk-front-desk-home-actions {
-    grid-row: 1 / span 3;
-    grid-template-columns: 1fr;
-    grid-template-rows: subgrid;
-    margin-top: 0;
-  }
-
-  .bq-frontdesk-front-desk-home-action {
-    min-height: 0;
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: var(--space-3);
-    padding: 0 var(--space-5);
-    font-size: var(--text-subheadline-size);
-  }
-
-  /* Today's numbers become tiles. */
-  .bq-frontdesk-front-desk-home-today {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-3);
-    margin-top: var(--space-6);
-  }
-
-  .bq-frontdesk-front-desk-home-today-stat {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: var(--space-1);
-    border-radius: var(--radius-item);
-    background: var(--color-bg-surface-primary-default);
-    padding: var(--space-4) var(--space-5);
-    font-size: var(--text-subheadline-size);
-  }
-
-  .bq-frontdesk-front-desk-home-today-stat-value {
-    font: 800 var(--text-stat-md-size) var(--font-family-body);
-    letter-spacing: -0.01em;
-  }
-
-  .bq-frontdesk-front-desk-home-aside > :first-child {
-    margin-top: 0;
-  }
-}
-
-/* Wide enough for two columns: the side column sits beside the main one. */
-@media (min-width: 1280px) {
-  .bq-frontdesk-front-desk-home-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--size-aside);
-    column-gap: var(--space-8);
-    align-items: start;
-  }
+/* The desktop rail is narrow: its numbers stack one per row. */
+.bq-frontdesk-front-desk-home-rail .bq-frontdesk-front-desk-home-kpis {
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
 }

@@ -12,26 +12,6 @@
   padding: var(--space-1-5) 0 var(--space-1-5) var(--space-2);
 }
 
-.bq-frontdesk-shared-search-field-label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  background: var(--color-bg-surface-secondary-default);
-  border: var(--border-outline);
-  border-radius: var(--radius-item);
-  padding: 0 var(--space-4);
-  height: 52px;
-}
-
-.bq-frontdesk-shared-search-field-input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: none;
-  outline: none;
-  font: 600 var(--text-callout-size) var(--font-family-body);
-  color: var(--color-text-primary-default);
-}
 
 .bq-frontdesk-shared-client-picker-row {
   width: 100%;
@@ -41,17 +21,3 @@
   text-align: left;
 }
 
-.bq-frontdesk-shared-client-picker-title {
-  font: 700 var(--text-callout-size) var(--font-family-body);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.bq-frontdesk-shared-client-picker-meta {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
-  color: var(--color-text-tertiary-default);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}

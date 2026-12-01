@@ -12,11 +12,10 @@ import { useSheetSaved } from "../../../design-system/components/useSheetSaved";
 import { Segmented } from "../../../design-system/components/Segmented";
 import { ConfirmSheet } from "../../../design-system/components/ConfirmSheet";
 import { TextField, SelectField } from "../../../design-system/components/FormField";
-import { PaymentSelect } from "./PaymentSelect";
-import { ClientPicker } from "./shared";
+import { PaymentCards } from "./PaymentCards";
+import { ClientPicker } from "../../../shared/components/ClientPicker";
 import { ErrorBanner } from "../../../design-system/components/ErrorBanner";
 import { useNewClient } from "./NewClientModal";
-import { useFrontDeskCatalog } from "./hooks/useMembers";
 import type { PayMethod } from "../../../shared/types";
 import { useNow } from "../../../shared/hooks/useNow";
 import "./DropIn.css";
@@ -30,12 +29,12 @@ type Mode = DropInMode;
  * so the visit lands in their history and they can sign up to the app. A
  * member who still has a group plan running gets the same "are you sure?"
  * check as the member app before being charged. */
-export function DropIn({ embedded = false, initialClient = null }: { embedded?: boolean; initialClient?: { id: string; name: string } | null } = {}) {
+export function DropIn({ embedded = false, initialClient = null, initialMode = "class" }: { embedded?: boolean; initialClient?: { id: string; name: string } | null; initialMode?: DropInMode } = {}) {
   useSetHeader(embedded ? null : { kicker: "FRONT DESK", title: "Drop-In" }, []);
   const [params, setParams] = useSearchParams();
   // In a modal the linked client is plain state; as a page it lives in the URL.
   const [localClient, setLocalClient] = useState<{ id: string; name: string } | null>(initialClient);
-  const [mode, setMode] = useState<Mode>("class");
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [category, setCategory] = useState("");
   const [price, setPrice] = useState("");
   const [classId, setClassId] = useState("");
@@ -185,7 +184,8 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
           </>
         )}
 
-        <PaymentSelect value={effectivePay} onChange={setPayMethod} wallet={!!client} />
+        <PaymentCards size="compact" label="PAYMENT" value={effectivePay} onChange={setPayMethod} wallet={!!client} />
+        {amount !== null && <div className="bq-frontdesk-drop-in-hint">{fmt(amount)} EGP, recorded as a {tender.toLowerCase()} sale{client ? ` for ${client.name}` : ""}.</div>}
       </div>
 
       {error && <ErrorBanner text={error} />}
@@ -199,6 +199,13 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
         onPick={(c) => {
           setClient({ id: c.id, name: c.name });
           setAdding(false);
+          setPickerOpen(false);
+        }}
+        onWalkIn={() => {
+          // A walk-in with no record yet: their details are entered right here.
+          setMode("walkin");
+          setClient(null);
+          setAdding(true);
           setPickerOpen(false);
         }}
       />
@@ -216,15 +223,14 @@ export function DropIn({ embedded = false, initialClient = null }: { embedded?: 
   );
 }
 
-function PickClientSheet({ open, onClose, onPick }: { open: boolean; onClose: () => void; onPick: (c: ClientWithPackage) => void }) {
+function PickClientSheet({ open, onClose, onPick, onWalkIn }: { open: boolean; onClose: () => void; onPick: (c: ClientWithPackage) => void; onWalkIn: () => void }) {
   const newClient = useNewClient();
   const { data } = usePickableClients(open);
-  const { bundleTypes } = useFrontDeskCatalog();
   return (
     <Sheet open={open} onClose={onClose}>
       <div className="bq-label">DROP-IN</div>
       <div className="bq-title">Link a member</div>
-      <ClientPicker clients={data?.clients ?? []} bundleTypes={bundleTypes} onPick={onPick} onCreate={newClient.open} />
+      <ClientPicker clients={data?.clients ?? []} onPick={onPick} onCreate={newClient.open} onWalkIn={onWalkIn} />
       <Button className="bq-mt-2" variant="quiet" fullWidth onClick={onClose}>
         Cancel
       </Button>

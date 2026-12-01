@@ -1,14 +1,72 @@
 /* Styles for PaymentCards.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
+.bq-payment-cards-label {
+  margin-bottom: var(--space-2);
+  font: 600 var(--text-caption-1-size) var(--font-family-mono);
+  letter-spacing: .08em;
+  color: var(--color-text-secondary-default);
+}
+
+.bq-payment-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.bq-payment-cards[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bq-payment-cards[data-count="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.bq-payment-cards-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 130px;
+  padding: var(--space-3);
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border-primary-default);
+  background: var(--color-bg-surface-primary-default);
+  color: var(--color-text-primary-default);
+}
+
+.bq-payment-cards-tile[aria-checked="true"] {
+  border: 2px solid var(--color-bg-fill-primary-default);
+  background: var(--color-bg-fill-accent-default);
+  color: var(--color-bg-fill-primary-active);
+}
+
+/* Inside a sheet, next to the amount: shorter tiles, just the icon and the name. */
+.bq-payment-cards--compact .bq-payment-cards-tile {
+  min-height: 0;
+  gap: var(--space-1-5);
+  padding: var(--space-3) var(--space-2);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: var(--radius-item);
+}
+
 .bq-payment-cards-title {
   display: block;
   font: 800 var(--text-title-3-size) var(--font-family-body);
   letter-spacing: -.01em;
 }
 
+.bq-payment-cards--compact .bq-payment-cards-title {
+  font: 700 var(--text-footnote-size) var(--font-family-body);
+  letter-spacing: 0;
+}
+
 .bq-payment-cards-meta {
   display: block;
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-0-5);
 }
