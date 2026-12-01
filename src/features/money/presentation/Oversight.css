@@ -46,22 +46,6 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-money-oversight-revenue-card {
-  padding: var(--space-5) var(--space-5) var(--space-4);
-  margin-bottom: var(--space-2);
-}
-
-.bq-money-oversight-revenue-value {
-  margin: var(--space-2) 0 0;
-  overflow-wrap: anywhere;
-}
-
-.bq-money-oversight-revenue-compare {
-  font: 400 var(--text-caption-1-size)/1.4 var(--font-family-body);
-  color: var(--color-text-tertiary-default);
-  margin-top: var(--space-2);
-}
-
 .bq-money-oversight-coach-headers {
   display: grid;
   grid-template-columns: 1fr 90px 90px;

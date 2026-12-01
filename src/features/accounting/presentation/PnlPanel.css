@@ -22,24 +22,6 @@
   color: var(--color-text-status-logging-default);
 }
 
-.bq-accounting-pnl-panel-revenue-card {
-  padding: var(--space-5) var(--space-5) var(--space-4);
-  margin-bottom: var(--space-2);
-}
-
-.bq-accounting-pnl-panel-revenue-value {
-  font: 800 var(--text-stat-hero-size)/1 var(--font-family-body);
-  letter-spacing: -.03em;
-  margin: var(--space-2) 0 0;
-  overflow-wrap: anywhere;
-}
-
-.bq-accounting-pnl-panel-refunds-line {
-  font: 400 var(--text-caption-1-size)/1.4 var(--font-family-body);
-  color: var(--color-text-tertiary-default);
-  margin-top: var(--space-2);
-}
-
 .bq-accounting-pnl-panel-kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(150px,1fr));

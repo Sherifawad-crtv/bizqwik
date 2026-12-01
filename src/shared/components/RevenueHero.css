@@ -1,0 +1,41 @@
+/* Styles for RevenueHero.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+.bq-revenue-hero {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.bq-revenue-hero-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bq-revenue-hero-delta {
+  margin-left: auto;
+}
+
+.bq-revenue-hero-value {
+  margin: var(--space-2) 0 0;
+  overflow-wrap: anywhere;
+  font: 800 var(--text-stat-hero-size)/1.05 var(--font-family-body);
+  letter-spacing: -.03em;
+}
+
+.bq-revenue-hero-definition {
+  margin-top: var(--space-1-5);
+  font: 600 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+.bq-revenue-hero-detail {
+  margin-top: var(--space-1);
+  font: 400 var(--text-caption-1-size)/1.4 var(--font-family-body);
+  color: var(--color-text-tertiary-default);
+}
+
+.bq-revenue-hero-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}

@@ -1,22 +1,8 @@
 /* Styles for Money.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-money-revenue-card {
-  padding: var(--space-6) var(--space-6) var(--space-5);
-}
-
-.bq-money-revenue-value {
-  font: 800 var(--text-stat-hero-size)/1.05 var(--font-family-body);
-  letter-spacing: -.03em;
-  margin-top: var(--space-1-5);
-}
-
-.bq-money-revenue-meta {
-  font: 400 var(--text-footnote-size) var(--font-family-body);
-  color: var(--color-text-secondary-default);
-  margin-top: var(--space-1-5);
-}
-
 .bq-money-method-chip {
+  color: var(--color-text-secondary-default);
+  background: var(--color-bg-surface-secondary-default);
   font: 700 var(--text-caption-1-size) var(--font-family-mono);
   border-radius: var(--radius-full);
   padding: var(--space-1-5) var(--space-3);
@@ -100,4 +86,9 @@
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
   margin: var(--space-4) 0 0;
+}
+
+.bq-money-method-chip[data-primary] {
+  color: var(--color-bg-fill-primary-active);
+  background: var(--color-bg-fill-accent-default);
 }

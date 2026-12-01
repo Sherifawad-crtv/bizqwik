@@ -265,6 +265,7 @@ Cards don't have shadows.
 |---|---|---|
 | A big money figure that changes | `Num` (inside a `bq-stat-*`) | glides to new values |
 | The main figure + stats of a screen | `MoneyHero` | |
+| The big revenue number (same on Overview, Money and the P&L) | `RevenueHero` (`value`, `delta`, `definition`, `detail`, chips as children) | `definition` says what the figure is: `revenueDefinition(net)` → "Net of refunds" / "Gross, before refunds"; revenue is net of refunds everywhere (`netOfRefunds`) |
 | A KPI tile (icon · label · number · change) | `KpiTile` + `Delta` (just the change: put the period it is measured against in the tile `sub`, never inside the pill) | with under 2 full months of history show `FirstMonth` instead of a Delta (`hasHistoryForChange`); show no Delta while the period has nothing yet (a month just started) |
 | A bar chart | `BarChart`; money over months: `RevenueChart` (shared, below) | |
 | A small square label | `Tag` (`tone`) | Kids, location, OFF SALE |

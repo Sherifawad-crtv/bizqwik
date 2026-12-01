@@ -16,6 +16,8 @@ import { Num } from "../../../design-system/components/Num";
 import { rangeCoverage } from "../domain/money";
 import { useRevenueOverview } from "./hooks/useMoney";
 import { NeedsYou } from "./NeedsYou";
+import { RevenueHero } from "../../../shared/components/RevenueHero";
+import { revenueDefinition } from "../../../shared/domain/refunds";
 import "./Oversight.css";
 
 type Range = "1" | "3" | "6" | "12";
@@ -94,23 +96,19 @@ export function Oversight() {
           {founder ? (
             // The founder's overview: four equal tiles, no big revenue card.
             <div className="bq-money-oversight-kpis">
-              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub={report.totals.profit > 0 ? versus : undefined} delta={change(report.totals.profit, compare?.profit, "good")} />
-              <KpiTile label="REVENUE" icon="wallet" value={<Num value={report.totals.revenue} />} sub={report.totals.revenue > 0 ? versus : undefined} delta={change(report.totals.revenue, compare?.revenue, "good")} />
+              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub={["After coach payouts", report.totals.profit > 0 ? versus : undefined].filter(Boolean).join(" · ")} delta={change(report.totals.profit, compare?.profit, "good")} />
+              <KpiTile label="REVENUE" icon="wallet" value={<Num value={report.totals.revenue} />} sub={[revenueDefinition(data.net), report.totals.revenue > 0 ? versus : undefined].filter(Boolean).join(" · ")} delta={change(report.totals.revenue, compare?.revenue, "good")} />
               <KpiTile label="ACTIVE SUBSCRIBERS" icon="coaches" value={<Num value={subs?.total ?? 0} />} />
               <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} sub={report.totals.payouts > 0 ? versus : undefined} delta={change(report.totals.payouts, compare?.payouts, "neutral")} />
             </div>
           ) : (
             <>
-            <div className="bq-card bq-money-oversight-revenue-card">
-              <div className="bq-flex bq-items-center bq-gap-2">
-                <span className="bq-label">REVENUE · EGP</span>
-                <span className="bq-ml-auto">{change(report.totals.revenue, compare?.revenue, "good")}</span>
-              </div>
-              <div className="tabular bq-stat-xl bq-money-oversight-revenue-value">{fmt(report.totals.revenue)}</div>
-              <div className="bq-money-oversight-revenue-compare">
-                {compare && compare.revenue > 0 ? `vs ${fmt(compare.revenue)} ${prevLabel}` : "New money in from cash and card sales"}
-              </div>
-            </div>
+            <RevenueHero
+              value={report.totals.revenue}
+              delta={change(report.totals.revenue, compare?.revenue, "good")}
+              definition={revenueDefinition(data.net)}
+              detail={compare && compare.revenue > 0 ? `vs ${fmt(compare.revenue)} ${prevLabel}` : undefined}
+            />
 
             <div className="bq-money-oversight-kpis">
               <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub="Revenue − coach payouts" delta={change(report.totals.profit, compare?.profit, "good")} />

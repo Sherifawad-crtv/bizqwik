@@ -11,6 +11,8 @@ import { BarChart } from "../../../design-system/components/BarChart";
 import { ShareBars } from "../../../shared/components/MoneyCharts";
 import { Num } from "../../../design-system/components/Num";
 import { hasHistoryForChange } from "../../../shared/domain/historyForChange";
+import { RevenueHero } from "../../../shared/components/RevenueHero";
+import { revenueDefinition } from "../../../shared/domain/refunds";
 import { hasNoActivity, isEmptyReport, previousMonth, profitMargin, stillOwed } from "../domain/accounting";
 import "./PnlPanel.css";
 
@@ -66,16 +68,12 @@ export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { re
         </div>
       )}
 
-      <div className="bq-card bq-accounting-pnl-panel-revenue-card">
-        <div className="bq-flex bq-items-center bq-gap-2">
-          <span className="bq-label">REVENUE · EGP</span>
-          <span className="bq-ml-auto">{prev ? (current.netRevenue > 0 ? <Delta pct={pctChange(current.netRevenue, prev.netRevenue)} tone="good" /> : null) : first}</span>
-        </div>
-        <div className="tabular bq-accounting-pnl-panel-revenue-value">{fmt(current.netRevenue)}</div>
-        <div className="bq-accounting-pnl-panel-refunds-line">
-          {current.refunds > 0 ? `${fmt(current.grossRevenue)} gross − ${fmt(current.refunds)} refunded` : "No refunds this month"}
-        </div>
-      </div>
+      <RevenueHero
+        value={current.netRevenue}
+        delta={prev ? (current.netRevenue > 0 ? <Delta pct={pctChange(current.netRevenue, prev.netRevenue)} tone="good" /> : null) : first}
+        definition={revenueDefinition(true)}
+        detail={current.refunds > 0 ? `${fmt(current.grossRevenue)} gross − ${fmt(current.refunds)} refunded` : "No refunds this month"}
+      />
 
       <div className="bq-accounting-pnl-panel-kpis">
         <KpiTile label="EXPENSES" icon="topay" value={<Num value={current.totalExpenses} />} sub={`${fmt(current.coachPayouts)} coach payouts`} delta={prev ? (current.totalExpenses > 0 ? <Delta pct={pctChange(current.totalExpenses, prev.totalExpenses)} tone="neutral" /> : null) : first} />

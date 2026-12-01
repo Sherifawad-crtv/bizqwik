@@ -2,6 +2,8 @@ import { cx } from "../../../design-system/cx";
 import { useSetHeader } from "../../../shared/screen/header";
 import { useSticky } from "../../../design-system/hooks/useSticky";
 import { fmt, formatDateTime } from "../../../shared/format";
+import { RevenueHero } from "../../../shared/components/RevenueHero";
+import { revenueDefinition } from "../../../shared/domain/refunds";
 import { Segmented } from "../../../design-system/components/Segmented";
 import { Spinner } from "../../../design-system/components/Spinner";
 import { EmptyState } from "../../../design-system/components/EmptyState";
@@ -50,24 +52,22 @@ export function Money() {
         <Spinner />
       ) : (
         <>
-          <Card className="bq-money-revenue-card" pad="none">
-            <div className="bq-label">REVENUE · EGP</div>
-            <div className="bq-money-revenue-value">{fmt(here ? data.pay.total : data.rev.totals.revenue)}</div>
-            <div className="bq-money-revenue-meta">
-              {here
+          <RevenueHero
+            value={here ? data.pay.total : data.rev.totals.revenue}
+            // One location's figure comes from that location's payments, which carry no refunds: say so.
+            definition={here ? "Sales at this location, before refunds" : revenueDefinition(data.net)}
+            detail={
+              here
                 ? `${paymentCount(data.pay)} payment${paymentCount(data.pay) === 1 ? "" : "s"} at ${current?.name ?? "this location"}`
-                : `${data.rev.activeSubscribers.total} active member${data.rev.activeSubscribers.total === 1 ? "" : "s"}`}
-            </div>
-            {data.pay.byMethod.length > 0 && (
-              <div className="bq-flex bq-wrap bq-gap-2 bq-mt-4">
-                {data.pay.byMethod.map((m) => (
-                  <span className="bq-money-method-chip" key={m.method} style={{ color: m.method === "instapay" ? "var(--color-bg-fill-primary-active)" : "var(--color-text-secondary-default)", background: m.method === "instapay" ? "var(--color-bg-fill-accent-default)" : "var(--color-bg-surface-secondary-default)" }}>
-                    {m.label} · {fmt(m.amount)}
-                  </span>
-                ))}
-              </div>
-            )}
-          </Card>
+                : `${data.rev.activeSubscribers.total} active member${data.rev.activeSubscribers.total === 1 ? "" : "s"}${data.net && data.pay.byMethod.length > 0 ? " · payment methods below are sales, before refunds" : ""}`
+            }
+          >
+            {data.pay.byMethod.map((m) => (
+              <span className="bq-money-method-chip" key={m.method} data-primary={m.method === "instapay" || undefined}>
+                {m.label} · {fmt(m.amount)}
+              </span>
+            ))}
+          </RevenueHero>
 
           <SectionHeader count={data.txns.length}>Transactions</SectionHeader>
           <Card className="bq-overflow-hidden bq-mb-3" pad="none">
