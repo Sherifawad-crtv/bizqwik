@@ -69,7 +69,7 @@ export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { re
       <div className="bq-card bq-accounting-pnl-panel-revenue-card">
         <div className="bq-flex bq-items-center bq-gap-2">
           <span className="bq-label">REVENUE · EGP</span>
-          <span className="bq-ml-auto">{prev ? <Delta pct={pctChange(current.netRevenue, prev.netRevenue)} tone="good" since="last month" /> : first}</span>
+          <span className="bq-ml-auto">{prev ? (current.netRevenue > 0 ? <Delta pct={pctChange(current.netRevenue, prev.netRevenue)} tone="good" /> : null) : first}</span>
         </div>
         <div className="tabular bq-accounting-pnl-panel-revenue-value">{fmt(current.netRevenue)}</div>
         <div className="bq-accounting-pnl-panel-refunds-line">
@@ -78,8 +78,8 @@ export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { re
       </div>
 
       <div className="bq-accounting-pnl-panel-kpis">
-        <KpiTile label="EXPENSES" icon="topay" value={<Num value={current.totalExpenses} />} sub={`${fmt(current.coachPayouts)} coach payouts`} delta={prev ? <Delta pct={pctChange(current.totalExpenses, prev.totalExpenses)} tone="neutral" since="last month" /> : first} />
-        <KpiTile label="PROFIT" icon="insights" value={<Num value={current.profit} />} sub={margin !== null ? `${margin >= 0 ? "" : "−"}${Math.abs(Math.round(margin))}% margin` : "Margin needs revenue"} delta={prev ? <Delta pct={pctChange(current.profit, prev.profit)} tone="good" since="last month" /> : first} />
+        <KpiTile label="EXPENSES" icon="topay" value={<Num value={current.totalExpenses} />} sub={`${fmt(current.coachPayouts)} coach payouts`} delta={prev ? (current.totalExpenses > 0 ? <Delta pct={pctChange(current.totalExpenses, prev.totalExpenses)} tone="neutral" /> : null) : first} />
+        <KpiTile label="PROFIT" icon="insights" value={<Num value={current.profit} />} sub={margin !== null ? `${margin >= 0 ? "" : "−"}${Math.abs(Math.round(margin))}% margin` : "Margin needs revenue"} delta={prev ? (current.profit !== 0 ? <Delta pct={pctChange(current.profit, prev.profit)} tone="good" /> : null) : first} />
       </div>
 
       <SectionCard title="NET REVENUE VS EXPENSES" sub={`${caption(report.trend.map((m) => m.month))} · BY MONTH · EGP`}>

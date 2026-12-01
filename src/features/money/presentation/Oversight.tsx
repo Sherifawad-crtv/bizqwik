@@ -52,8 +52,11 @@ export function Oversight() {
   const { depth, shown, short, compare, firstMonths } = rangeCoverage(data ?? null, n);
   const prevLabel = n === 1 ? "last month" : `the ${n} months before`;
   // The change against before, or "First month" when there is too little history to say.
+  // Nothing yet this period (the month just started): no percentage, it would only say "down 100%".
   const change = (cur: number, prev: number | undefined, tone: "good" | "neutral") =>
-    compare ? <Delta pct={pctChange(cur, prev ?? 0)} tone={tone} since={prevLabel} /> : firstMonths ? <FirstMonth /> : null;
+    compare ? (cur > 0 ? <Delta pct={pctChange(cur, prev ?? 0)} tone={tone} /> : null) : firstMonths ? <FirstMonth /> : null;
+  // The period a change is measured against is said once, under the number (not inside the pill).
+  const versus = compare ? `vs ${prevLabel}` : undefined;
 
   return (
     <div>
@@ -91,10 +94,10 @@ export function Oversight() {
           {founder ? (
             // The founder's overview: four equal tiles, no big revenue card.
             <div className="bq-money-oversight-kpis">
-              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} delta={change(report.totals.profit, compare?.profit, "good")} />
-              <KpiTile label="REVENUE" icon="wallet" value={<Num value={report.totals.revenue} />} delta={change(report.totals.revenue, compare?.revenue, "good")} />
+              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub={report.totals.profit > 0 ? versus : undefined} delta={change(report.totals.profit, compare?.profit, "good")} />
+              <KpiTile label="REVENUE" icon="wallet" value={<Num value={report.totals.revenue} />} sub={report.totals.revenue > 0 ? versus : undefined} delta={change(report.totals.revenue, compare?.revenue, "good")} />
               <KpiTile label="ACTIVE SUBSCRIBERS" icon="coaches" value={<Num value={subs?.total ?? 0} />} />
-              <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} delta={change(report.totals.payouts, compare?.payouts, "neutral")} />
+              <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} sub={report.totals.payouts > 0 ? versus : undefined} delta={change(report.totals.payouts, compare?.payouts, "neutral")} />
             </div>
           ) : (
             <>

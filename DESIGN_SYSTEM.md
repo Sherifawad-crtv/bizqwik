@@ -265,7 +265,7 @@ Cards don't have shadows.
 |---|---|---|
 | A big money figure that changes | `Num` (inside a `bq-stat-*`) | glides to new values |
 | The main figure + stats of a screen | `MoneyHero` | |
-| A KPI tile (icon · label · number · change) | `KpiTile` + `Delta` (`since` names the period when the change is 100%+) | with under 2 full months of history show `FirstMonth` instead of a Delta (`hasHistoryForChange`) |
+| A KPI tile (icon · label · number · change) | `KpiTile` + `Delta` (just the change: put the period it is measured against in the tile `sub`, never inside the pill) | with under 2 full months of history show `FirstMonth` instead of a Delta (`hasHistoryForChange`); show no Delta while the period has nothing yet (a month just started) |
 | A bar chart | `BarChart`; money over months: `RevenueChart` (shared, below) | |
 | A small square label | `Tag` (`tone`) | Kids, location, OFF SALE |
 | A state with a dot | `StatusBadge` (`tone`) | ready-made ones in shared (below) |

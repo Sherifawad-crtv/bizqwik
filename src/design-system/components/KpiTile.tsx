@@ -4,7 +4,7 @@ import { Icon, type IconName } from "./Icon";
 
 /** Change vs the previous equal period. `tone` says how to colour it: revenue
  * and profit going up is good, payouts going up is just information. */
-export function Delta({ pct, tone, since }: { pct: number | null; tone: "good" | "neutral"; /** The period it compares with ("last month"): always said when the change is 100% or more. */ since?: string }) {
+export function Delta({ pct, tone }: { pct: number | null; tone: "good" | "neutral" }) {
   if (pct === null) return null;
   const up = pct >= 0;
   const flat = Math.abs(pct) < 0.05;
@@ -12,7 +12,7 @@ export function Delta({ pct, tone, since }: { pct: number | null; tone: "good" |
   const bg = tone === "neutral" || flat ? "var(--color-bg-surface-secondary-default)" : up ? "var(--color-bg-fill-status-paid-default)" : "var(--color-bg-fill-status-danger-default)";
   return (
     <span className="tabular bq-kpi-tile-delta-label" style={{ background: bg, color }}>
-      {flat ? "–" : up ? "▲" : "▼"} {Math.abs(pct) >= 100 ? Math.round(Math.abs(pct)) : (Math.round(Math.abs(pct) * 10) / 10).toString()}%{since && Math.abs(pct) >= 100 ? ` vs ${since}` : ""}
+      {flat ? "–" : up ? "▲" : "▼"} {Math.abs(pct) >= 100 ? Math.round(Math.abs(pct)) : (Math.round(Math.abs(pct) * 10) / 10).toString()}%
     </span>
   );
 }
