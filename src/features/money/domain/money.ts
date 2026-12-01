@@ -1,4 +1,5 @@
 import type { ActivityEntry, ClientWithPackage, PaymentsSummary, RevenueReport } from "../../../shared/types";
+import { hasHistoryForChange } from "../../../shared/domain/historyForChange";
 
 // Money rules: transactions, payment methods, revenue comparisons.
 // Pure functions: no React, no server calls.
@@ -101,6 +102,8 @@ export function rangeCoverage(view: RevenueView | null, n: number) {
     /** The business is younger than the range. */
     short: view ? depth < n : false,
     /** The period before, only when there's enough history to compare with. */
-    compare: view && depth > n ? view.previous : null,
+    compare: view && depth > n && hasHistoryForChange(depth) ? view.previous : null,
+    /** There is data, but too little to say how it changed. */
+    firstMonths: view ? !hasHistoryForChange(depth) : false,
   };
 }

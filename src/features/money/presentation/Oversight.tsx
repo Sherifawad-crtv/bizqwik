@@ -10,11 +10,12 @@ import { Segmented } from "../../../design-system/components/Segmented";
 import { Spinner } from "../../../design-system/components/Spinner";
 import { caption, pctChange } from "../../../design-system/components/chartHelpers";
 import { RevenueChart, ShareBars } from "../../../shared/components/MoneyCharts";
-import { Delta, KpiTile } from "../../../design-system/components/KpiTile";
+import { Delta, FirstMonth, KpiTile } from "../../../design-system/components/KpiTile";
 import { SectionCard } from "../../../design-system/components/Card";
 import { Num } from "../../../design-system/components/Num";
 import { rangeCoverage } from "../domain/money";
 import { useRevenueOverview } from "./hooks/useMoney";
+import { NeedsYou } from "./NeedsYou";
 import "./Oversight.css";
 
 type Range = "1" | "3" | "6" | "12";
@@ -48,8 +49,11 @@ export function Oversight() {
   const report = data?.report;
   const subs = report?.activeSubscribers;
   // How much history the business really has, and so how much of this view can be real.
-  const { depth, shown, short, compare } = rangeCoverage(data ?? null, n);
+  const { depth, shown, short, compare, firstMonths } = rangeCoverage(data ?? null, n);
   const prevLabel = n === 1 ? "last month" : `the ${n} months before`;
+  // The change against before, or "First month" when there is too little history to say.
+  const change = (cur: number, prev: number | undefined, tone: "good" | "neutral") =>
+    compare ? <Delta pct={pctChange(cur, prev ?? 0)} tone={tone} since={prevLabel} /> : firstMonths ? <FirstMonth /> : null;
 
   return (
     <div>
@@ -58,6 +62,8 @@ export function Oversight() {
       {error && (
         <div className="bq-rise bq-money-oversight-error">{error}</div>
       )}
+
+      {founder && <NeedsYou />}
 
       <div className="bq-money-oversight-range-bar">
         <Segmented value={range} onChange={setRange} options={RANGE_OPTIONS} />
@@ -85,17 +91,17 @@ export function Oversight() {
           {founder ? (
             // The founder's overview: four equal tiles, no big revenue card.
             <div className="bq-money-oversight-kpis">
-              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} delta={compare && <Delta pct={pctChange(report.totals.profit, compare.profit)} tone="good" />} />
-              <KpiTile label="REVENUE" icon="wallet" value={<Num value={report.totals.revenue} />} delta={compare && <Delta pct={pctChange(report.totals.revenue, compare.revenue)} tone="good" />} />
+              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} delta={change(report.totals.profit, compare?.profit, "good")} />
+              <KpiTile label="REVENUE" icon="wallet" value={<Num value={report.totals.revenue} />} delta={change(report.totals.revenue, compare?.revenue, "good")} />
               <KpiTile label="ACTIVE SUBSCRIBERS" icon="coaches" value={<Num value={subs?.total ?? 0} />} />
-              <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} delta={compare && <Delta pct={pctChange(report.totals.payouts, compare.payouts)} tone="neutral" />} />
+              <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} delta={change(report.totals.payouts, compare?.payouts, "neutral")} />
             </div>
           ) : (
             <>
             <div className="bq-card bq-money-oversight-revenue-card">
               <div className="bq-flex bq-items-center bq-gap-2">
                 <span className="bq-label">REVENUE · EGP</span>
-                <span className="bq-ml-auto">{compare && <Delta pct={pctChange(report.totals.revenue, compare.revenue)} tone="good" />}</span>
+                <span className="bq-ml-auto">{change(report.totals.revenue, compare?.revenue, "good")}</span>
               </div>
               <div className="tabular bq-stat-xl bq-money-oversight-revenue-value">{fmt(report.totals.revenue)}</div>
               <div className="bq-money-oversight-revenue-compare">
@@ -104,8 +110,8 @@ export function Oversight() {
             </div>
 
             <div className="bq-money-oversight-kpis">
-              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub="Revenue − coach payouts" delta={compare && <Delta pct={pctChange(report.totals.profit, compare.profit)} tone="good" />} />
-              <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} sub="Owed to coaches" delta={compare && <Delta pct={pctChange(report.totals.payouts, compare.payouts)} tone="neutral" />} />
+              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub="Revenue − coach payouts" delta={change(report.totals.profit, compare?.profit, "good")} />
+              <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} sub="Owed to coaches" delta={change(report.totals.payouts, compare?.payouts, "neutral")} />
               <KpiTile label="ACTIVE SUBSCRIBERS" icon="coaches" value={<Num value={subs?.total ?? 0} />} sub={`${subs?.groupPlans ?? 0} group plan · ${subs?.ptPackages ?? 0} PT`} />
               <KpiTile label="WALLET CREDIT" icon="wallet" value={<Num value={report.walletLiability} />} sub="Unspent, owed to members" />
             </div>

@@ -1,6 +1,7 @@
 import { useAsync } from "../../../../shared/api/useAsync";
 import type { ClientWithPackage } from "../../../../shared/types";
 import { moneyRepository as repo } from "../../data/moneyRepository";
+import { needsYou } from "../../domain/needsYou";
 import { atLocation, moneyEntries, ofKind, revenueView, toTransactions, totalOfKind, type MoneyKind } from "../../domain/money";
 
 /** How many activity entries the money screens load. */
@@ -33,6 +34,20 @@ export function useTransactions(kind: MoneyKind) {
     shown: ofKind(all, kind),
     totals: { sales: totalOfKind(all, "sales"), refunds: totalOfKind(all, "refunds"), wallet: totalOfKind(all, "wallet") },
   };
+}
+
+/** What needs the founder today: coach months to settle or pay, plans ending soon. */
+export function useNeedsYou() {
+  const here = repo.currentMonth;
+  const prior = (() => {
+    const [y, m] = here.split("-").map(Number);
+    const d = new Date(y, m - 2, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  })();
+  return useAsync(async () => {
+    const [last, now, clients] = await Promise.all([repo.month(prior), repo.month(here), repo.clients()]);
+    return needsYou(last.rows, now.rows, clients.clients);
+  }, [here, prior]);
 }
 
 /** The revenue overview for a range of `months`, compared with the period before. */

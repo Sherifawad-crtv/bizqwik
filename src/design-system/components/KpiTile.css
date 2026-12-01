@@ -38,3 +38,10 @@
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1);
 }
+
+.bq-kpi-tile-first-month {
+  flex: none;
+  white-space: nowrap;
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
+  color: var(--color-text-tertiary-default);
+}

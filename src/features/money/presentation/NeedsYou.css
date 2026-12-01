@@ -1,0 +1,34 @@
+/* Styles for NeedsYou.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+.bq-money-needs-you-clear {
+  font: 400 var(--text-subheadline-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+.bq-money-needs-you-list {
+  margin: 0 calc(-1 * var(--space-4));
+}
+
+.bq-money-needs-you-row {
+  width: 100%;
+  gap: var(--space-3);
+  text-align: left;
+  cursor: pointer;
+}
+
+.bq-money-needs-you-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-8);
+  height: var(--space-8);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-fill-accent-default);
+  color: var(--color-text-accent-default);
+  font: 800 var(--text-callout-size) var(--font-family-mono);
+}
+
+.bq-money-needs-you-text {
+  font: 600 var(--text-subheadline-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+}

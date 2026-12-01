@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useLatch } from "../../../shared/hooks/useLatch";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
 import type { ClientWithPackage, Role } from "../../../shared/types";
@@ -28,7 +29,9 @@ export function ClientList({
   canManage: boolean;
 }) {
   const isMobile = useIsMobile();
-  const [filters, setFilters] = useState<ClientFilters>(NO_FILTERS);
+  // ?filter=soon arrives from "Needs you" on the founder's Overview: running plans that end within 7 days.
+  const [params] = useSearchParams();
+  const [filters, setFilters] = useState<ClientFilters>(() => (params.get("filter") === "soon" ? ({ ...NO_FILTERS, status: "active", expiry: "7" } as ClientFilters) : NO_FILTERS));
   const [selected, setSelected] = useState<ClientWithPackage | null>(null);
   const [editing, setEditing] = useState<ClientWithPackage | null>(null);
   const [deleting, setDeleting] = useState<ClientWithPackage | null>(null);

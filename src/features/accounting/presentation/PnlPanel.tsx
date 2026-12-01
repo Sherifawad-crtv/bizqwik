@@ -4,12 +4,13 @@ import type { PnlReport } from "../domain/types";
 import { Button } from "../../../design-system/components/Button";
 import { Icon } from "../../../design-system/components/Icon";
 import { Spinner } from "../../../design-system/components/Spinner";
-import { KpiTile, Delta } from "../../../design-system/components/KpiTile";
+import { KpiTile, Delta, FirstMonth } from "../../../design-system/components/KpiTile";
 import { SectionCard } from "../../../design-system/components/Card";
 import { pctChange, caption } from "../../../design-system/components/chartHelpers";
 import { BarChart } from "../../../design-system/components/BarChart";
 import { ShareBars } from "../../../shared/components/MoneyCharts";
 import { Num } from "../../../design-system/components/Num";
+import { hasHistoryForChange } from "../../../shared/domain/historyForChange";
 import { hasNoActivity, isEmptyReport, previousMonth, profitMargin, stillOwed } from "../domain/accounting";
 import "./PnlPanel.css";
 
@@ -46,7 +47,10 @@ export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { re
     );
   }
   const { current } = report;
-  const prev = previousMonth(report);
+  // Two full months behind the current one, or no change is shown (just "First month").
+  const enough = hasHistoryForChange(report.trend.filter((m) => m.grossRevenue > 0 || m.totalExpenses > 0).length);
+  const prev = enough ? previousMonth(report) : null;
+  const first = !enough ? <FirstMonth /> : null;
   const margin = profitMargin(current);
 
   return (
@@ -65,7 +69,7 @@ export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { re
       <div className="bq-card bq-accounting-pnl-panel-revenue-card">
         <div className="bq-flex bq-items-center bq-gap-2">
           <span className="bq-label">REVENUE · EGP</span>
-          {prev && <span className="bq-ml-auto"><Delta pct={pctChange(current.netRevenue, prev.netRevenue)} tone="good" /></span>}
+          <span className="bq-ml-auto">{prev ? <Delta pct={pctChange(current.netRevenue, prev.netRevenue)} tone="good" since="last month" /> : first}</span>
         </div>
         <div className="tabular bq-accounting-pnl-panel-revenue-value">{fmt(current.netRevenue)}</div>
         <div className="bq-accounting-pnl-panel-refunds-line">
@@ -74,8 +78,8 @@ export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { re
       </div>
 
       <div className="bq-accounting-pnl-panel-kpis">
-        <KpiTile label="EXPENSES" icon="topay" value={<Num value={current.totalExpenses} />} sub={`${fmt(current.coachPayouts)} coach payouts`} delta={prev && <Delta pct={pctChange(current.totalExpenses, prev.totalExpenses)} tone="neutral" />} />
-        <KpiTile label="PROFIT" icon="insights" value={<Num value={current.profit} />} sub={margin !== null ? `${margin >= 0 ? "" : "−"}${Math.abs(Math.round(margin))}% margin` : "Margin needs revenue"} delta={prev && <Delta pct={pctChange(current.profit, prev.profit)} tone="good" />} />
+        <KpiTile label="EXPENSES" icon="topay" value={<Num value={current.totalExpenses} />} sub={`${fmt(current.coachPayouts)} coach payouts`} delta={prev ? <Delta pct={pctChange(current.totalExpenses, prev.totalExpenses)} tone="neutral" since="last month" /> : first} />
+        <KpiTile label="PROFIT" icon="insights" value={<Num value={current.profit} />} sub={margin !== null ? `${margin >= 0 ? "" : "−"}${Math.abs(Math.round(margin))}% margin` : "Margin needs revenue"} delta={prev ? <Delta pct={pctChange(current.profit, prev.profit)} tone="good" since="last month" /> : first} />
       </div>
 
       <SectionCard title="NET REVENUE VS EXPENSES" sub={`${caption(report.trend.map((m) => m.month))} · BY MONTH · EGP`}>
