@@ -23,7 +23,7 @@ function MonthStatus({ rows }: { rows: Rollup[] }) {
         {parts.map((p) => (
           <div className="bq-flex bq-items-center bq-gap-2" key={p.state}>
             <StatePill state={p.state} label={p.label} />
-            <span className="bq-meta">{p.n} {p.n === 1 ? "coach" : "coaches"}</span>
+            <span className="bq-note">{p.n} {p.n === 1 ? "coach" : "coaches"}</span>
             <span className="tabular bq-coaches-pay-month-status-amount">{fmt(p.total)} EGP</span>
           </div>
         ))}
@@ -54,7 +54,7 @@ export function Pay() {
       name: r.name,
       avatarUrl: r.avatarUrl,
       title: r.name,
-      meta: `${r.count} ${r.count === 1 ? "SESSION" : "SESSIONS"} · ${r.tierName ?? ""}`,
+      meta: `${r.count} ${r.count === 1 ? "session" : "sessions"} · ${r.tierName ?? "No tier"}`,
       sub: isPartPaid(r)
         ? `PART PAID · ${fmt(r.paidAmount)} OF ${fmt(r.total)}`
         : `SETTLED ${r.settledAt ? new Date(r.settledAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" }).toUpperCase() : ""}`.trim(),
@@ -81,7 +81,7 @@ export function Pay() {
 
       <div className="bq-coaches-pay-queue-header">
         <span className="bq-h2">Payout queue</span>
-        <span className="bq-meta">{dueRows.length} due</span>
+        <span className="bq-note">{dueRows.length} due</span>
       </div>
 
       {due.length === 0 ? (

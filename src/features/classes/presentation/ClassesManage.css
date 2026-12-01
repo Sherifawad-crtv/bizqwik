@@ -19,7 +19,7 @@
 }
 
 .bq-classes-manage-intro {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1);
 }
@@ -72,7 +72,7 @@
 }
 
 .bq-classes-manage-class-card-edit-hint {
-  font: 700 var(--text-caption-2-size) var(--font-family-mono);
+  font: 700 var(--text-caption-2-size) var(--font-family-body);
   letter-spacing: .06em;
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1);

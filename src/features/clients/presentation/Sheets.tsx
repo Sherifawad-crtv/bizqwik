@@ -67,7 +67,7 @@ export function ClientDetailSheet({
             <Avatar name={client.name} size={44} />
             <div>
               <div className="bq-clients-detail-name">{client.name}</div>
-              {client.age != null && <div className="bq-meta">Age {client.age}</div>}
+              {client.age != null && <div className="bq-note">Age {client.age}</div>}
             </div>
           </div>
 

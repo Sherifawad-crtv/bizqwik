@@ -1,7 +1,7 @@
 /* Styles for List.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
 .bq-clients-list-desk-note {
-  font: 400 var(--text-caption-1-size)/1.5 var(--font-family-mono);
+  font: 400 var(--text-caption-1-size)/1.5 var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin: calc(-1 * var(--space-1-5)) var(--space-0-5) var(--space-4);
 }

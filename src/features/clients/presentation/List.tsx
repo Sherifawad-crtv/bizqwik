@@ -54,7 +54,7 @@ export function ClientList({
 
       <div className="bq-clients-list-roster-header">
         <span className="bq-h2">Roster</span>
-        <span data-testid="roster-count" className="bq-meta">
+        <span data-testid="roster-count" className="bq-note">
           {filtering ? `${shown.length} of ${clients.length} clients` : `${clients.length} clients`}
         </span>
         {filtering && (

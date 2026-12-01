@@ -1,4 +1,5 @@
 import { EmptyState } from "../../../design-system/components/EmptyState";
+import { RowMenu } from "../../../design-system/components/RowMenu";
 import { useState, type ReactNode } from "react";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
 import { dateLabel, egp } from "../../../shared/format";
@@ -11,7 +12,7 @@ import { countdownText, groupPlanLine, packageMetaText } from "../domain/clientT
 import { QUICK_MS, tr } from "../../../design-system/motion/motion";
 import "./Roster.css";
 
-const rosterGrid = (canManage: boolean) => `2fr 1.3fr 1fr 1.1fr ${canManage ? "84px" : "20px"}`;
+const rosterGrid = (canManage: boolean) => `2fr 1.3fr 1fr 1.1fr ${canManage ? "72px" : "20px"}`;
 
 /** Small round icon button used for the roster's quick actions — stops the
  * click from bubbling to the row, which opens the detail sheet. */
@@ -101,7 +102,7 @@ export function ClientRoster({
               <div className="bq-clients-roster-row-meta">{metaFor(c)}</div>
               <div className="bq-mt-2 bq-flex bq-gap-2 bq-items-center bq-wrap">
                 {pillFor(c)}
-                {subFor(c) && <span className="bq-meta">{subFor(c)}</span>}
+                {subFor(c) && <span className="bq-note">{subFor(c)}</span>}
               </div>
             </div>
             {c.currentPackage && (
@@ -183,7 +184,7 @@ function ClientDesktopRow({
         <Avatar name={client.name} size={32} />
         <div className="bq-min-w-0">
           <div className="bq-clients-roster-desktop-name">{client.name}</div>
-          {sub && <div className="bq-meta">{sub}</div>}
+          {sub && <div className="bq-note">{sub}</div>}
         </div>
       </div>
       <div className="bq-clients-roster-desktop-meta">{meta}</div>
@@ -192,8 +193,7 @@ function ClientDesktopRow({
       <div className="bq-flex bq-justify-end bq-items-center bq-gap-1-5 bq-fg-tertiary">
         {canManage && (
           <>
-            <RowActionButton icon="pencil" label="Edit client" onClick={onEdit} />
-            <RowActionButton icon="trash" label="Delete client" danger onClick={onDelete} />
+            <RowMenu label={`${client.name} actions`} items={[{ label: "Edit client", icon: "pencil", onClick: onEdit }, { label: "Delete client", icon: "trash", danger: true, onClick: onDelete }]} />
           </>
         )}
         <Icon name="chevron-right" size={16} />

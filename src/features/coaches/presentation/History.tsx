@@ -56,7 +56,7 @@ function RosterHistory({ rows, month, paidOnly, ytdPaid, onOpenCoach }: { rows: 
     name: r.name,
     avatarUrl: r.avatarUrl,
     title: r.name,
-    meta: `${r.count} ${r.count === 1 ? "SESSION" : "SESSIONS"} · ${r.tierName ?? "NO TIER"}`,
+    meta: `${r.count} ${r.count === 1 ? "session" : "sessions"} · ${r.tierName ?? "No tier"}`,
     sub: paidOnly
       ? r.paidAt
         ? `PAID ${formatDateTime(r.paidAt)}`

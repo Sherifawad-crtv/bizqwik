@@ -11,7 +11,7 @@
 }
 
 .bq-money-revenue-meta {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-1-5);
 }
@@ -37,7 +37,7 @@
 }
 
 .bq-money-txn-details {
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }
 
@@ -83,7 +83,7 @@
 }
 
 .bq-money-txn-sheet-what {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin-bottom: var(--space-3);
 }

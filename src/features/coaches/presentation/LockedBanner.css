@@ -19,7 +19,7 @@
 }
 
 .bq-coaches-locked-banner-title {
-  font: 700 var(--text-caption-2-size) var(--font-family-mono);
+  font: 700 var(--text-caption-2-size) var(--font-family-body);
   letter-spacing: .08em;
 }
 

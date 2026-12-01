@@ -42,7 +42,7 @@ export function PeoplePanel() {
             <Avatar name={p.name} size={36} src={p.avatarUrl} />
             <div className="bq-grow">
               <div className="bq-h3">{p.name}</div>
-              <div className="bq-meta">
+              <div className="bq-note">
                 {ROLE_LABELS[p.role].toUpperCase()}
                 {p.tierId ? ` · ${tierName(tiers, p.tierId)}` : ""}
               </div>
@@ -105,7 +105,7 @@ function PersonSheet({
           <Avatar name={shown.name} size={44} src={shown.avatarUrl} />
           <div>
             <div className="bq-manage-people-sheet-name">{shown.name}</div>
-            <div className="bq-meta">{shown.email}</div>
+            <div className="bq-note">{shown.email}</div>
           </div>
         </div>
 

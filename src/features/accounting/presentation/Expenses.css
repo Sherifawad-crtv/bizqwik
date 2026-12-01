@@ -51,7 +51,7 @@
 }
 
 .bq-accounting-expenses-payouts-note {
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }
 
@@ -75,7 +75,7 @@
 }
 
 .bq-accounting-expenses-row-details {
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   overflow: hidden;
   text-overflow: ellipsis;

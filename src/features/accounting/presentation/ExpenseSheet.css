@@ -84,7 +84,7 @@
   border: 0;
   background: none;
   color: var(--color-text-status-danger-default);
-  font: 700 var(--text-caption-1-size) var(--font-family-mono);
+  font: 700 var(--text-caption-1-size) var(--font-family-body);
   cursor: pointer;
 }
 

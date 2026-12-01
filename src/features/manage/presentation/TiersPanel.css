@@ -13,7 +13,7 @@
 }
 
 .bq-manage-tiers-in-use-hint {
-  font: 400 var(--text-footnote-size)/1.5 var(--font-family-mono);
+  font: 400 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin-bottom: var(--space-4);
 }
@@ -38,7 +38,7 @@
 
 .bq-manage-tiers-in-use-role {
   margin-left: auto;
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }
 

@@ -1,0 +1,33 @@
+/* RowMenu: the "⋯" menu at the end of a list row. Tokens only. */
+.bq-row-menu {
+  display: inline-flex;
+  flex: none;
+}
+
+.bq-row-menu-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-3);
+}
+
+.bq-row-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--size-control);
+  padding: 0 var(--space-1);
+  text-align: left;
+  cursor: pointer;
+  border-bottom: var(--border-divider);
+  font: 600 var(--text-body-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+}
+
+.bq-row-menu-item:last-child {
+  border-bottom: 0;
+}
+
+.bq-row-menu-item[data-danger] {
+  color: var(--color-text-status-danger-default);
+}

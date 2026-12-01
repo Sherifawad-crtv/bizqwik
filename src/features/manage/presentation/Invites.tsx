@@ -1,4 +1,5 @@
 import { EmptyState } from "../../../design-system/components/EmptyState";
+import { RowMenu } from "../../../design-system/components/RowMenu";
 import { useState } from "react";
 import { useLatch } from "../../../shared/hooks/useLatch";
 import type { Invite } from "../domain/types";
@@ -7,7 +8,6 @@ import { Button } from "../../../design-system/components/Button";
 import { ConfirmSheet } from "../../../design-system/components/ConfirmSheet";
 import { Spinner } from "../../../design-system/components/Spinner";
 import { MotionList } from "../../../design-system/components/MotionList";
-import { IconButton } from "../../../design-system/components/IconButton";
 import { InviteSheet } from "../../../shared/components/InviteFlow";
 import { tierName } from "../domain/team";
 import { cancelInvite, useInvites, useTiers } from "./hooks/useTeam";
@@ -40,12 +40,12 @@ export function InvitesPanel() {
           <div key={inv.email} className={`bq-listrow ${!(i === invites.length - 1) ? "bq-listrow--divider" : ""}`}>
             <div className="bq-grow">
               <div className="bq-manage-invites-email">{inv.email}</div>
-              <div className="bq-meta">
+              <div className="bq-note">
                 {ROLE_LABELS[inv.role].toUpperCase()}
                 {inv.tierId ? ` · ${tierName(tiers, inv.tierId)}` : ""}
               </div>
             </div>
-            <IconButton icon="trash" label="Cancel invite" tone="danger" onClick={() => setDeleting(inv)} />
+            <RowMenu label={`${inv.email} actions`} items={[{ label: "Cancel invite", icon: "trash", danger: true, onClick: () => setDeleting(inv) }]} />
           </div>
         ))}
 </MotionList>

@@ -154,7 +154,7 @@ export function PayeeDetail() {
         <Avatar name={row.name} size={44} src={row.avatarUrl} />
         <div>
           <div className="bq-coaches-payee-detail-name">{row.name}</div>
-          <div className="bq-meta">{row.tierName ?? "No tier"} · {row.email}</div>
+          <div className="bq-note">{row.tierName ?? "No tier"} · {row.email}</div>
         </div>
       </div>
 
@@ -221,7 +221,7 @@ export function PayeeDetail() {
 
       <div className="bq-coaches-payee-detail-packages-header">
         <span className="bq-h2">Private training</span>
-        <span className="bq-meta">{packages.length} sold this month</span>
+        <span className="bq-note">{packages.length} sold this month</span>
       </div>
 
       {packages.length === 0 ? (

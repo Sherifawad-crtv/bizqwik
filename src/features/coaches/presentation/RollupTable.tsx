@@ -33,7 +33,7 @@ function DesktopRow({ r }: { r: ListRow }) {
         <Avatar name={r.name} size={32} src={r.avatarUrl} />
         <div className="bq-min-w-0">
           <div className="bq-coaches-rollup-table-desktop-title">{r.title}</div>
-          {r.sub && <div className="bq-meta">{r.sub}</div>}
+          {r.sub && <div className="bq-note">{r.sub}</div>}
         </div>
       </div>
       <div className="bq-coaches-rollup-table-desktop-meta">{r.meta}</div>
@@ -68,23 +68,18 @@ export function RollupTable({
     return (
       <div className="bq-stack">
         {rows.map((r) => (
-          <div
-            key={r.id}
-            onClick={r.onClick}
-            className="bq-card bq-card--sm bq-flex bq-gap-4 bq-items-center" style={{ cursor: r.onClick ? "pointer" : "default" }}
-          >
+          <div key={r.id} onClick={r.onClick} className="bq-card bq-card--sm bq-flex bq-gap-4 bq-items-center bq-coaches-rollup-table-row" data-clickable={r.onClick ? "" : undefined}>
             <Avatar name={r.name} size={38} src={r.avatarUrl} />
             <div className="bq-grow">
-              <div className="bq-coaches-rollup-table-row-title">{r.title}</div>
-              <div className="bq-coaches-rollup-table-row-meta">{r.meta}</div>
-              <div className="bq-mt-2 bq-flex bq-gap-2 bq-items-center">
-                {r.state && <StatePill state={r.state} />}
-                {r.sub && <span className="bq-meta">{r.sub}</span>}
+              <div className="bq-coaches-rollup-table-row-line">
+                <span className="bq-coaches-rollup-table-row-title">{r.title}</span>
+                <span className="tabular bq-stat-sm bq-nowrap">{egp(r.amount)}</span>
               </div>
-            </div>
-            <div className="bq-text-right bq-flex-none">
-              <div className="tabular bq-stat-sm" >{egp(r.amount).split(" ")[0]}</div>
-              <div className="bq-label">EGP</div>
+              <div className="bq-coaches-rollup-table-row-line">
+                <span className="bq-coaches-rollup-table-row-meta">{r.meta}</span>
+                {/* The month's state and its pay status are one badge, not two. */}
+                {r.state && <StatePill state={r.state} label={r.sub} />}
+              </div>
             </div>
             {r.onClick && (
               <span className="bq-flex-none bq-fg-tertiary bq-flex">

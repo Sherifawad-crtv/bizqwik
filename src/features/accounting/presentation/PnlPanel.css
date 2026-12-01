@@ -35,7 +35,7 @@
 }
 
 .bq-accounting-pnl-panel-refunds-line {
-  font: 400 var(--text-caption-1-size)/1.4 var(--font-family-mono);
+  font: 400 var(--text-caption-1-size)/1.4 var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-2);
 }
@@ -63,7 +63,7 @@
 }
 
 .bq-accounting-pnl-panel-payouts-note {
-  font: 400 var(--text-caption-2-size) var(--font-family-mono);
+  font: 400 var(--text-caption-2-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }
 

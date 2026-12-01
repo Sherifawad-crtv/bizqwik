@@ -87,7 +87,7 @@ function SeriesRow({ s, last, onEdit, locations = [] }: { s: ClassSeries; last: 
           <span className="bq-catalog-classes-series-row-title">{s.title}</span>
           <LocationPill locations={locations} id={s.locationId} />
         </div>
-        <div className="bq-meta">
+        <div className="bq-note">
           {weekdaysLabel(s.weekdays)} · {timeLabel(s.startTime)} · {s.durationMin} min
         </div>
         <div className="bq-catalog-classes-series-row-meta">

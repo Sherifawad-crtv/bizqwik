@@ -20,7 +20,7 @@
 }
 
 .bq-accounting-recurring-row-schedule {
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }
 
@@ -31,6 +31,6 @@
 
 .bq-accounting-recurring-sheet-note {
   margin-top: var(--space-2);
-  font: 400 var(--text-caption-1-size)/1.5 var(--font-family-mono);
+  font: 400 var(--text-caption-1-size)/1.5 var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }

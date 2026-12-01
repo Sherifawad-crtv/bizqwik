@@ -72,7 +72,7 @@ export function SoloOffer() {
         <div className="bq-flex bq-items-center bq-gap-3">
           <div className="bq-grow">
             <div className="bq-h3">Drop-in{catalogCurrent && catalogHere ? ` · ${catalogCurrent.name}` : ""}</div>
-            <div className="bq-meta">
+            <div className="bq-note">
               {catalogHere ? (dropInList.length === 0 ? "Not set" : dropInList.map((o) => `${o.label} ${fmt(o.price)}`).join(" · ") + " EGP") : dropInPrice === null ? "Not set" : `${fmt(dropInPrice)} EGP · one visit`}
             </div>
           </div>
@@ -117,7 +117,7 @@ export function SoloOffer() {
           {instapayQr && <img className="bq-catalog-solo-instapay-qr" src={instapayQr} alt="Your InstaPay QR" />}
           <div className="bq-grow">
             <div className="bq-h3">InstaPay QR</div>
-            <div className="bq-meta">{instapayQr ? "Shown when someone pays by InstaPay" : "Add it to show on drop-ins"}</div>
+            <div className="bq-note">{instapayQr ? "Shown when someone pays by InstaPay" : "Add it to show on drop-ins"}</div>
           </div>
           <label className="bq-catalog-solo-qr-upload">
             {instapayQr ? "Replace" : "Add QR"}
@@ -171,7 +171,7 @@ export function LocationsCard() {
         <div className="bq-flex bq-items-center bq-gap-3" style={{ marginBottom: list.length ? 8 : 0 }}>
           <div className="bq-grow">
             <div className="bq-h3">Locations</div>
-            <div className="bq-meta">{list.length === 0 ? "Working in more than one place? Add them." : "Each plan, PT bundle and session belongs to one."}</div>
+            <div className="bq-note">{list.length === 0 ? "Working in more than one place? Add them." : "Each plan, PT bundle and session belongs to one."}</div>
           </div>
           {list.length < 10 && (
             <Button className="bq-catalog-solo-edit-btn" size="md" variant="secondary" onClick={() => { setError(null); setEditing({ id: null, name: "" }); }}>

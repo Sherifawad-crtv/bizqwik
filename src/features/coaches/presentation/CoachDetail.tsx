@@ -85,7 +85,7 @@ export function CoachDetail() {
         <Avatar name={row.name} size={44} src={row.avatarUrl} />
         <div>
           <div className="bq-coaches-coach-detail-name">{row.name}</div>
-          <div className="bq-meta">{row.tierName ?? "No tier"} · {row.email}</div>
+          <div className="bq-note">{row.tierName ?? "No tier"} · {row.email}</div>
         </div>
       </div>
 

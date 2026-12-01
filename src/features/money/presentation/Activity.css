@@ -20,14 +20,14 @@
 }
 
 .bq-money-activity-total-hint {
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-1);
 }
 
 .bq-money-activity-limit-note {
   text-align: center;
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin: var(--space-4) 0;
 }

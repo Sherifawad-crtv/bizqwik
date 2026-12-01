@@ -29,7 +29,7 @@ export function CoachesOverview() {
     name: r.name,
     avatarUrl: r.avatarUrl,
     title: r.name,
-    meta: `${r.count} ${r.count === 1 ? "SESSION" : "SESSIONS"} · ${r.tierName ?? "NO TIER"}`,
+    meta: `${r.count} ${r.count === 1 ? "session" : "sessions"} · ${r.tierName ?? "No tier"}`,
     sub: r.state === "paid" && r.paidAt ? `PAID` : r.state === "settled" ? "AWAITING PAY" : "IN PROGRESS",
     state: r.state,
     amount: r.total,

@@ -5,7 +5,7 @@
 }
 
 .bq-day-sessions-sheet-summary {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin-bottom: var(--space-4);
 }
@@ -23,7 +23,7 @@
 }
 
 .bq-day-sessions-sheet-source {
-  font: 700 var(--text-label-size) var(--font-family-mono);
+  font: 700 var(--text-label-size) var(--font-family-body);
   letter-spacing: .08em;
   color: var(--color-text-tertiary-default);
 }

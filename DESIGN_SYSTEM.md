@@ -120,7 +120,8 @@ Screens pick a role, never a pixel size. Each role has `--text-<role>-size` and
 | Footnote | 13 / 500 | `bq-text-footnote` | small print |
 | Caption 1 / 2 | 12 / 11, 500 | `bq-text-caption-1` / `-2` | captions |
 | Label | 11 / 700 mono, uppercase | `bq-label` | MONTH TOTAL · EGP |
-| Meta | 13 / 400 mono | `bq-meta` | secondary mono text |
+| Meta | 13 / 400 mono | `bq-meta` | mono, for labels and numbers only |
+| Note | 13 / 400 body | `bq-note` | a sentence or meta line under a title (sans) |
 | Stat XL / Hero / LG / MD / SM | 56 / 48 / 30 / 24 / 20, 800 | `bq-stat-xl / lg / md / sm`, `--text-stat-hero-*` | big numbers (Hero: a screen's main money figure) |
 
 Fonts: `--font-family-body` (Urbanist) for words, `--font-family-mono` (Space
@@ -236,6 +237,7 @@ Cards don't have shadows.
 |---|---|---|
 | A button | `Button` (`variant` primary / secondary / quiet / danger, `size`, `fullWidth`) | never style a `<button>` by hand |
 | An icon-only round button | `IconButton` (`icon`, `label`, `tone`) | `label` is required |
+| Everything you can do to a list row (edit, duplicate, delete) | `RowMenu` | the "⋯" at the end of the row; `items` with `danger` last and red; pair delete with `ConfirmSheet`; never an inline trash icon |
 | A selectable filter / choice | `Chip` (+ `ChipGroup`) | `size="sm"` for dense rows |
 | How much of a plan or a pack is left (thin progress bar) | `CapacityBar` | `value` 0–1, `tone="warning"` when nearly out |
 | 2–4 mutually exclusive views | `Segmented` | sliding pill |
@@ -317,7 +319,7 @@ stay in their feature until a second feature needs them.
 
 `bq-card(--sm/md/lg/clip)`, `bq-listrow(--compact/--divider)`, `bq-plain`,
 `bq-tag`, `bq-badge`, `bq-tone-*`, `bq-iconbtn(--danger/neutral/plain)`,
-`bq-chip`, `bq-stat-xl/lg/md/sm`, `bq-text-*`, `bq-label`, `bq-meta`, `bq-title`,
+`bq-chip`, `bq-stat-xl/lg/md/sm`, `bq-text-*`, `bq-label`, `bq-meta`, `bq-note`, `bq-title`,
 `bq-h2`, `bq-h3`, `bq-grow`, `bq-stack`, `bq-panel`, `bq-error`, `bq-btn*`,
 press: `bq-scale`, `bq-still`, `bq-hit`, `bq-row`.
 

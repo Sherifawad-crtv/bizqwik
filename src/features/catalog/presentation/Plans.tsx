@@ -1,4 +1,5 @@
 import { useFrozen, useMountedThroughExit } from "../../../shared/hooks/useLatch";
+import { RowMenu } from "../../../design-system/components/RowMenu";
 import { useEffect, useState } from "react";
 import { useLatch } from "../../../shared/hooks/useLatch";
 import { useSheetSuccess } from "../../../design-system/components/useSheetSuccess";
@@ -18,7 +19,6 @@ import { EmptyRow } from "./shared";
 import { SectionHeader } from "../../../design-system/components/SectionHeader";
 import { MotionList } from "../../../design-system/components/MotionList";
 import { Tag } from "../../../design-system/components/Tag";
-import { IconButton } from "../../../design-system/components/IconButton";
 import { plansOnSale, sharedSplit } from "../domain/catalog";
 import { useCatalogHere, usePlanActions, usePlanTypes } from "./hooks/useCatalog";
 import "./Plans.css";
@@ -60,14 +60,13 @@ export function PlansPanel({ solo }: { solo?: boolean }) {
                   <LocationPill locations={locations} id={p.locationId} />
                   {!p.active && <Tag>OFF SALE</Tag>}
                 </div>
-                <div className="bq-meta">
+                <div className="bq-note">
                   {fmt(p.price)} EGP · {p.kind === "bundle" ? `${p.credits} classes${p.sharedSeats ? ` shared by ${p.sharedSeats}` : ""} · ` : "all classes · "}
                   {p.durationMonths} month{p.durationMonths === 1 ? "" : "s"}
                   {p.invitationsAllowance > 0 ? ` · ${p.invitationsAllowance} guest pass${p.invitationsAllowance === 1 ? "" : "es"}` : ""}
                 </div>
               </div>
-              <IconButton icon="pencil" label={`Edit ${p.name}`} onClick={() => setEditing({ kind, planType: p })} />
-              <IconButton icon="trash" label={`Delete ${p.name}`} tone="danger" onClick={() => setDeleting(p)} />
+              <RowMenu label={`${p.name} actions`} items={[{ label: "Edit", icon: "pencil", onClick: () => setEditing({ kind, planType: p }) }, { label: "Delete", icon: "trash", danger: true, onClick: () => setDeleting(p) }]} />
             </div>
           ))}
 </MotionList>

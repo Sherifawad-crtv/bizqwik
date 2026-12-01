@@ -18,7 +18,7 @@
 
 .bq-money-oversight-range-caption {
   margin-left: auto;
-  font: 700 var(--text-caption-2-size) var(--font-family-mono);
+  font: 700 var(--text-caption-2-size) var(--font-family-body);
   letter-spacing: .06em;
   color: var(--color-text-tertiary-default);
   text-align: right;
@@ -57,7 +57,7 @@
 }
 
 .bq-money-oversight-revenue-compare {
-  font: 400 var(--text-caption-1-size)/1.4 var(--font-family-mono);
+  font: 400 var(--text-caption-1-size)/1.4 var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin-top: var(--space-2);
 }
@@ -129,7 +129,7 @@
 
 .bq-money-oversight-revenue-note {
   text-align: center;
-  font: 400 var(--text-caption-1-size)/1.5 var(--font-family-mono);
+  font: 400 var(--text-caption-1-size)/1.5 var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin: var(--space-2) 0 var(--space-4);
 }

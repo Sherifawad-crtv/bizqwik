@@ -1,4 +1,5 @@
 import { CategoryPill } from "../../../shared/category";
+import { RowMenu } from "../../../design-system/components/RowMenu";
 import { useFrozen, useMountedThroughExit } from "../../../shared/hooks/useLatch";
 import { LocationField, LocationPill, useCurrentLocation, useLocations } from "../../../shared/session/locations";
 import { EmptyState } from "../../../design-system/components/EmptyState";
@@ -15,7 +16,6 @@ import { SheetSuccessIcon } from "../../../design-system/components/SheetSuccess
 import { useSheetSuccess } from "../../../design-system/components/useSheetSuccess";
 import { useAuth } from "../../../shared/session/auth";
 import { MotionList } from "../../../design-system/components/MotionList";
-import { IconButton } from "../../../design-system/components/IconButton";
 import { NO_EXPIRY_DAYS, bundlesOnSale, expiryText } from "../domain/catalog";
 import { useBundleActions, useBundleTypes, useCatalogHere } from "./hooks/useCatalog";
 import "./BundlesPanel.css";
@@ -54,12 +54,11 @@ export function BundlesPanel() {
                 <CategoryPill name={b.name} />
                 <LocationPill locations={locations} id={b.locationId} />
               </div>
-              <div className="bq-meta">
+              <div className="bq-note">
                 {b.price} EGP · {b.sessionsIncluded} sessions · {b.expiryDays >= NO_EXPIRY_DAYS ? "no expiry" : `${b.expiryDays} days`}
               </div>
             </div>
-            <IconButton icon="pencil" label="Edit bundle" onClick={() => setEditing(b)} />
-            <IconButton icon="trash" label="Delete bundle" tone="danger" onClick={() => setDeleting(b)} />
+            <RowMenu label={`${b.name} actions`} items={[{ label: "Edit bundle", icon: "pencil", onClick: () => setEditing(b) }, { label: "Delete bundle", icon: "trash", danger: true, onClick: () => setDeleting(b) }]} />
           </div>
         ))}
 </MotionList>

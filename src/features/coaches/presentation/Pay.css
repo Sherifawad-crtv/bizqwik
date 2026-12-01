@@ -32,6 +32,6 @@
 
 .bq-coaches-pay-hint {
   padding: 0 var(--space-1);
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }

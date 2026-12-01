@@ -1,4 +1,5 @@
 import { useFrozen, useMountedThroughExit } from "../../../shared/hooks/useLatch";
+import { RowMenu } from "../../../design-system/components/RowMenu";
 import { EmptyState } from "../../../design-system/components/EmptyState";
 import { useEffect, useState } from "react";
 import { useLatch } from "../../../shared/hooks/useLatch";
@@ -12,7 +13,6 @@ import { Spinner } from "../../../design-system/components/Spinner";
 import { SheetSuccessIcon } from "../../../design-system/components/SheetSuccessIcon";
 import { useSheetSuccess } from "../../../design-system/components/useSheetSuccess";
 import { MotionList } from "../../../design-system/components/MotionList";
-import { IconButton } from "../../../design-system/components/IconButton";
 import { invitesToTier, peopleOnTier, tierInUse } from "../domain/team";
 import { useInvites, usePeople, useTierActions, useTiers } from "./hooks/useTeam";
 import "./TiersPanel.css";
@@ -47,10 +47,9 @@ export function TiersPanel({ onOpenPeople, onOpenInvites }: { onOpenPeople: () =
           <div key={t.id} className={`bq-listrow ${!(i === tiers.length - 1) ? "bq-listrow--divider" : ""}`}>
             <div className="bq-grow">
               <div className="bq-h3">{t.name}</div>
-              <div className="bq-meta">{t.rate} EGP / session · {t.privateCutPct}% private cut</div>
+              <div className="bq-note">{t.rate} EGP / session · {t.privateCutPct}% private cut</div>
             </div>
-            <IconButton icon="pencil" label="Edit tier" onClick={() => setEditing(t)} />
-            <IconButton icon="trash" label="Delete tier" tone="danger" onClick={() => setDeleting(t)} />
+            <RowMenu label={`${t.name} actions`} items={[{ label: "Edit tier", icon: "pencil", onClick: () => setEditing(t) }, { label: "Delete tier", icon: "trash", danger: true, onClick: () => setDeleting(t) }]} />
           </div>
         ))}
 </MotionList>
