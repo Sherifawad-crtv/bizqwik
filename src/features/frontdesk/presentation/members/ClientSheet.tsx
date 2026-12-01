@@ -218,13 +218,9 @@ export function ClientSheet({
               </Button>
             )}
 
-            <button
-              className="bq-scale bq-frontdesk-client-sheet-more-toggle"
-              onClick={() => setShowMore((v) => !v)}
-              aria-expanded={showMore}
-            >
+            <Button className="bq-frontdesk-client-sheet-more-toggle" variant="quiet" fullWidth onClick={() => setShowMore((v) => !v)} aria-expanded={showMore}>
               {showMore ? "Fewer options" : "More options"}
-            </button>
+            </Button>
             <Reveal show={showMore}>
               <div className="bq-frontdesk-client-sheet-more-actions">
                 {[
@@ -236,13 +232,8 @@ export function ClientSheet({
                   { label: "Issue a refund", go: () => setMode("refund"), danger: true },
                 ]
                   .filter((x): x is { label: string; go: () => void; danger?: boolean } => !!x)
-                  .map((x, i, arr) => (
-                    <button
-                      key={x.label}
-                      className="bq-scale"
-                      onClick={x.go}
-                      style={{ display: "flex", alignItems: "center", width: "100%", minHeight: 52, padding: "0 16px", border: 0, borderBottom: i === arr.length - 1 ? "none" : "var(--border-divider)", background: "none", cursor: "pointer", textAlign: "left", font: "600 var(--text-body-size) var(--font-family-body)", color: x.danger ? "var(--color-text-status-danger-default)" : "var(--color-text-primary-default)" }}
-                    >
+                  .map((x) => (
+                    <button key={x.label} className="bq-scale bq-frontdesk-client-sheet-more-action" data-danger={x.danger || undefined} onClick={x.go}>
                       <span className="bq-flex-1">{x.label}</span>
                       <Icon name="chevron-right" size={16} />
                     </button>

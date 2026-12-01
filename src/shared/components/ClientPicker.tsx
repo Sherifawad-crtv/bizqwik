@@ -40,7 +40,7 @@ export function ClientPicker({
 }) {
   const [query, setQuery] = useState("");
   const eligible = filter ? clients.filter(filter).length : clients.length;
-  const listed = listWhenEmpty || query.trim() !== "";
+  const listed = listWhenEmpty || query.trim() !== "" || clients.length === 0;
   const shown = useMemo(() => (listed ? clients.filter((c) => (!filter || filter(c)) && matchesClient(c, query)).slice(0, 30) : []), [clients, filter, query, listed]);
   const pinned: { label: string; icon: IconName; onClick: () => void }[] = [
     ...(onCreate ? [{ label: "Add new client", icon: "user-plus" as IconName, onClick: onCreate }] : []),

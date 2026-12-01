@@ -21,7 +21,7 @@
 }
 
 .bq-frontdesk-check-in-confirm-check-in-sheet-plan-detail {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
 }
 

@@ -41,7 +41,7 @@ async function boot(page: Page, sold: { body: unknown }[]) {
 test("desk: an expired client is offered a renewal, not only a drop-in", async ({ page }) => {
   await boot(page, []);
   await page.goto("/");
-  await page.getByLabel("Find a client by name or phone").fill("Momen");
+  await page.getByLabel("Find a client or scan").fill("Momen");
   await page.getByTestId("home-result").filter({ hasText: "Momen Khaled" }).getByRole("button", { name: "Options" }).click();
   await expect(page.getByText("Ended", { exact: false }).first()).toBeVisible();
   await expect(page.getByTestId("renew-plan")).toHaveText("Renew plan");
@@ -55,7 +55,7 @@ test("desk: renewing from the check-in sheet starts on their last plan, then che
   const sold: { body: unknown }[] = [];
   await boot(page, sold);
   await page.goto("/");
-  await page.getByLabel("Find a client by name or phone").fill("Momen");
+  await page.getByLabel("Find a client or scan").fill("Momen");
   await page.getByTestId("home-result").filter({ hasText: "Momen Khaled" }).getByRole("button", { name: "Options" }).click();
   await page.getByTestId("renew-plan").click();
 
@@ -81,7 +81,7 @@ test("desk: a frozen member is not offered a new plan", async ({ page }) => {
     "bundle-types": { bundleTypes: [] }, coaches: { coaches: [] },
   });
   await page.goto("/");
-  await page.getByLabel("Find a client by name or phone").fill("Momen");
+  await page.getByLabel("Find a client or scan").fill("Momen");
   await page.getByTestId("home-result").filter({ hasText: "Momen Khaled" }).getByRole("button", { name: "Options" }).click();
   await expect(page.getByText(/frozen until/)).toBeVisible();
   await expect(page.getByTestId("renew-plan")).toHaveCount(0);

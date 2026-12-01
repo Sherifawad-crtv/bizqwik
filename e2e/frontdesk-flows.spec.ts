@@ -32,13 +32,12 @@ async function open(page: import("@playwright/test").Page, extra: Record<string,
     ...extra,
   });
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Check someone in" })).toBeVisible();
+  await expect(page.getByPlaceholder("Find a client or scan")).toBeVisible();
 }
 
 test("home quick actions open a modal on the same page", async ({ page }) => {
   await open(page);
   const cases: [string, string | RegExp][] = [
-    ["Check someone in", /^Check-In$/],
     ["Drop-in pass", "Link member"],
     ["Guest invitation", "Choose the member"],
     ["New client", /STEP 1 OF 4/],
@@ -67,20 +66,20 @@ test("new client: step by step, then a summary to check before creating", async 
   await expect(page.getByText("Client info", { exact: true })).toBeVisible();
 
   // Can't move on without the client's details: Next stays off.
-  await expect(page.getByRole("button", { name: "Next" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Next", exact: true })).toBeDisabled();
   await page.getByLabel("FULL NAME", { exact: true }).fill("Mona K");
   await page.getByLabel("PHONE", { exact: true }).fill("0122");
   await page.getByLabel("EMAIL", { exact: true }).fill("mona@x.com");
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
 
   await expect(page.getByText("STEP 2 OF 4")).toBeVisible();
   await page.getByText("Membership, class monthly or bundle").click();
   await page.getByText(/10-Class Pack/).click();
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
 
   await expect(page.getByText("STEP 3 OF 4")).toBeVisible();
   await page.getByRole("radio", { name: /Card/ }).click();
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
 
   // The summary shows everything, and nothing has been created yet.
   await expect(page.getByText("STEP 4 OF 4")).toBeVisible();
@@ -94,9 +93,9 @@ test("new client: step by step, then a summary to check before creating", async 
   await page.getByRole("button", { name: "Back" }).click();
   await page.getByRole("button", { name: "Back" }).click();
   await expect(page.getByLabel("FULL NAME", { exact: true })).toHaveValue("Mona K");
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("button", { name: "Create & start plan" }).click();
   await expect(page.getByText("Client created · app invite ready")).toBeVisible();
   expect(sold).toMatchObject({ name: "Mona K", phone: "0122", email: "mona@x.com", planTypeId: "p2", payMethod: "card" });
@@ -121,7 +120,7 @@ test("classes: a full-screen calendar with day, week and month views", async ({ 
   await expect(page.getByTestId("week-day")).toHaveCount(1);
   await expect(page.getByTestId("calendar-class")).toHaveCount(2);
   const today = await page.getByTestId("calendar-label").innerText();
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByText("No classes this day")).toBeVisible();
   await page.getByRole("button", { name: "TODAY", exact: true }).click();
   await expect(page.getByTestId("calendar-label")).toHaveText(today);

@@ -24,6 +24,15 @@
   flex: none;
   white-space: nowrap;
   font: 700 var(--text-subheadline-size) var(--font-family-mono);
+  color: var(--color-text-primary-default);
+}
+
+.bq-frontdesk-bookings-class-item[data-state="now"] .bq-frontdesk-bookings-class-time {
+  color: var(--color-bg-fill-primary-active);
+}
+
+.bq-frontdesk-bookings-class-item[data-state="done"] .bq-frontdesk-bookings-class-row {
+  opacity: .6;
 }
 
 .bq-frontdesk-bookings-class-title {
@@ -34,31 +43,10 @@
   white-space: nowrap;
 }
 
-.bq-frontdesk-bookings-class-coming {
-  display: block;
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
-}
-
 .bq-frontdesk-bookings-class-booked {
   display: block;
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
-  color: var(--color-text-tertiary-default);
-}
-
-.bq-frontdesk-bookings-class-now {
-  font: 700 var(--text-caption-2-size) var(--font-family-mono);
-  color: var(--color-text-status-paid-default);
-  background: var(--color-bg-fill-status-paid-default);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-full);
-}
-
-.bq-frontdesk-bookings-class-next {
-  font: 700 var(--text-caption-2-size) var(--font-family-mono);
-  color: var(--color-bg-fill-primary-active);
-  background: var(--color-bg-fill-accent-default);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-full);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
 }
 
 .bq-frontdesk-bookings-next-day-heading {
@@ -75,15 +63,6 @@
   color: var(--color-text-tertiary-default);
   text-transform: uppercase;
   margin: 0 var(--space-1) var(--space-2);
-}
-
-.bq-frontdesk-bookings-earlier-toggle {
-  border: 0;
-  background: none;
-  cursor: pointer;
-  font: 700 var(--text-subheadline-size) var(--font-family-body);
-  color: var(--color-bg-fill-primary-active);
-  padding: var(--space-1) 0;
 }
 
 .bq-frontdesk-bookings-pills-spacer {
@@ -138,4 +117,26 @@
 
 .bq-frontdesk-bookings-class-item[data-selected] {
   background: var(--color-bg-surface-secondary-default);
+}
+
+.bq-frontdesk-bookings-add-class-pills {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-1-5);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface-primary-default);
+  border: 1px solid var(--color-border-primary-default);
+}
+
+.bq-frontdesk-bookings-add-class-pills > * {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.bq-frontdesk-bookings-add-class-pills[data-floating] {
+  width: min(100% - 32px, var(--size-column));
+  margin-bottom: 0;
+  box-shadow: var(--shadow-lifted);
+  pointer-events: auto;
 }

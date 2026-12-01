@@ -237,6 +237,7 @@ Cards don't have shadows.
 | A button | `Button` (`variant` primary / secondary / quiet / danger, `size`, `fullWidth`) | never style a `<button>` by hand |
 | An icon-only round button | `IconButton` (`icon`, `label`, `tone`) | `label` is required |
 | A selectable filter / choice | `Chip` (+ `ChipGroup`) | `size="sm"` for dense rows |
+| How much of a plan or a pack is left (thin progress bar) | `CapacityBar` | `value` 0–1, `tone="warning"` when nearly out |
 | 2–4 mutually exclusive views | `Segmented` | sliding pill |
 | Months to pick from | `YearMonthStrip` | |
 | On / off | `SwitchVisual` inside a row button | |

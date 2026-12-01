@@ -1,17 +1,5 @@
 /* Styles for shared.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-shared-section-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-0-5);
-  border: 0;
-  background: none;
-  color: var(--color-bg-fill-primary-active);
-  font: 700 var(--text-subheadline-size) var(--font-family-body);
-  cursor: pointer;
-  padding: var(--space-1-5) 0 var(--space-1-5) var(--space-2);
-}
-
 
 .bq-frontdesk-shared-client-picker-row {
   width: 100%;

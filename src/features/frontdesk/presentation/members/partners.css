@@ -22,14 +22,6 @@
   font: 700 var(--text-body-size) var(--font-family-body);
 }
 
-.bq-frontdesk-partners-partner-picker-remove {
-  border: 0;
-  background: none;
-  color: var(--color-text-secondary-default);
-  cursor: pointer;
-  font: 600 var(--text-footnote-size) var(--font-family-body);
-}
-
 .bq-frontdesk-partners-partner-picker-option {
   text-align: left;
   min-height: var(--size-touch);
@@ -48,11 +40,30 @@
 
 .bq-frontdesk-partners-group-offer-select-meta {
   display: block;
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-0-5);
 }
 
 .bq-frontdesk-partners-group-offer-select-price {
   font: 800 var(--text-title-3-size) var(--font-family-mono);
+}
+
+.bq-frontdesk-partners-group-offer-select-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4);
+  cursor: pointer;
+  text-align: left;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border-primary-default);
+  background: var(--color-bg-surface-primary-default);
+  color: var(--color-text-primary-default);
+}
+
+.bq-frontdesk-partners-group-offer-select-option[aria-checked="true"] {
+  border: 2px solid var(--color-bg-fill-primary-default);
+  background: var(--color-bg-fill-accent-default);
+  color: var(--color-bg-fill-primary-active);
 }

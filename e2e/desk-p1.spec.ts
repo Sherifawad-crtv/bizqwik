@@ -60,7 +60,7 @@ test("desk: check in straight from the home search — one tap, no sheet", async
     },
   });
   await page.goto("/");
-  await page.getByLabel("Find a client by name or phone").fill("Hana");
+  await page.getByLabel("Find a client or scan").fill("Hana");
   const result = page.getByTestId("home-result").filter({ hasText: "Hana Mostafa" });
   await result.getByRole("button", { name: "Check in" }).click();
   await expect(result.getByText("Done")).toBeVisible();
@@ -69,7 +69,7 @@ test("desk: check in straight from the home search — one tap, no sheet", async
   expect(sent[0]).toMatchObject({ clientId: "a2", source: "manual" });
 
   // A frozen member gets "Options" (the sheet explains why), not a check-in button.
-  await page.getByLabel("Find a client by name or phone").fill("Omar");
+  await page.getByLabel("Find a client or scan").fill("Omar");
   const omar = page.getByTestId("home-result").filter({ hasText: "Omar Fathy" });
   await expect(omar.getByRole("button", { name: "Check in" })).toHaveCount(0);
   await omar.getByRole("button", { name: "Options" }).click();
@@ -85,7 +85,7 @@ test("desk: a drop-in shows what it will charge, on the next class by default", 
   await page.goto("/");
   await page.getByRole("button", { name: "Drop-in pass" }).click();
   await expect(page.getByRole("button", { name: "Charge 150 EGP · cash" })).toBeVisible();
-  await page.getByRole("button", { name: "CARD", exact: true }).click();
+  await page.getByRole("radio", { name: "Card" }).click();
   await expect(page.getByRole("button", { name: "Charge 150 EGP · card" })).toBeVisible();
 });
 
@@ -100,8 +100,8 @@ test("desk: selling sits next to checking in on a member's card", async ({ page 
 test("desk: once today's classes are over, home and Bookings show the next day", async ({ page }) => {
   await boot(page, {}, [{ id: "k9", seriesId: "s1", title: "Saturday Spin", description: null, startsAt: at(1, 10), price: 150, status: "active", bookedCount: 5 }]);
   await page.goto("/");
-  await expect(page.getByTestId("next-day-label")).toHaveText("Nothing left today · Tomorrow");
-  await expect(page.getByText("Saturday Spin")).toBeVisible();
+  // Home shows only today's classes; tomorrow's are one tap away in Bookings.
+  await expect(page.getByText("No classes today")).toBeVisible();
   await page.goto("/bookings");
   await expect(page.getByTestId("next-day")).toContainText("Nothing left today");
   await expect(page.getByTestId("next-day").getByText("Saturday Spin")).toBeVisible();

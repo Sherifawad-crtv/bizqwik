@@ -67,6 +67,19 @@
   min-width: 0;
 }
 
+/* Happening now: green. Already over: quieter. Still to come: the default blue. */
+.bq-frontdesk-time-grid-event[data-state="now"] {
+  border-left-color: var(--color-text-status-paid-default);
+  background: var(--color-bg-fill-status-paid-default);
+  color: var(--color-text-status-paid-default);
+}
+
+.bq-frontdesk-time-grid-event[data-state="done"] {
+  border-left-color: var(--color-border-primary-default);
+  background: var(--color-bg-surface-secondary-default);
+  color: var(--color-text-secondary-default);
+}
+
 .bq-frontdesk-time-grid-event-title {
   font: 700 var(--text-footnote-size)/1.2 var(--font-family-body);
   overflow: hidden;
@@ -115,4 +128,15 @@
   border: var(--border-outline);
   border-radius: var(--radius-full);
   padding: var(--space-2) var(--space-4);
+}
+
+.bq-frontdesk-time-grid-now-label {
+  position: absolute;
+  right: var(--space-1);
+  top: calc(-1 * var(--space-5));
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-chip);
+  background: var(--color-text-status-danger-default);
+  color: var(--color-bg-surface-primary-default);
+  font: 700 var(--text-caption-2-size) var(--font-family-mono);
 }

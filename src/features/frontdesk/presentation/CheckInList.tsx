@@ -4,6 +4,7 @@ import { useDeskClients } from "./hooks/useDesk";
 import { useQuickCheckIn } from "./hooks/useCheckIn";
 import { Icon } from "../../../design-system/components/Icon";
 import { Spinner } from "../../../design-system/components/Spinner";
+import { Button } from "../../../design-system/components/Button";
 import { EmptyState } from "../../../design-system/components/EmptyState";
 import { SearchField } from "../../../design-system/components/SearchField";
 import { PlanPill } from "../../../shared/components/PlanPill";
@@ -50,14 +51,9 @@ export function CheckInList() {
                     <Icon name="check" size={18} /> Done
                   </span>
                 ) : (
-                  <button
-                    className="bq-scale bq-frontdesk-check-in-list-check-in"
-                    disabled={r?.state === "busy"}
-                    onClick={() => checkIn(c)}
-                    style={{ opacity: r?.state === "busy" ? 0.6 : 1 }}
-                  >
+                  <Button size="md" disabled={r?.state === "busy"} onClick={() => checkIn(c)}>
                     {r?.state === "busy" ? "…" : "Check in"}
-                  </button>
+                  </Button>
                 )}
               </div>
               {r?.state === "done" && <div className="bq-frontdesk-check-in-list-note">{r.note}</div>}

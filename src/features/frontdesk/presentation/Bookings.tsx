@@ -22,10 +22,13 @@ import { EmptyState } from "../../../design-system/components/EmptyState";
 import { Icon } from "../../../design-system/components/Icon";
 import { ClassRoster, ClassRosterSheet } from "../../../shared/classes/ClassRosterSheet";
 import { SectionLink } from "./shared";
+import { Tag, type Tone } from "../../../design-system/components/Tag";
 import { Card } from "../../../design-system/components/Card";
 import { ClassCalendarScreen } from "./ClassCalendar";
 import { useNow } from "../../../shared/hooks/useNow";
 import "./Bookings.css";
+
+const BOOKING_TAG = { now: { label: "NOW", tone: "paid" }, next: { label: "NEXT", tone: "primary" }, done: { label: "DONE", tone: "neutral" } } as const satisfies Record<string, { label: string; tone: Tone }>;
 
 const clock = (iso: string) => {
   const d = new Date(iso);
@@ -66,32 +69,24 @@ export function Bookings() {
   const today = startOfDay(new Date(nowMs));
   const nextId = groups[0]?.items.find((c) => Date.parse(c.startsAt) + 60 * 60000 >= nowMs)?.id;
 
-  const row = (c: GymClass, muted = false) => {
+  const row = (c: GymClass, over = false) => {
     const happening = isHappening(c, nowMs);
     const booked = c.bookedCount ?? 0;
+    const state = happening ? "now" : over ? "done" : c.id === nextId ? "next" : null;
     return (
-      <div className="bq-frontdesk-bookings-class-item" key={c.id} data-selected={split && c.id === shownClass?.id ? "" : undefined} style={{ opacity: muted ? 0.65 : 1 }}>
-      <button className="bq-frontdesk-bookings-class-row"
-        onClick={() => (solo ? setForm(formOf(c)) : setOpen({ c, side: split }))}
-      >
-        <span className="bq-frontdesk-bookings-class-time" style={{ color: happening ? "var(--color-bg-fill-primary-active)" : "var(--color-text-primary-default)" }}>{clock(c.startsAt)}</span>
-        <span className="bq-grow">
-          <span className="bq-frontdesk-bookings-class-title">{c.title}</span>
-          {solo ? (
-            <span className="bq-frontdesk-bookings-class-coming" style={{ color: booked > 0 ? "var(--color-bg-fill-primary-active)" : "var(--color-text-tertiary-default)" }}>
-              {booked === 0 ? "No one yet" : `${booked} coming`}
-            </span>
-          ) : (
+      <div className="bq-frontdesk-bookings-class-item" key={c.id} data-selected={split && c.id === shownClass?.id ? "" : undefined} data-state={state ?? undefined}>
+        <button className="bq-frontdesk-bookings-class-row" onClick={() => (solo ? setForm(formOf(c)) : setOpen({ c, side: split }))}>
+          <span className="bq-frontdesk-bookings-class-time">{clock(c.startsAt)}</span>
+          <span className="bq-grow">
+            <span className="bq-frontdesk-bookings-class-title">{c.title}</span>
             <span className="bq-frontdesk-bookings-class-booked">
-              {booked === 0 ? "No one booked" : `${booked} booked`}
-              {(c.dropInSeats ?? 0) > 0 ? ` · ${c.dropInSeats} pay per class` : ""}
+              {solo ? (booked === 0 ? "No one yet" : `${booked} coming`) : booked === 0 ? "No one booked" : `${booked} booked`}
+              {!solo && (c.dropInSeats ?? 0) > 0 ? ` · ${c.dropInSeats} pay per class` : ""}
             </span>
-          )}
-        </span>
-        {happening && <span className="bq-frontdesk-bookings-class-now">NOW</span>}
-        {!happening && c.id === nextId && <span className="bq-frontdesk-bookings-class-next">NEXT</span>}
-        <Icon name="chevron-right" size={16} />
-      </button>
+          </span>
+          {state && <Tag tone={BOOKING_TAG[state].tone}>{BOOKING_TAG[state].label}</Tag>}
+          <Icon name="chevron-right" size={16} />
+        </button>
       </div>
     );
   };
@@ -168,11 +163,9 @@ export function Bookings() {
 
       {earlier.length > 0 && (
         <div className="bq-mt-5">
-          <button className="bq-frontdesk-bookings-earlier-toggle"
-            onClick={() => setShowEarlier((v) => !v)}
-          >
+          <Button variant="quiet" size="md" onClick={() => setShowEarlier((v) => !v)}>
             {showEarlier ? "Hide" : "Show"} earlier today ({earlier.length})
-          </button>
+          </Button>
           {showEarlier && <Card className="bq-overflow-hidden bq-mt-2" pad="none">{earlier.map((c) => row(c, true))}</Card>}
         </div>
       )}
@@ -227,24 +220,10 @@ export function Bookings() {
 /** "One Class" / "Recurring Schedule". On a phone they float just above the
  * bottom bar, within thumb reach; on a desktop they sit at the top of the list. */
 function AddClassPills({ floating, hidden, onOne, onRecurring }: { floating: boolean; hidden: boolean; onOne: () => void; onRecurring: () => void }) {
-  const pill: React.CSSProperties = { flex: 1, height: 52, padding: "0 18px", border: 0, borderRadius: "var(--radius-full)", cursor: "pointer", font: "700 var(--text-body-size) var(--font-family-body)", whiteSpace: "nowrap" };
   const group = (
-    <div
-      role="group"
-      aria-label="Add a class"
-      style={{
-        display: "flex",
-        gap: 8,
-        padding: 6,
-        borderRadius: "var(--radius-full)",
-        background: "var(--color-bg-surface-primary-default)",
-        border: "1px solid var(--color-border-primary-default)",
-        boxShadow: floating ? "var(--shadow-lifted)" : "none",
-        ...(floating ? { width: "min(100% - 32px, var(--size-column))", pointerEvents: "auto" as const } : { marginBottom: 14 }),
-      }}
-    >
-      <button className="bq-scale" onClick={onOne} style={{ ...pill, background: "var(--color-bg-fill-accent-default)", color: "var(--color-bg-fill-primary-active)" }}>One Class</button>
-      <button className="bq-scale" onClick={onRecurring} style={{ ...pill, background: "var(--color-bg-fill-primary-default)", color: "var(--color-bg-surface-primary-default)" }}>Recurring Schedule</button>
+    <div role="group" aria-label="Add a class" className="bq-frontdesk-bookings-add-class-pills" data-floating={floating || undefined}>
+      <Button variant="secondary" size="lg" onClick={onOne}>One Class</Button>
+      <Button size="lg" onClick={onRecurring}>Recurring Schedule</Button>
     </div>
   );
   if (!floating) return group;

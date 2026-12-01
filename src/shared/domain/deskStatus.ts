@@ -8,6 +8,8 @@ export interface PlanSummary {
   tone: PlanTone;
   title: string;
   detail: string;
+  /** How much of the plan is left, 0 to 1, for a plan that is running (a bar under the row). */
+  left?: number;
 }
 
 export const DAY = 86400000;
@@ -24,11 +26,13 @@ export function planSummary(client: ClientWithPackage, bundleTypes: BundleType[]
     return { tone: "active", title: g.name, detail: `Frozen until ${dateLabel(g.frozenUntil.slice(0, 10))} · restarts by itself` };
   }
   if (g) {
+    const span = Date.parse(g.expiresAt) - Date.parse(g.startsAt);
+    const left = g.kind === "bundle" && g.creditsTotal ? (g.creditsRemaining ?? 0) / g.creditsTotal : span > 0 ? (Date.parse(g.expiresAt) - Date.now()) / span : undefined;
     const detail = g.kind === "bundle" ? `${g.creditsRemaining} of ${g.creditsTotal} classes left` : `Until ${dateLabel(g.expiresAt.slice(0, 10))}`;
-    return { tone: "active", title: g.name, detail: p?.status === "active" ? `${detail} · + PT` : detail };
+    return { tone: "active", title: g.name, detail: p?.status === "active" ? `${detail} · + PT` : detail, left };
   }
   if (p && p.status === "active") {
-    return { tone: "active", title: pName, detail: `${p.sessionsRemaining} of ${p.sessionsIncluded} sessions left` };
+    return { tone: "active", title: pName, detail: `${p.sessionsRemaining} of ${p.sessionsIncluded} sessions left`, left: p.sessionsIncluded ? p.sessionsRemaining / p.sessionsIncluded : undefined };
   }
   if (p) return { tone: "expired", title: pName, detail: p.status === "exhausted" ? "All sessions used" : `Ended ${dateLabel(p.expiryDate)}` };
   const last = client.lastGroupPlan ?? null;

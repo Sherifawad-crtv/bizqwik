@@ -33,7 +33,7 @@
 }
 
 .bq-frontdesk-solo-drop-in-no-price-note {
-  font: 400 var(--text-footnote-size)/1.5 var(--font-family-mono);
+  font: 400 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin: var(--space-1-5) 0 var(--space-4);
 }
@@ -60,7 +60,7 @@
 }
 
 .bq-frontdesk-solo-drop-in-done-detail {
-  font: 400 var(--text-subheadline-size) var(--font-family-mono);
+  font: 400 var(--text-subheadline-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin: var(--space-1) 0 var(--space-4);
 }
@@ -103,7 +103,7 @@
 }
 
 .bq-frontdesk-solo-drop-in-no-qr {
-  font: 400 var(--text-footnote-size)/1.5 var(--font-family-mono);
+  font: 400 var(--text-footnote-size)/1.5 var(--font-family-body);
   color: var(--color-text-secondary-default);
   background: var(--color-bg-surface-secondary-default);
   border-radius: var(--radius-item);

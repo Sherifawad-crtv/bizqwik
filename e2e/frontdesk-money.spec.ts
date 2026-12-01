@@ -25,7 +25,7 @@ test("front desk: walk-in must be recorded against a member", async ({ page }) =
   });
 
   await page.goto("/drop-in");
-  await page.getByRole("button", { name: "WALK-IN" }).click();
+  await page.getByRole("button", { name: "WALK-IN", exact: true }).click();
   await expect(page.getByPlaceholder("e.g. Open gym")).toBeVisible();
 
   // No anonymous walk-ins.
@@ -42,7 +42,7 @@ test("front desk: walk-in must be recorded against a member", async ({ page }) =
   await expect(page.getByRole("button", { name: /Confirm drop-in|^Charge / })).toBeDisabled();
   await page.getByLabel("EMAIL", { exact: true }).fill("Nour@Example.com");
   await expect(page.getByRole("button", { name: /Confirm drop-in|^Charge / })).toBeEnabled();
-  await page.getByText("CARD", { exact: true }).click();
+  await page.getByRole("radio", { name: "Card" }).click();
   await page.getByRole("button", { name: /Confirm drop-in|^Charge / }).click();
 
   await expect(page.getByText(/Drop-in recorded/)).toBeVisible();

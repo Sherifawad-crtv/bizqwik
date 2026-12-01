@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { WEEKDAY_SHORT } from "../../../../shared/classes/classTime";
+import { isHappening, isOver } from "../../domain/schedule";
 import type { GymClass } from "../../../../shared/types";
 import { GUTTER, clock, dayKey, hourLabel, layoutDay, minutesOf } from "../../domain/calendar";
 import "./TimeGrid.css";
@@ -83,6 +84,7 @@ export function TimeGrid({ days, today, now, on, narrow, onDay, onOpen }: { days
                       key={e.c.id}
                       type="button"
                       data-testid="calendar-class"
+                      data-state={isHappening(e.c, now.getTime()) ? "now" : isOver(e.c, now.getTime()) ? "done" : undefined}
                       onClick={() => onOpen(e.c)}
                       style={{ top: (e.start / 60) * HOUR_H + 1, height, left: `calc(${(e.lane / e.lanes) * 100}% + 2px)`, width: `calc(${100 / e.lanes}% - 4px)` }}
                     >
@@ -96,6 +98,7 @@ export function TimeGrid({ days, today, now, on, narrow, onDay, onOpen }: { days
                 {isToday && (
                   <div className="bq-frontdesk-time-grid-now-line" aria-hidden style={{ top: (minutesOf(now) / 60) * HOUR_H }}>
                     <span className="bq-frontdesk-time-grid-now-dot" />
+                    {!narrow && <span className="bq-frontdesk-time-grid-now-label">NOW · {clock(now)}</span>}
                   </div>
                 )}
               </div>

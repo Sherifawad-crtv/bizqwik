@@ -85,9 +85,9 @@ test("invite to app: send stays off until the email looks like one", async ({ pa
 test("buttons that need no input are never gated", async ({ page }) => {
   await boot(page);
   await page.goto("/");
-  for (const name of ["Check someone in", "New client", "Drop-in pass", "Guest invitation"]) {
+  for (const name of ["New client", "Drop-in pass", "Guest invitation"]) {
     await expect(page.getByRole("button", { name, exact: true })).toBeEnabled();
   }
   await openClient(page);
-  await expect(page.getByRole("button", { name: "Check in" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Check in", exact: true })).toBeEnabled();
 });

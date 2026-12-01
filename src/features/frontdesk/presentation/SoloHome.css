@@ -17,7 +17,7 @@
 }
 
 .bq-frontdesk-solo-home-stat-meta {
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin-top: var(--space-1);
 }
@@ -56,7 +56,7 @@
 
 .bq-frontdesk-solo-home-next-class-day {
   display: block;
-  font: 400 var(--text-caption-2-size) var(--font-family-mono);
+  font: 400 var(--text-caption-2-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }
 
@@ -70,5 +70,5 @@
 
 .bq-frontdesk-solo-home-next-class-coming {
   display: block;
-  font: 400 var(--text-caption-1-size) var(--font-family-mono);
+  font: 400 var(--text-caption-1-size) var(--font-family-body);
 }

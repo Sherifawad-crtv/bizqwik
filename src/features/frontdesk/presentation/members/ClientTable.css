@@ -85,3 +85,23 @@
     display: none;
   }
 }
+
+.bq-frontdesk-client-table-bar {
+  margin-top: var(--space-1-5);
+  max-width: 120px;
+}
+
+/* The row's own action appears on hover or when a key reaches it. */
+.bq-frontdesk-client-table-action {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bq-frontdesk-client-table-action .bq-btn {
+  opacity: 0;
+}
+
+.bq-frontdesk-client-table-row:hover .bq-frontdesk-client-table-action .bq-btn,
+.bq-frontdesk-client-table-row:focus-within .bq-frontdesk-client-table-action .bq-btn {
+  opacity: 1;
+}

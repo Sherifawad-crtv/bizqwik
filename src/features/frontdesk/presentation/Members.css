@@ -29,7 +29,7 @@
 }
 
 .bq-frontdesk-members-client-meta {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -67,4 +67,8 @@
 
 .bq-frontdesk-members-toolbar .bq-frontdesk-members-new-client {
   margin-left: auto;
+}
+
+.bq-frontdesk-members-client-bar {
+  margin-top: var(--space-1-5);
 }

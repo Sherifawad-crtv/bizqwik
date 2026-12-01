@@ -51,18 +51,7 @@
 }
 
 .bq-frontdesk-client-sheet-more-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  width: 100%;
-  height: var(--size-control);
   margin-top: var(--space-1-5);
-  border: 0;
-  background: none;
-  color: var(--color-bg-fill-primary-active);
-  font: 700 var(--text-subheadline-size) var(--font-family-body);
-  cursor: pointer;
 }
 
 .bq-frontdesk-client-sheet-more-actions {
@@ -74,4 +63,27 @@
 .bq-frontdesk-client-sheet-refund-note {
   font: 400 var(--text-caption-1-size)/1.5 var(--font-family-body);
   color: var(--color-text-tertiary-default);
+}
+
+.bq-frontdesk-client-sheet-more-action {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--size-control-lg);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-bottom: var(--border-divider);
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font: 600 var(--text-body-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+}
+
+.bq-frontdesk-client-sheet-more-action:last-child {
+  border-bottom: 0;
+}
+
+.bq-frontdesk-client-sheet-more-action[data-danger] {
+  color: var(--color-text-status-danger-default);
 }

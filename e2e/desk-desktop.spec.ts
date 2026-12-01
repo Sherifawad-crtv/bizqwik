@@ -68,9 +68,9 @@ test("account: a settings page of a readable width, not stretched edge to edge",
 test("desk home: two columns on a wide window", async ({ page }) => {
   await mockBackend(page, "front_desk", { ...DATA, "front-desk/summary": { todayCheckIns: 1, todayDropIns: 0, activeNow: 0, recent: [] }, classes: { classes: [] } });
   await page.goto("/");
-  const quick = await page.getByRole("button", { name: "Check someone in", exact: true }).boundingBox();
-  const next = await page.getByText("Next up", { exact: true }).boundingBox();
-  // "Next up" sits in the side column, to the right of the quick actions.
+  const quick = await page.getByRole("button", { name: "Drop-in pass", exact: true }).boundingBox();
+  const next = await page.getByText("Recent activity", { exact: true }).boundingBox();
+  // "Recent activity" sits in the side column, to the right of the quick actions.
   expect(quick && next && next.x > quick.x + quick.width).toBe(true);
 });
 

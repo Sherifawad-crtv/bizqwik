@@ -50,7 +50,7 @@ export function PartnerPicker({ type, buyerId, picked, onChange }: { type: Group
       {picked.map((p, i) => (
         <div className="bq-frontdesk-partners-partner-picker-picked" key={i}>
           <span className="bq-flex-1">{labelOf(p)}</span>
-          <button className="bq-scale bq-frontdesk-partners-partner-picker-remove" onClick={() => onChange(picked.filter((_, j) => j !== i))} aria-label="Remove">Remove</button>
+          <Button variant="quiet" size="md" onClick={() => onChange(picked.filter((_, j) => j !== i))} aria-label="Remove">Remove</Button>
         </div>
       ))}
       {picked.length < seats - 1 && !adding && (
@@ -100,15 +100,14 @@ export function GroupOfferSelect({ value, onChange, planTypes, series }: { value
               type="button"
               role="radio"
               aria-checked={on}
-              className="bq-scale"
+              className="bq-scale bq-frontdesk-partners-group-offer-select-option"
               onClick={() => onChange(o.value)}
-              style={{ display: "flex", alignItems: "center", gap: 12, padding: "16px 18px", cursor: "pointer", textAlign: "left", borderRadius: "var(--radius-card)", border: on ? "2px solid var(--color-bg-fill-primary-default)" : "1px solid var(--color-border-primary-default)", background: on ? "var(--color-bg-fill-accent-default)" : "var(--color-bg-surface-primary-default)", color: "var(--color-text-primary-default)" }}
             >
               <span className="bq-grow">
                 <span className="bq-frontdesk-partners-group-offer-select-title">{name}</span>
                 <span className="bq-frontdesk-partners-group-offer-select-meta">{rest.join(" · ")}</span>
               </span>
-              <span className="bq-frontdesk-partners-group-offer-select-price" style={{ color: on ? "var(--color-bg-fill-primary-active)" : "var(--color-text-primary-default)" }}>{price}</span>
+              <span className="bq-frontdesk-partners-group-offer-select-price">{price}</span>
             </button>
           );
         })}

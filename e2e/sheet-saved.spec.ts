@@ -60,7 +60,7 @@ test("guest invitation: typing a new guest after a save is unsaved again, and cl
 test("drop-in: after a walk-in is recorded, closing the sheet doesn't ask to discard", async ({ page }) => {
   await boot(page);
   await page.getByRole("button", { name: "Drop-in pass", exact: true }).click();
-  await page.getByRole("button", { name: "WALK-IN" }).click();
+  await page.getByRole("button", { name: "WALK-IN", exact: true }).click();
   await page.getByRole("button", { name: "Link member" }).click();
   await page.getByText("Mona Salah").first().click();
   await page.getByPlaceholder("e.g. Open gym").fill("Open gym");

@@ -1,3 +1,4 @@
+import { CapacityBar } from "../../../design-system/components/CapacityBar";
 import { Avatar } from "../../../design-system/components/Avatar";
 import { cx } from "../../../design-system/cx";
 import { EmptyState } from "../../../design-system/components/EmptyState";
@@ -128,7 +129,7 @@ export function Members() {
         </div>
         <Card className="bq-overflow-hidden" pad="none">
           {shown.length > 0 ? (
-            <ClientTable clients={shown} bundleTypes={bundleTypes} coaches={coaches} showCoach={coaches.length > 0 && !isSoloOwner(profile?.role, orgMode)} locationScoped={!!here} selectedId={selectedId} onOpen={setSelectedId} />
+            <ClientTable clients={shown} bundleTypes={bundleTypes} coaches={coaches} showCoach={coaches.length > 0 && !isSoloOwner(profile?.role, orgMode)} locationScoped={!!here} selectedId={selectedId} onOpen={setSelectedId} onCheckIn={setCheckInFor} />
           ) : (
             empty
           )}
@@ -181,6 +182,7 @@ export function Members() {
                   {soon && <span className="bq-frontdesk-members-ending-soon"> · {soon.label}</span>}
                   {here && !c.homeLocationId && <span className="bq-frontdesk-members-no-location"> · No location</span>}
                 </div>
+                {plan.left !== undefined && <CapacityBar className="bq-frontdesk-members-client-bar" value={plan.left} tone={soon ? "warning" : "primary"} label="Plan left" />}
               </div>
               <PlanPill client={c} />
               <Icon name="chevron-right" size={16} />

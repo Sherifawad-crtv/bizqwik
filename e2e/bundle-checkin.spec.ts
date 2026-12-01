@@ -19,6 +19,7 @@ test("front desk: checking in a bundle client uses one session and shows what's 
     },
   });
   await page.goto("/checkin");
+  await page.getByPlaceholder("Search by name or phone").fill("Mona");
   await page.getByRole("button", { name: /Mona Samir/ }).click();
   await expect(page.getByText(/Checking in uses 1 session of 10 Classes \(8 → 7 left\)/)).toBeVisible();
   await page.getByRole("button", { name: "Confirm check-in" }).click();
@@ -32,6 +33,7 @@ test("front desk: a used-up bundle shows 'No sessions left' instead of a check-i
     "group-plans/client/cl-1": { activePlan: null, plans: [bundle(0, "finished")] },
   });
   await page.goto("/checkin");
+  await page.getByPlaceholder("Search by name or phone").fill("Mona");
   await page.getByRole("button", { name: /Mona Samir/ }).click();
   const box = page.getByTestId("no-sessions");
   await expect(box).toBeVisible();
@@ -46,7 +48,8 @@ test("front desk: a client with a running plan can be checked in straight from t
     "check-ins": () => ({ body: { checkIn: { id: "ci-1" }, deducted: true, plan: { name: "10 Classes", kind: "bundle", creditsRemaining: 7, creditsTotal: 10 } } }),
   });
   await page.goto("/members");
-  await page.getByRole("button", { name: /Mona Samir/ }).click();
+  await page.getByPlaceholder("Search by name or phone").fill("Mona");
+  await page.getByRole("button", { name: "Mona Samir", exact: true }).click();
   await page.getByRole("button", { name: "Check in", exact: true }).click();
   await page.getByRole("button", { name: "Confirm check-in" }).click();
   await expect(page.getByText("Mona Samir checked in · 7 of 10 sessions left")).toBeVisible();
@@ -55,7 +58,8 @@ test("front desk: a client with a running plan can be checked in straight from t
 test("front desk: the client sheet shows one status, one main action, and tucks the rest under More options", async ({ page }) => {
   await mockBackend(page, "front_desk", { clients: { clients: [client(bundle(8))] } });
   await page.goto("/members");
-  await page.getByRole("button", { name: /Mona Samir/ }).click();
+  await page.getByPlaceholder("Search by name or phone").fill("Mona");
+  await page.getByRole("button", { name: "Mona Samir", exact: true }).click();
   await expect(page.getByRole("button", { name: "Check in", exact: true })).toBeVisible();
   await expect(page.getByText("Issue a refund")).toBeHidden();
   await expect(page.getByText("Assign a coach")).toBeHidden();

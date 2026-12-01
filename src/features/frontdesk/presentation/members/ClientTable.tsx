@@ -1,3 +1,5 @@
+import { CapacityBar } from "../../../../design-system/components/CapacityBar";
+import { Button } from "../../../../design-system/components/Button";
 import { cx } from "../../../../design-system/cx";
 import { PlanPill } from "../../../../shared/components/PlanPill";
 import { endingSoon, planSummary } from "../../../../shared/domain/deskStatus";
@@ -16,6 +18,7 @@ export function ClientTable({
   locationScoped,
   selectedId,
   onOpen,
+  onCheckIn,
 }: {
   clients: ClientWithPackage[];
   bundleTypes: BundleType[];
@@ -26,13 +29,15 @@ export function ClientTable({
   locationScoped: boolean;
   selectedId: string | null;
   onOpen: (id: string) => void;
+  /** Checks the client in without opening them (shown when the row is hovered or focused). */
+  onCheckIn: (c: ClientWithPackage) => void;
 }) {
   return (
     <table className="bq-frontdesk-client-table">
       <thead>
         <tr>
-          {["Client", "Phone", "Plan", "Status", "Ends / left", ...(showCoach ? ["Coach"] : [])].map((h) => (
-            <th key={h} scope="col" className={cx("bq-label", "bq-frontdesk-client-table-head", h === "Coach" && "bq-frontdesk-client-table-coach")}>
+          {["Client", "Phone", "Plan", "Status", "Ends / left", ...(showCoach ? ["Coach"] : []), ""].map((h) => (
+            <th key={h || "action"} scope="col" className={cx("bq-label", "bq-frontdesk-client-table-head", h === "Coach" && "bq-frontdesk-client-table-coach")}>
               {h}
             </th>
           ))}
@@ -58,8 +63,14 @@ export function ClientTable({
               <td className="bq-frontdesk-client-table-cell bq-frontdesk-client-table-detail">
                 {plan.detail}
                 {soon && <span className="bq-frontdesk-client-table-soon"> · {soon.label}</span>}
+                {plan.left !== undefined && <CapacityBar className="bq-frontdesk-client-table-bar" value={plan.left} tone={soon ? "warning" : "primary"} label="Plan left" />}
               </td>
               {showCoach && <td className={cx("bq-frontdesk-client-table-cell", "bq-frontdesk-client-table-coach")}>{coaches.find((k) => k.id === c.assignedCoachId)?.name ?? "—"}</td>}
+              <td className="bq-frontdesk-client-table-cell bq-frontdesk-client-table-action">
+                <Button variant="secondary" size="md" aria-label={`Check in ${c.name}`} onClick={(e) => { e.stopPropagation(); onCheckIn(c); }}>
+                  Check in
+                </Button>
+              </td>
             </tr>
           );
         })}
