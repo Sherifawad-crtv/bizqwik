@@ -107,7 +107,7 @@ export function ExpensesPanel({
         ))}
 </MotionList>
         {expenses.length === 0 && coachPayouts === 0 && (
-          <EmptyState bare icon="cash" title={loaded ? "No expenses this month" : "Loading…"} body="Rent, salaries, utilities — whatever the business spent on. Add the first one below." />
+          <EmptyState compact icon="cash" title={loaded ? "No expenses this month" : "Loading…"} body="Rent, salaries, utilities — whatever the business spent on. Add the first one below." />
         )}
       </Card>
 

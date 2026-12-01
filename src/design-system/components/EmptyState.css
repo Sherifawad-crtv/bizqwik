@@ -32,3 +32,29 @@
   color: var(--color-text-secondary-default);
   max-width: 340px;
 }
+
+/* compact: a section's empty state, one short line and one primary button. */
+.bq-empty-state-compact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4);
+}
+
+.bq-empty-state-compact-title {
+  font: 700 var(--text-subheadline-size)/1.3 var(--font-family-body);
+  color: var(--color-text-primary-default);
+}
+
+.bq-empty-state-compact-body {
+  margin-top: var(--space-0-5);
+  font: 400 var(--text-footnote-size)/1.4 var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+@media (max-width: 640px) {
+  .bq-empty-state-compact {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

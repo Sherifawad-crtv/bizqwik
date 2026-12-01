@@ -50,7 +50,7 @@ export function RecurringPanel({ categories, onChanged, onCategoriesChanged }: {
         })}
 </MotionList>
         {recurring.length === 0 && (
-          <EmptyState bare icon="cash" title={loaded ? "No repeating expenses" : "Loading…"} body="Rent, salaries and anything else that happens every month — set it up once." />
+          <EmptyState compact icon="cash" title={loaded ? "No repeating expenses" : "Loading…"} body="Rent, salaries and anything else that happens every month — set it up once." />
         )}
       </Card>
       <Button className="bq-mb-4" fullWidth size="lg" onClick={() => setEditing(newRecurringTemplate(categories, CURRENT_MONTH))}>

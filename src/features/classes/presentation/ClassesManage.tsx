@@ -9,6 +9,9 @@ import type { GymClass } from "../../../shared/types";
 import { InlineSpinner } from "../../../design-system/components/Spinner";
 import { Button } from "../../../design-system/components/Button";
 import { Icon } from "../../../design-system/components/Icon";
+import { Card } from "../../../design-system/components/Card";
+import { listRowClass } from "../../../design-system/components/ListRow";
+import { RowMenu } from "../../../design-system/components/RowMenu";
 import { ConfirmSheet } from "../../../design-system/components/ConfirmSheet";
 import { ClassRosterSheet } from "../../../shared/classes/ClassRosterSheet";
 import { whenLabel } from "../../../shared/classes/classTime";
@@ -27,6 +30,7 @@ export function ClassesManage() {
   const [newClass, setNewClass] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState<GymClass | null>(null);
   const [roster, setRoster] = useState<GymClass | null>(null);
+  const [showPast, setShowPast] = useState(false);
   useSetHeader({ kicker: "CATALOG", title: "Sessions" }, []);
   useBackAction(() => navigate("/catalog"));
   const isMobile = useIsMobile();
@@ -51,7 +55,7 @@ export function ClassesManage() {
         <div className="bq-grow">
           <div className="bq-classes-manage-heading">Sessions</div>
           <div className="bq-classes-manage-intro">
-            Upcoming sessions from your classes. Tap one to edit just that session.
+            Upcoming sessions from your classes. Tap one to see who is booked; the ⋯ edits or cancels it.
           </div>
         </div>
         <Button className="bq-flex-none" variant="secondary" onClick={() => setForm(emptyForm())}>
@@ -68,38 +72,22 @@ export function ClassesManage() {
         <EmptyState icon="calendar" title="No sessions yet" body="Sessions come from your recurring classes. Add a class and its upcoming sessions appear here." action={{ label: "+ New class", onClick: () => setNewClass(true) }} />
       )}
 
-      {scheduled.length > 0 && (
-        <div className="bq-stack">
-          {scheduled.map((c) => (
-            <ClassCard key={c.id} c={c} onEdit={() => setForm(formOf(c))} onRoster={() => setRoster(c)} />
-          ))}
+      {scheduled.length > 0 && <SessionList sessions={scheduled} onEdit={(c) => setForm(formOf(c))} onRoster={setRoster} onCancel={setConfirmCancel} />}
+
+      {past.length > 0 && (
+        <div className="bq-classes-manage-group">
+          <Button variant="quiet" size="md" onClick={() => setShowPast((v) => !v)} aria-expanded={showPast}>
+            {showPast ? "Hide" : "Show"} the last 2 weeks ({past.length})
+          </Button>
+          {showPast && <SessionList sessions={past} onRoster={setRoster} />}
         </div>
       )}
 
-      {past.length > 0 && (
-        <>
-          <div className="bq-classes-manage-group-label">
-            LAST 2 WEEKS · {past.length}
-          </div>
-          <div className="bq-stack">
-            {past.map((c) => (
-              <ClassCard key={c.id} c={c} onRoster={() => setRoster(c)} />
-            ))}
-          </div>
-        </>
-      )}
-
       {cancelled.length > 0 && (
-        <>
-          <div className="bq-classes-manage-group-label">
-            CANCELLED · {cancelled.length}
-          </div>
-          <div className="bq-stack">
-            {cancelled.map((c) => (
-              <ClassCard key={c.id} c={c} />
-            ))}
-          </div>
-        </>
+        <div className="bq-classes-manage-group">
+          <div className="bq-label">CANCELLED · {cancelled.length}</div>
+          <SessionList sessions={cancelled} />
+        </div>
       )}
 
       <ClassSheet
@@ -141,41 +129,36 @@ export function ClassesManage() {
   );
 }
 
-function ClassCard({ c, onEdit, onRoster }: { c: GymClass; onEdit?: () => void; onRoster?: () => void }) {
-  const cancelled = c.status === "cancelled";
+/** Sessions as rows, not cards: the whole row opens the roster; edit and cancel live in the "⋯" menu. */
+function SessionList({ sessions, onEdit, onRoster, onCancel }: { sessions: GymClass[]; onEdit?: (c: GymClass) => void; onRoster?: (c: GymClass) => void; onCancel?: (c: GymClass) => void }) {
   return (
-    <div
-      className="bq-card bq-card--sm" style={{ opacity: cancelled ? 0.55 : 1 }}
-    >
-      <div className="bq-flex bq-items-center bq-gap-3" onClick={onEdit} style={{ cursor: onEdit ? "pointer" : "default" }}>
-        <div className="bq-grow">
-          <div className="bq-classes-manage-class-card-title" style={{ textDecoration: cancelled ? "line-through" : "none" }}>{c.title}</div>
-          <div className="bq-classes-manage-class-card-when">{whenLabel(c.startsAt)}</div>
-          {!cancelled && (c.bookedCount ?? 0) > 0 && (
-            <div className="bq-classes-manage-class-card-seats">
-              {c.bookedCount} booked · {c.planSeats ?? 0} on a plan · {c.dropInSeats ?? 0} drop-in
-            </div>
-          )}
-          {c.description && (
-            <div className="bq-classes-manage-class-card-description">
-              {c.description}
-            </div>
-          )}
-        </div>
-        <div className="bq-flex-none bq-text-right">
-          <div className="tabular bq-classes-manage-class-card-price">{c.price > 0 ? egp(c.price) : "Free"}</div>
-          <div className="bq-classes-manage-class-card-price-label">DROP-IN</div>
-          {onEdit && <div className="bq-classes-manage-class-card-edit-hint">EDIT</div>}
-        </div>
-      </div>
-      {onRoster && (
-        <button className="bq-classes-manage-class-card-roster-btn"
-          type="button"
-          onClick={onRoster}
-        >
-          View roster
-        </button>
-      )}
-    </div>
+    <Card pad="none" className="bq-overflow-hidden">
+      {sessions.map((c, i) => {
+        const cancelled = c.status === "cancelled";
+        const items = [
+          ...(onEdit ? [{ label: "Edit this session", icon: "pencil" as const, onClick: () => onEdit(c) }] : []),
+          ...(onRoster ? [{ label: "View roster", icon: "clients" as const, onClick: () => onRoster(c) }] : []),
+          ...(onCancel ? [{ label: "Cancel this session", icon: "close" as const, danger: true, onClick: () => onCancel(c) }] : []),
+        ];
+        return (
+          <div key={c.id} className={listRowClass(i < sessions.length - 1, "regular", "bq-classes-manage-row")} data-cancelled={cancelled || undefined}>
+            <button type="button" className="bq-plain bq-grow bq-classes-manage-row-main" disabled={!onRoster} onClick={() => onRoster?.(c)}>
+              <span className="bq-classes-manage-row-title">{c.title}</span>
+              <span className="bq-note">{whenLabel(c.startsAt)}</span>
+              {!cancelled && (c.bookedCount ?? 0) > 0 && (
+                <span className="bq-note">
+                  {c.bookedCount} booked · {c.planSeats ?? 0} on a plan · {c.dropInSeats ?? 0} drop-in
+                </span>
+              )}
+            </button>
+            <span className="bq-classes-manage-row-price">
+              <span className="tabular bq-classes-manage-row-amount">{c.price > 0 ? egp(c.price) : "Free"}</span>
+              <span className="bq-label">DROP-IN</span>
+            </span>
+            {items.length > 0 && <RowMenu label={`${c.title} actions`} items={items} />}
+          </div>
+        );
+      })}
+    </Card>
   );
 }

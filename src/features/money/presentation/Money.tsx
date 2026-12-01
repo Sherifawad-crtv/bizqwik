@@ -85,7 +85,7 @@ export function Money() {
               </button>
             ))}
             {data.txns.length === 0 && (
-              <EmptyState bare icon="inbox" title="No transactions yet" body="Sales and refunds are listed here with how each was paid." />
+              <EmptyState compact icon="inbox" title="No transactions yet" body="Sales and refunds are listed here with how each was paid." />
             )}
           </Card>
         </>

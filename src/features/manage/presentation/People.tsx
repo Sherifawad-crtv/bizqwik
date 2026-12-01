@@ -51,7 +51,7 @@ export function PeoplePanel() {
           </button>
         ))}
         {people.length === 0 && (
-          <EmptyState bare icon="coaches" title="No one has joined yet" body="People appear here once they accept an invite and sign up. Send invites from the Invites tab." />
+          <EmptyState compact icon="coaches" title="No one has joined yet" body="People appear here once they accept an invite and sign up. Send invites from the Invites tab." />
         )}
       </div>
 

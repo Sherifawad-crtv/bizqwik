@@ -90,7 +90,7 @@ export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { re
 
       <SectionCard title="WHERE THE MONEY WENT" sub={`${monthLabel(current.month).toUpperCase()} · EGP`}>
         {report.expensesBySource.length === 0 ? (
-          <EmptyState bare icon="insights" title="No expenses this month" body="Coach payouts and whatever you log show up here, largest first." />
+          <EmptyState compact icon="insights" title="No expenses this month" body="Coach payouts and whatever you log show up here, largest first." />
         ) : (
           <div className="bq-stack">
             {report.expensesBySource.map((s) => (

@@ -139,7 +139,7 @@ export function Oversight() {
 
           <SectionCard title="BY COACH" sub="PRIVATE TRAINING SOLD · WHAT THEY EARNED">
             {report.byCoach.length === 0 ? (
-              <EmptyState bare icon="coaches" title="No coach activity in this period" body="Coaches appear here once they sell PT or get paid for sessions in these months." />
+              <EmptyState compact icon="coaches" title="No coach activity in this period" body="Coaches appear here once they sell PT or get paid for sessions in these months." />
             ) : (
               <div className="bq-flex bq-col">
                 <div className="bq-money-oversight-coach-headers">
