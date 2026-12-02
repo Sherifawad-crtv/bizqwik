@@ -169,6 +169,9 @@ A value between two steps goes to the nearest one; a tie goes to the multiple of
 | `--size-form` | 640 | max width of a settings or form page on desktop (Account) |
 | `--size-aside` | 400 | width of the side column on a desktop page (next to the main column) |
 | `--size-column` | 420 | max width of one-column content: sheets, the QR scanner, phone sign-in cards, the floating bookings bar |
+| `--size-label-column` | 110 | width of the label column in a detail sheet's label / value rows |
+| `--size-tile-min` | 140 | narrowest a summary tile gets before the row wraps (or scrolls sideways on a phone) |
+| `--size-kpi-min` | 150 | narrowest a KPI tile gets before the row wraps |
 | `--size-logo-auth-min` / `-max` | 34 / 42 | the sign-in screens' logo height, narrowest phone to wide screen |
 
 A size used in one place stays a plain value; a size that repeats gets a token here.

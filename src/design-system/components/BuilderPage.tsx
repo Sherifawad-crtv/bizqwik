@@ -27,6 +27,7 @@ export function BuilderPage({
   sections,
   error,
   busy,
+  canSave = true,
   saveLabel,
   onSave,
   confirmed,
@@ -41,6 +42,8 @@ export function BuilderPage({
   sections: BuilderSection[];
   error?: string | null;
   busy: boolean;
+  /** The fields are valid: Save stays disabled until they are. */
+  canSave?: boolean;
   saveLabel: string;
   onSave: () => void;
   /** The save went through: show the check for a moment (the sheet hook drives this). */
@@ -65,7 +68,7 @@ export function BuilderPage({
             <div className="bq-flex bq-col bq-gap-3">{sections.map((s) => <div key={s.id} className="bq-builder-page-flat">{s.children}</div>)}</div>
             {footnote && <div className="bq-builder-page-footnote">{footnote}</div>}
             {error && <div className="bq-error bq-error--spaced bq-rise">{error}</div>}
-            <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={onSave}>
+            <Button className="bq-mt-4" fullWidth size="lg" disabled={busy || !canSave} onClick={onSave}>
               {busy ? "Saving…" : saveLabel}
             </Button>
             <Button className="bq-mt-2" variant="secondary" fullWidth onClick={onClose} disabled={busy}>
@@ -92,7 +95,7 @@ export function BuilderPage({
         <Button variant="secondary" size="md" onClick={onClose} disabled={busy}>
           Close
         </Button>
-        <Button size="md" onClick={onSave} disabled={busy || confirmed}>
+        <Button size="md" onClick={onSave} disabled={busy || confirmed || !canSave}>
           {busy ? "Saving…" : saveLabel}
         </Button>
       </div>

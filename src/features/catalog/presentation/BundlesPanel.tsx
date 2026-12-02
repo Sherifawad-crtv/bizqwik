@@ -15,7 +15,7 @@ import { Spinner } from "../../../design-system/components/Spinner";
 import { useSheetSuccess } from "../../../design-system/components/useSheetSuccess";
 import { useAuth } from "../../../shared/session/auth";
 import { MotionList } from "../../../design-system/components/MotionList";
-import { NO_EXPIRY_DAYS, bundlesOnSale, expiryText } from "../domain/catalog";
+import { NO_EXPIRY_DAYS, bundlesOnSale, checkBundle, expiryText } from "../domain/catalog";
 import { useBundleActions, useBundleTypes, useCatalogHere } from "./hooks/useCatalog";
 import "./BundlesPanel.css";
 
@@ -130,6 +130,7 @@ export function BundleSheet({ open, bundleType: bundleTypeProp, onClose }: { ope
       kicker={bundleType ? "EDIT BUNDLE" : "NEW BUNDLE"}
       title={bundleType ? bundleType.name : "New bundle"}
       busy={busy}
+      canSave={checkBundle(name, price, sessionsIncluded, expiryDays, bundleSolo, locations.length > 0, locationId).ok}
       error={error}
       saveLabel={bundleType ? "Save changes" : "Create bundle"}
       onSave={save}

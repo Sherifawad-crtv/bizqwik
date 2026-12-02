@@ -1,9 +1,13 @@
 /* Styles for Accounting.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
 /* A wide desk: the P&L on the left, the month's expenses on the right. */
-.bq-accounting-accounting-rise[data-panes="two"] {
+.bq-accounting-rise[data-panes="two"] {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: var(--space-5);
   align-items: start;
+}
+
+.bq-accounting-pane {
+  min-width: 0;
 }

@@ -75,7 +75,8 @@ test("part payments: can't pay more than what's left", async ({ page }) => {
   await page.goto(`/pay/c1`, { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /Record another payment/ }).click();
   await page.getByLabel("AMOUNT (EGP)").fill("5000");
-  await page.getByRole("button", { name: /Record payment/ }).last().click();
+  // The button stays off and the sheet says why, so nothing is sent.
   await expect(page.getByText("Only 4,560 EGP is left to pay.")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Record payment/ }).last()).toBeDisabled();
   expect(posted).toHaveLength(0);
 });

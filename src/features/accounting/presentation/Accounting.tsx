@@ -53,9 +53,9 @@ export function Accounting() {
 
       {tab !== "recurring" && <YearMonthStrip months={months} value={month} onChange={setMonth} currentMonth={CURRENT_MONTH} />}
 
-      <div key={tab} className="bq-rise bq-accounting-accounting-rise" data-panes={wide && tab === "pnl" ? "two" : undefined}>
+      <div key={tab} className="bq-rise bq-accounting-rise" data-panes={wide && tab === "pnl" ? "two" : undefined}>
         {tab === "pnl" && (
-          <div className="bq-accounting-accounting-pane">
+          <div className="bq-accounting-pane">
             <PnlPanel
               report={pnl}
               loading={!pnl}
@@ -71,7 +71,7 @@ export function Accounting() {
           </div>
         )}
         {(tab === "expenses" || (wide && tab === "pnl")) && (
-          <div className="bq-accounting-accounting-pane">
+          <div className="bq-accounting-pane">
             <ExpensesPanel
               month={month}
               categories={categories}

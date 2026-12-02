@@ -37,8 +37,8 @@ export function RecordPaymentSheet({ open, onClose, row, month }: { open: boolea
 
   const amt = Number(amount);
   const leftAfter = leftAfterPaying(row.remaining, amount);
+  const checked = checkPayment(amount, date, row.remaining, todayIso());
   const submit = async () => {
-    const checked = checkPayment(amount, date, row.remaining, todayIso());
     if (!checked.ok) return setError(checked.error);
     const remaining = await pay({ amount: checked.value.amount, date, method, note: note.trim() || undefined });
     if (remaining === null) return;
@@ -78,8 +78,10 @@ export function RecordPaymentSheet({ open, onClose, row, month }: { open: boolea
           <div className="bq-coaches-pay-sheet-left-after">
             {Number.isFinite(leftAfter) && leftAfter > 0 ? `${fmt(leftAfter)} EGP will still be left to pay.` : leftAfter === 0 ? "This pays the month in full." : ""} The coach is notified.
           </div>
-          {error && <div  className="bq-error bq-error--spaced bq-rise">{error}</div>}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={submit}>
+          {/* Why Record payment is off, said as soon as the amount or date is wrong. */}
+          {!checked.ok && amount.trim() !== "" && <div className="bq-error bq-error--spaced bq-rise">{checked.error}</div>}
+          {error && <div className="bq-error bq-error--spaced bq-rise">{error}</div>}
+          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy || !checked.ok} onClick={submit}>
             {busy ? "Working…" : `Record payment · ${Number.isFinite(amt) && amt > 0 ? fmt(amt) : "0"} EGP`}
           </Button>
           <Button className="bq-mt-2" variant="quiet" fullWidth onClick={onClose} disabled={busy}>Cancel</Button>

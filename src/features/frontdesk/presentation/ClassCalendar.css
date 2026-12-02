@@ -38,7 +38,7 @@
 
 .bq-frontdesk-class-calendar-screen-title {
   flex: 1;
-  min-width: 140px;
+  min-width: var(--size-tile-min);
   font: 800 var(--text-title-3-size) var(--font-family-body);
   letter-spacing: -.01em;
 }

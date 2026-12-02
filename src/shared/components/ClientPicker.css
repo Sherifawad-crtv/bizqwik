@@ -13,8 +13,8 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
   border-radius: var(--radius-full);
   background: var(--color-bg-fill-accent-default);
   color: var(--color-bg-fill-primary-active);

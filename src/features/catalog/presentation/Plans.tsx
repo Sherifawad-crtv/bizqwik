@@ -18,7 +18,7 @@ import { EmptyRow } from "./shared";
 import { SectionHeader } from "../../../design-system/components/SectionHeader";
 import { MotionList } from "../../../design-system/components/MotionList";
 import { Tag } from "../../../design-system/components/Tag";
-import { plansOnSale, sharedSplit } from "../domain/catalog";
+import { checkPlan, plansOnSale, sharedSplit } from "../domain/catalog";
 import { useCatalogHere, usePlanActions, usePlanTypes } from "./hooks/useCatalog";
 import "./Plans.css";
 
@@ -163,6 +163,7 @@ export function PlanTypeSheet({ open, kind: kindProp, planType: planTypeProp, on
       kicker={planType ? `EDIT ${noun.toUpperCase()}` : isBundle ? "NEW CLASS BUNDLE" : "NEW MEMBERSHIP"}
       title={planType ? planType.name : isBundle ? "New bundle" : "New membership"}
       busy={busy}
+      canSave={checkPlan({ kind, name, price, months, credits, invitations, shared, locationId }, locations.length > 0).ok}
       error={error}
       saveLabel={planType ? "Save changes" : `Create ${noun}`}
       onSave={save}

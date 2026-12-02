@@ -41,7 +41,7 @@
 
 .bq-money-oversight-kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  grid-template-columns: repeat(auto-fit,minmax(var(--size-kpi-min),1fr));
   gap: var(--space-2);
   margin-bottom: var(--space-4);
 }

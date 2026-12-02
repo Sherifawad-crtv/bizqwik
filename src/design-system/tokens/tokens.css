@@ -76,6 +76,9 @@
   --size-dashboard: 1100px; /** max width of a desktop dashboard page, two columns inside it (the front desk home) */
   --size-form: 640px; /** max width of a settings or form page on desktop (Account) */
   --size-aside: 400px; /** width of the side column on a desktop page (next to the main column) */
+  --size-label-column: 110px; /** width of the label column in a detail sheet's label / value rows */
+  --size-tile-min: 140px; /** narrowest a summary tile gets before the row wraps (or scrolls sideways on a phone) */
+  --size-kpi-min: 150px; /** narrowest a KPI tile gets before the row wraps */
   --size-logo-auth-min: 34px; /** the sign-in screens' logo height on the narrowest phones */
   --size-logo-auth-max: 42px; /** the sign-in screens' logo height on wide screens (it scales with the width in between) */
   --size-control: 48px; /** height of a standard button, and of controls that sit beside one */

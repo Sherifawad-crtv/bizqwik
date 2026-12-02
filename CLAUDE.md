@@ -43,7 +43,7 @@
   public library classes listed in `DESIGN_SYSTEM.md`, or make a shared component.
 - Sizes that have a token use it (`--size-control` 48px, `--size-control-md`
   40px, `--size-control-sm` 36px, `--size-touch` 44px, `--size-column` 420px, `--size-page` 1360px (desktop content),
-  `--size-aside` 400px (desktop side column), `--size-form` 640px (desktop settings page), `--size-dashboard` 1100px (desktop dashboard), `--size-nav` 220px (builder page section nav),
+  `--size-aside` 400px (desktop side column), `--size-form` 640px (desktop settings page), `--size-dashboard` 1100px (desktop dashboard), `--size-nav` 220px (builder page section nav), `--size-label-column` 110px, `--size-tile-min` 140px, `--size-kpi-min` 150px,
   `--size-logo-auth-min/max`); a new size that repeats gets a token in `tokens.json`.
 - These three rules are not checked automatically: check every new or changed
   class and size against them while writing it, and fix it in the same change.

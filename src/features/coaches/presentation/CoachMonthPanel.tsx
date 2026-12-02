@@ -14,7 +14,7 @@ import { Button } from "../../../design-system/components/Button";
 import { Icon } from "../../../design-system/components/Icon";
 import { Spinner } from "../../../design-system/components/Spinner";
 import { Num } from "../../../design-system/components/Num";
-import "./CoachDetail.css";
+import "./CoachMonthPanel.css";
 
 /** One coach's month: who they are, what they earned, their days, and the actions to settle it. The routed
  * page and the desktop Team screen's detail pane both show this. `embedded` is the pane: no back button, and
@@ -63,7 +63,7 @@ export function CoachMonthPanel({ coachId, month, back, embedded = false }: { co
   return (
     <div>
       {!isMobile && back && (
-        <button className="bq-coaches-coach-detail-back" onClick={back.onClick}>
+        <button className="bq-coaches-coach-month-panel-back" onClick={back.onClick}>
           <Icon name="chevron-left" size={16} /> {back.label}
         </button>
       )}
@@ -71,7 +71,7 @@ export function CoachMonthPanel({ coachId, month, back, embedded = false }: { co
       <div className="bq-flex bq-items-center bq-gap-3 bq-mb-4">
         <Avatar name={row.name} size={44} src={row.avatarUrl} />
         <div>
-          <div className="bq-coaches-coach-detail-name">{row.name}</div>
+          <div className="bq-coaches-coach-month-panel-name">{row.name}</div>
           <div className="bq-note">{row.tierName ?? "No tier"} · {row.email}</div>
         </div>
       </div>
@@ -109,14 +109,14 @@ export function CoachMonthPanel({ coachId, month, back, embedded = false }: { co
       </div>
       )}
       {actionError && (
-        <div className="bq-rise bq-coaches-coach-detail-error">
+        <div className="bq-rise bq-coaches-coach-month-panel-error">
           {actionError}
         </div>
       )}
 
-      <div className="bq-coaches-coach-detail-days">
+      <div className="bq-coaches-coach-month-panel-days">
         <span className="bq-label">DAYS LOGGED</span>
-        <span className="bq-coaches-coach-detail-days-count">
+        <span className="bq-coaches-coach-month-panel-days-count">
           {daysLogged(sessions)} {daysLogged(sessions) === 1 ? "DAY" : "DAYS"}
         </span>
       </div>

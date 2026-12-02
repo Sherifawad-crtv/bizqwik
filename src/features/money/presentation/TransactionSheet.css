@@ -25,7 +25,7 @@
 }
 
 .bq-money-transaction-sheet-key {
-  width: 110px;
+  width: var(--size-label-column);
   flex: none;
   font: 700 var(--text-caption-2-size) var(--font-family-mono);
   letter-spacing: .08em;

@@ -2,7 +2,7 @@
 
 .bq-coaches-rollup-table-desktop-row {
   display: grid;
-  grid-template-columns: 2fr 1.3fr 1fr 1.1fr 36px;
+  grid-template-columns: 2fr 1.3fr 1fr 1.1fr var(--size-control-sm);
   gap: var(--space-3);
   padding: var(--space-4) var(--space-5);
   border-bottom: var(--border-divider);
@@ -42,7 +42,7 @@
 
 .bq-coaches-rollup-table-column-headers {
   display: grid;
-  grid-template-columns: 2fr 1.3fr 1fr 1.1fr 36px;
+  grid-template-columns: 2fr 1.3fr 1fr 1.1fr var(--size-control-sm);
   gap: var(--space-3);
   padding: var(--space-2) var(--space-5);
   background: var(--color-bg-surface-secondary-default);

@@ -26,3 +26,19 @@ test("catalog: plans and PT packages taken off sale don't show", async ({ page }
   await expect(page.getByText("PT - 10 Sessions")).toBeVisible();
   await expect(page.getByText("PT 6 Weeks shared")).toHaveCount(0);
 });
+
+test("catalog: a new bundle's Create button stays off until the fields are valid", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await mockBackend(page, "dept_head", { "plan-types": { planTypes: PLAN_TYPES }, "class-series": { series: [] }, "bundle-types": { bundleTypes: BUNDLES } });
+  await page.goto("/catalog");
+  await page.getByRole("button", { name: "PT BUNDLES" }).click();
+  await page.getByRole("button", { name: "+ New bundle" }).first().click();
+  const create = page.getByRole("button", { name: "Create bundle" });
+  await expect(create).toBeDisabled();
+  await page.getByLabel("NAME").fill("12-Session Pack");
+  await page.getByLabel("SESSIONS INCLUDED").fill("12");
+  await page.getByLabel(/^PRICE/).fill("5000");
+  await expect(create).toBeDisabled(); // still missing the expiry
+  await page.getByLabel(/^EXPIRES AFTER/).fill("45");
+  await expect(create).toBeEnabled();
+});
