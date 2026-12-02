@@ -1,0 +1,36 @@
+/* Styles for PaySheet.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-coaches-pay-sheet-title {
+  font: 800 var(--text-title-1-size)/1.2 var(--font-family-body);
+  letter-spacing: -.02em;
+  margin: var(--space-1) 0 var(--space-1);
+}
+
+.bq-coaches-pay-sheet-summary {
+  font: 400 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+  margin-bottom: var(--space-4);
+}
+
+.bq-coaches-pay-sheet-quick-amount {
+  border: var(--border-outline);
+  background: var(--color-bg-surface-secondary-default);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-4);
+  font: 600 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+  cursor: pointer;
+}
+
+.bq-coaches-pay-sheet-method-label {
+  font: 700 var(--text-caption-2-size) var(--font-family-mono);
+  letter-spacing: .08em;
+  color: var(--color-text-tertiary-default);
+  margin: 0 var(--space-0-5) var(--space-1-5);
+}
+
+.bq-coaches-pay-sheet-left-after {
+  font: 400 var(--text-caption-1-size)/1.5 var(--font-family-body);
+  color: var(--color-text-tertiary-default);
+  margin: var(--space-2) var(--space-0-5) 0;
+}

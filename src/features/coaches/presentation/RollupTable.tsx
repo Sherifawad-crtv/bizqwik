@@ -2,6 +2,7 @@ import { cx } from "../../../design-system/cx";
 import { Avatar } from "../../../design-system/components/Avatar";
 import { StatePill } from "../../../shared/components/StatePill";
 import { Icon } from "../../../design-system/components/Icon";
+import { RowMenu, type RowMenuItem } from "../../../design-system/components/RowMenu";
 import { EmptyState } from "../../../design-system/components/EmptyState";
 import type { ComponentProps } from "react";
 
@@ -21,6 +22,8 @@ export interface ListRow {
   state?: State;
   amount: number;
   onClick?: () => void;
+  /** The ⋯ menu at the end of the row (e.g. Record payment). Tapping the row still opens it. */
+  actions?: { label: string; items: RowMenuItem[] };
 }
 
 function DesktopRow({ r }: { r: ListRow }) {
@@ -40,7 +43,7 @@ function DesktopRow({ r }: { r: ListRow }) {
       <div>{r.state && <StatePill state={r.state} />}</div>
       <div className="tabular bq-stat-sm bq-text-right">{egp(r.amount)}</div>
       <div className="bq-flex bq-justify-end bq-fg-tertiary">
-        {r.onClick && <Icon name="chevron-right" size={16} />}
+        {r.actions ? <RowMenu label={r.actions.label} items={r.actions.items} /> : r.onClick && <Icon name="chevron-right" size={16} />}
       </div>
     </div>
   );
@@ -81,10 +84,14 @@ export function RollupTable({
                 {r.state && <StatePill state={r.state} label={r.sub} />}
               </div>
             </div>
-            {r.onClick && (
-              <span className="bq-flex-none bq-fg-tertiary bq-flex">
-                <Icon name="chevron-right" size={16} />
-              </span>
+            {r.actions ? (
+              <RowMenu label={r.actions.label} items={r.actions.items} />
+            ) : (
+              r.onClick && (
+                <span className="bq-flex-none bq-fg-tertiary bq-flex">
+                  <Icon name="chevron-right" size={16} />
+                </span>
+              )
             )}
           </div>
         ))}

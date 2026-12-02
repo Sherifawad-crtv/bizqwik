@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../shared/session/auth";
 import { useSetHeader } from "../../../shared/screen/header";
-import { fmt, monthLabel } from "../../../shared/format";
+import { fmt, monthLabel, monthShort } from "../../../shared/format";
 import { dueByMonth, isPartPaid, monthStatus, sumRemaining, sumSessions } from "../domain/payroll";
+import { RecordPaymentSheet } from "./PaySheet";
 import { CURRENT_MONTH, usePayableYear } from "./hooks/useCoaches";
 import { HomeAvatar } from "../../../shared/components/HomeAvatar";
 import { MoneyHero } from "../../../design-system/components/MoneyHero";
@@ -36,6 +38,8 @@ export function Pay() {
   const { profile } = useAuth();
   const navigate = useNavigate();
 
+  const [paying, setPaying] = useState<{ row: Rollup; month: string } | null>(null);
+  const [payOpen, setPayOpen] = useState(false);
   const data = usePayableYear();
 
   useSetHeader({ kicker: "SETTLED · READY", title: "To Pay" }, []);
@@ -48,20 +52,35 @@ export function Pay() {
   const dueRows = due.flatMap((m) => m.rows);
   const thisMonth = data.find((m) => m.month === CURRENT_MONTH)?.rows ?? [];
 
-  const listRows = (month: string, rows: Rollup[]): ListRow[] =>
-    rows.map((r) => ({
-      id: r.coachId,
+  const listRows = (rows: { month: string; row: Rollup }[]): ListRow[] =>
+    rows.map(({ month, row: r }) => ({
+      id: `${month}:${r.coachId}`,
       name: r.name,
       avatarUrl: r.avatarUrl,
       title: r.name,
-      meta: `${r.count} ${r.count === 1 ? "session" : "sessions"} · ${r.tierName ?? "No tier"}`,
+      meta: `${monthShort(month)} · ${r.count} ${r.count === 1 ? "session" : "sessions"}`,
       sub: isPartPaid(r)
         ? `PART PAID · ${fmt(r.paidAmount)} OF ${fmt(r.total)}`
         : `SETTLED ${r.settledAt ? new Date(r.settledAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" }).toUpperCase() : ""}`.trim(),
       state: r.state,
       amount: r.remaining,
       onClick: () => navigate(`/pay/${r.coachId}`, { state: { month, from: "pay" } }),
+      // Paying never happens from a stray tap: it opens the payment sheet (amount, date, method) first.
+      actions: {
+        label: `${r.name} actions`,
+        items: [
+          { label: "Record payment", icon: "cash", onClick: () => { setPaying({ row: r, month }); setPayOpen(true); } },
+          { label: "View breakdown", icon: "chevron-right", onClick: () => navigate(`/pay/${r.coachId}`, { state: { month, from: "pay" } }) },
+        ],
+      },
     }));
+
+  // Awaiting pay first, then part paid; oldest month first within each.
+  const entries = due.flatMap((m) => m.rows.map((row) => ({ month: m.month, row })));
+  const groups = [
+    { key: "awaiting", label: "AWAITING PAY", entries: entries.filter((e) => !isPartPaid(e.row)) },
+    { key: "part", label: "PART PAID", entries: entries.filter((e) => isPartPaid(e.row)) },
+  ].filter((g) => g.entries.length > 0);
 
   return (
     <div>
@@ -84,22 +103,24 @@ export function Pay() {
         <span className="bq-note">{dueRows.length} due</span>
       </div>
 
-      {due.length === 0 ? (
-        <RollupTable colA="PAYEE" colB="METHOD" rows={[]} empty={{ icon: "topay", title: "Nothing to pay right now", body: "A coach appears here once a head settles their month. Paid months move to History." }} />
+      {groups.length === 0 ? (
+        <RollupTable colA="PAYEE" colB="MONTH" rows={[]} empty={{ icon: "topay", title: "Nothing to pay right now", body: "A coach appears here once a head settles their month. Paid months move to History." }} />
       ) : (
-        due.map((m) => (
-          <div className="bq-mb-4" key={m.month}>
+        groups.map((g) => (
+          <div className="bq-mb-4" key={g.key}>
             <div className="bq-coaches-pay-month-header">
-              <span className="bq-label">{monthLabel(m.month).toUpperCase()}</span>
-              <span className="tabular bq-coaches-pay-month-total">{fmt(sumRemaining(m.rows))} EGP</span>
+              <span className="bq-label">{g.label}</span>
+              <span className="tabular bq-coaches-pay-month-total">{fmt(sumRemaining(g.entries.map((e) => e.row)))} EGP</span>
             </div>
-            <RollupTable colA="PAYEE" colB="METHOD" rows={listRows(m.month, m.rows)} />
+            <RollupTable colA="PAYEE" colB="MONTH" rows={listRows(g.entries)} />
           </div>
         ))
       )}
       <div className="bq-coaches-pay-hint">
-        {dueRows.length > 0 ? "Tap a payee to see the full breakdown before paying." : null}
+        {dueRows.length > 0 ? "Tap a payee to see the full breakdown, or use ⋯ to record a payment." : null}
       </div>
+      {/* Stays mounted after it closes so the sheet can slide away. */}
+      {paying && <RecordPaymentSheet open={payOpen} row={paying.row} month={paying.month} onClose={() => setPayOpen(false)} />}
     </div>
   );
 }
