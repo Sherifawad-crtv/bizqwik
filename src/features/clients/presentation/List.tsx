@@ -31,7 +31,10 @@ export function ClientList({
   const isMobile = useIsMobile();
   // ?filter=soon arrives from "Needs you" on the founder's Overview: running plans that end within 7 days.
   const [params] = useSearchParams();
-  const [filters, setFilters] = useState<ClientFilters>(() => (params.get("filter") === "soon" ? ({ ...NO_FILTERS, status: "active", expiry: "7" } as ClientFilters) : NO_FILTERS));
+  const [filters, setFilters] = useState<ClientFilters>(() => {
+    const start = showAssignedCoach ? NO_FILTERS : ({ ...NO_FILTERS, sort: "attention" } as ClientFilters); // a coach starts with who needs attention
+    return params.get("filter") === "soon" ? ({ ...start, status: "active", expiry: "7" } as ClientFilters) : start;
+  });
   const [selected, setSelected] = useState<ClientWithPackage | null>(null);
   const [editing, setEditing] = useState<ClientWithPackage | null>(null);
   const [deleting, setDeleting] = useState<ClientWithPackage | null>(null);
@@ -48,7 +51,7 @@ export function ClientList({
   return (
     <div>
       {clients.length > 0 && <ClientFilterBar clients={clients} filters={filters} onChange={setFilters} coaches={coachChoices} />}
-      {!isMobile && <OverviewCards clients={clients} showGroupPlans={canManage} onPick={(patch) => setFilters({ ...patch, sort: filters.sort } as ClientFilters)} />}
+      {clients.length > 0 && <OverviewCards strip={isMobile} clients={clients} showGroupPlans={canManage && !isMobile} onPick={(patch) => setFilters({ ...patch, sort: filters.sort } as ClientFilters)} />}
       {canManage && !isMobile && (
         <div className="bq-clients-list-desk-note">
           New clients, plans and packages are handled at the front desk.

@@ -15,7 +15,7 @@ const STATUS_CHIPS: { value: StatusFilter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "active", label: "Active" },
   { value: "low", label: "Low" },
-  { value: "ended", label: "Ended" },
+  { value: "ended", label: "Expired + exhausted" },
   { value: "none", label: "No plan" },
 ];
 
@@ -31,6 +31,7 @@ const EXPIRY_OPTIONS: { value: ExpiryFilter; label: string }[] = [
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "name", label: "Name" },
+  { value: "attention", label: "Needs attention first" },
   { value: "expiry", label: "Expiry · soonest" },
   { value: "expiry_late", label: "Expiry · latest" },
   { value: "left", label: "Sessions left · fewest" },

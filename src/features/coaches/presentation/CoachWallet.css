@@ -27,3 +27,14 @@
   font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
 }
+
+.bq-coaches-coach-wallet-month {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.bq-coaches-coach-wallet-rate {
+  margin: var(--space-2) var(--space-1) var(--space-4);
+}

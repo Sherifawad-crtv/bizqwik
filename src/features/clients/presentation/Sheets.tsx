@@ -82,7 +82,7 @@ export function ClientDetailSheet({
 
               <div className="bq-clients-detail-field">
                 <div className="bq-label">COACH</div>
-                <div className="bq-clients-detail-field-value">{coachName(client.assignedCoachId) ?? "Unassigned"}</div>
+                <div className="bq-clients-detail-field-value">{client.assignedCoachId && client.assignedCoachId === myId ? "You" : (coachName(client.assignedCoachId) ?? "Unassigned")}</div>
               </div>
 
               {role === "dept_head" && (

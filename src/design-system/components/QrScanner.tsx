@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { findWideLens, setCameraZoom, startQrCamera, type WideLens } from "./qrCamera";
 import { Icon } from "./Icon";
 import { Button } from "./Button";
+import { TextField } from "./FormField";
 
 const REGION_ID = "bq-qr-reader";
 
@@ -41,8 +42,10 @@ function cameraError(err: unknown): string {
 /** Full-screen camera that reads one QR code and hands back its text.
  * Tests (no camera) can feed a code with
  * `window.dispatchEvent(new CustomEvent("bq-test-scan", { detail: "…" }))`. */
-export function QrScanner({ title, hint, onClose, onScan }: { title: string; hint: string; onClose: () => void; onScan: (text: string) => void }) {
+export function QrScanner({ title, hint, onClose, onScan, manual = false }: { title: string; hint: string; onClose: () => void; onScan: (text: string) => void; /** Offer "Enter code instead": the same code, typed or pasted. When the camera is unavailable this is the main control. */ manual?: boolean }) {
   const [error, setError] = useState<string | null>(null);
+  const [typing, setTyping] = useState(false);
+  const [code, setCode] = useState("");
   const [attempt, setAttempt] = useState(0);
   // The camera was granted but no picture arrived (seen on some phones right
   // after the permission prompt, or in installed home-screen apps): offer a
@@ -186,10 +189,29 @@ export function QrScanner({ title, hint, onClose, onScan }: { title: string; hin
           )}
         </div>
       </div>
-      {error && (
+      {(error || (manual && typing)) && (
         <div className="bq-qr-scanner-error-box">
-          <div className="bq-qr-scanner-error">{error}</div>
-          <Button fullWidth onClick={() => { setError(null); setAttempt((n) => n + 1); }}>Try again</Button>
+          {error && <div className="bq-qr-scanner-error">{error}</div>}
+          {manual && (
+            <>
+              <TextField label="CODE" value={code} onChange={(e) => setCode(e.target.value)} placeholder="Type or paste the code" autoComplete="off" autoCapitalize="off" />
+              <Button className="bq-mt-2" fullWidth disabled={code.trim().length === 0} onClick={() => onScan(code.trim())}>
+                Use this code
+              </Button>
+            </>
+          )}
+          {error ? (
+            <Button className="bq-mt-2" variant={manual ? "secondary" : "primary"} fullWidth onClick={() => { setError(null); setAttempt((n) => n + 1); }}>Try again</Button>
+          ) : (
+            <Button className="bq-mt-2" variant="quiet" fullWidth onClick={() => setTyping(false)}>Back to the camera</Button>
+          )}
+        </div>
+      )}
+      {manual && !error && !typing && (
+        <div className="bq-qr-scanner-manual">
+          <Button variant="secondary" fullWidth onClick={() => setTyping(true)}>
+            Enter code instead
+          </Button>
         </div>
       )}
     </div>,

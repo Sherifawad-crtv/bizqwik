@@ -4,7 +4,8 @@ import { rosterCounts } from "../domain/roster";
 import { useNow } from "../../../shared/hooks/useNow";
 import "./Overview.css";
 
-export function OverviewCards({ clients, showGroupPlans, onPick }: { clients: ClientWithPackage[]; showGroupPlans: boolean; onPick: (patch: Partial<ClientFilters>) => void }) {
+/** The roster in numbers, each a shortcut to its filter. `strip`: one scrolling row (a phone) instead of a grid. */
+export function OverviewCards({ clients, showGroupPlans, onPick, strip = false }: { clients: ClientWithPackage[]; showGroupPlans: boolean; onPick: (patch: Partial<ClientFilters>) => void; strip?: boolean }) {
   const now = useNow();
   const n = rosterCounts(clients, now);
   const stats: { k: string; v: number; patch: Partial<ClientFilters> }[] = [
@@ -15,7 +16,7 @@ export function OverviewCards({ clients, showGroupPlans, onPick }: { clients: Cl
     { k: "EXPIRING SOON", v: n.expiringSoon, patch: { status: "active", expiry: "7" } },
   ];
   return (
-    <div className="bq-clients-overview-stats">
+    <div className="bq-clients-overview-stats" data-strip={strip || undefined}>
       {stats.map((s) => (
         <button
           key={s.k}

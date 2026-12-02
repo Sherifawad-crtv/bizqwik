@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { RowMenu } from "../../../design-system/components/RowMenu";
 import { Sheet } from "../../../design-system/components/Sheet";
 import { Button } from "../../../design-system/components/Button";
 import { DateField } from "../../../design-system/components/DateField";
@@ -7,7 +8,6 @@ import { useLatch } from "../../../shared/hooks/useLatch";
 import { daySessionCalls } from "./hooks/useCoaches";
 import type { Session } from "../../../shared/types";
 import { dateLabelFull, daysInMonth, egp, isoDate, sessionStamp } from "../../../shared/format";
-import { IconButton } from "../../../design-system/components/IconButton";
 import "./DaySessionsSheet.css";
 
 interface DaySessionsSheetProps {
@@ -95,13 +95,15 @@ export function DaySessionsSheet({ open, onClose, coachId, month, date, sessions
                     const st = sessionStamp(s);
                     return st ? <span className="bq-day-sessions-sheet-time" data-testid="session-time">{st.text}</span> : null;
                   })()}
-                  {editable && (
-                    <>
-                      {!scanOnly && (
-                      <IconButton className="bq-ml-auto" icon="pencil" label="Change date" disabled={busyId === s.id} onClick={() => setMovingId(s.id)} />
-                      )}
-                      <IconButton icon="trash" label="Remove session" tone="danger" disabled={busyId === s.id} style={{ marginLeft: scanOnly ? "auto" : undefined }} onClick={() => setRemovingId(s.id)} />
-                    </>
+                  {editable && busyId !== s.id && (
+                    <RowMenu
+                      className="bq-ml-auto"
+                      label={`Session ${i + 1} actions`}
+                      items={[
+                        ...(!scanOnly ? [{ label: "Change date", icon: "pencil" as const, onClick: () => setMovingId(s.id) }] : []),
+                        { label: "Remove session", icon: "trash" as const, danger: true, onClick: () => setRemovingId(s.id) },
+                      ]}
+                    />
                   )}
                 </div>
               )}

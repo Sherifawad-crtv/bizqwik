@@ -23,7 +23,9 @@ export function packageMetaText(client: ClientWithPackage): string {
   const pkg = client.currentPackage;
   if (!pkg) return "No package yet";
   if (pkg.status === "active") return countdownText(client)!;
-  return `Sold ${dateLabel(pkg.purchaseDate)}`;
+  // Finished: all used up, or ran out of time with some left.
+  if (pkg.sessionsRemaining <= 0) return `All ${pkg.sessionsIncluded} sessions used`;
+  return `Expired ${dateLabel(pkg.expiryDate.slice(0, 10))} · ${pkg.sessionsRemaining} of ${pkg.sessionsIncluded} unused`;
 }
 
 export const EXPIRING_SOON_DAYS = 7;

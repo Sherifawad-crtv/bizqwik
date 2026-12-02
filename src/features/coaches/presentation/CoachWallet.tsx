@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useAuth } from "../../../shared/session/auth";
+import { useSetHeader } from "../../../shared/screen/header";
 import { useOwnMonth } from "../../../shared/session/ownMonth";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
 import { isHead } from "../../../shared/types";
-import { fmt } from "../../../shared/format";
+import { fmt, monthLabel } from "../../../shared/format";
+import { StatePill } from "../../../shared/components/StatePill";
 import { HomeAvatar } from "../../../shared/components/HomeAvatar";
 import { MoneyHero } from "../../../design-system/components/MoneyHero";
 import { LockedBanner } from "./LockedBanner";
@@ -24,6 +26,8 @@ export function CoachWallet() {
   const isMobile = useIsMobile();
   const [addOpen, setAddOpen] = useState(false);
   const [dayDate, setDayDate] = useState<string | null>(null);
+  // The title was left over from the last screen (it read "Clients" on desktop).
+  useSetHeader({ kicker: "COACH", title: "My month" }, []);
   const { data, mutate } = useCoachMonth(profile?.id ?? null, month);
   const { settle, reopen, busy: busyAction, error: actionError } = useMonthActions(profile?.id ?? "", month);
 
@@ -44,16 +48,24 @@ export function CoachWallet() {
 
       <LockedBanner state={row.state} />
 
+      <div className="bq-coaches-coach-wallet-month">
+        <span className="bq-h2">{monthLabel(month)}</span>
+        {/* The month's state in a coach's words: Open until a head settles it, then Settled, then Paid. */}
+        <StatePill state={row.state} label={row.state === "logging" ? "Open" : undefined} />
+      </div>
+
       <MoneyHero
-        label="RUNNING TOTAL · EGP"
+        label="THIS MONTH · EGP"
         value={<Num value={row.total} />}
         stats={[
           { k: "SESSIONS", v: `${row.count} ${row.count === 1 ? "session" : "sessions"}` },
           { k: "GROUP", v: `${fmt(row.groupTotal)} EGP` },
           { k: "PRIVATE", v: `${fmt(row.privateTotal)} EGP` },
-          { k: "STATE", v: row.state.toUpperCase() },
         ]}
       />
+      <div className="bq-note bq-coaches-coach-wallet-rate">
+        {row.tierName ?? "No tier"} · {fmt(row.rate)} EGP per session
+      </div>
 
       {((editable && !isMobile) || isHead(profile.role)) && (
         <div className="bq-flex bq-gap-2 bq-mb-4 bq-wrap">
@@ -71,7 +83,7 @@ export function CoachWallet() {
             <Button onClick={() => setAddOpen(true)}>+ Add session</Button>
           )}
           {editable && !isMobile && (
-            <ScanFlow trigger={(open, busy) => <Button variant={isHead(profile.role) ? "secondary" : "primary"} disabled={busy} onClick={open}>Scan QR</Button>} />
+            <ScanFlow trigger={(open, busy) => <Button variant={isHead(profile.role) ? "secondary" : "primary"} disabled={busy} onClick={open}>Log a session</Button>} />
           )}
         </div>
       )}
@@ -99,9 +111,9 @@ export function CoachWallet() {
       <div className="bq-coaches-coach-wallet-note">
         {editable
           ? profile.role === "coach"
-            ? "Log attendance by scanning the coaches' room QR. Tap a day to remove a mistake."
-            : "Logging stays editable until a head settles the month. Tap a day to adjust it."
-          : `Read-only · ${row.state.toUpperCase()} — contact a head to change anything.`}
+            ? "Log attendance by scanning the coaches' room QR. Open a day, then use ⋯ to remove a mistake."
+            : "You can change this month until a head settles it. Open a day to adjust it."
+          : `This month is ${row.state === "paid" ? "paid" : "settled"}. Contact a head to change anything.`}
       </div>
 
       <DaySessionsSheet

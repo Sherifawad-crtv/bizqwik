@@ -138,7 +138,7 @@ function ShellInner() {
         <div className="bq-shell-inner-bottom-bar" style={{ padding: `0 ${narrow ? 12 : 16}px var(--bar-bottom)` }}>
           <div className="bq-shell-inner-bottom-bar-slot">
             <div className="bq-barlayer" data-on={!showActions} aria-hidden={showActions || undefined} inert={showActions} style={{ gap: narrow ? 8 : 12 }}>
-              <BottomNav items={navFor(profile.role, orgMode)} />
+              <BottomNav items={navFor(profile.role, orgMode)} labelActive={profile.role === "coach"} />
               {showFab && <Fab />}
             </div>
             <div className="bq-barlayer" data-on={showActions} aria-hidden={!showActions || undefined} inert={!showActions}>

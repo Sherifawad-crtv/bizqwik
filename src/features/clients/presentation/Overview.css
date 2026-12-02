@@ -19,3 +19,23 @@
   margin-top: var(--space-1-5);
   color: var(--color-text-primary-default);
 }
+
+/* A phone: the same numbers in one row that scrolls sideways. */
+.bq-clients-overview-stats[data-strip] {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--space-4));
+  padding: 0 var(--space-4);
+}
+
+.bq-clients-overview-stats[data-strip]::-webkit-scrollbar {
+  display: none;
+}
+
+.bq-clients-overview-stats[data-strip] .bq-clients-overview-stat {
+  flex: none;
+  min-width: 140px;
+  scroll-snap-align: start;
+}

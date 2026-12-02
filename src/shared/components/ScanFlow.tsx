@@ -53,6 +53,7 @@ export function ScanFlow({ trigger, hint }: { trigger: (open: () => void, busy: 
           hint={hint ?? "The coaches' room QR to log attendance, or a member's PT code to log their session."}
           onClose={() => setScanning(false)}
           onScan={onScan}
+          manual
         />
       )}
       <Sheet open={!!problem} onClose={() => setProblem(null)}>

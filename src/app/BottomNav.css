@@ -28,3 +28,13 @@
   align-items: center;
   justify-content: center;
 }
+
+/* The active tab's name, under its icon, when the bar labels it (see BottomNav's labelActive). */
+.bq-bottom-nav-tab-icon:has(.bq-bottom-nav-tab-label) {
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+
+.bq-bottom-nav-tab-label {
+  font: 700 var(--text-caption-2-size)/1 var(--font-family-body);
+}

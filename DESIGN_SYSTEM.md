@@ -365,6 +365,10 @@ height, a width that animates, a colour from data).
 
 ---
 
+### Vocabulary (coach and client screens)
+
+One word per idea, everywhere: **Group** and **Private** (never "PT" or "1:1" in headings); package states **Active**, **Low**, **Expired**, **Exhausted**, **No plan**; the filter chip for the last two is "Expired + exhausted". Sentences are sans (`bq-note`); mono is for labels and numbers only. `QrScanner` takes `manual` for typing a code when the camera fails; `BottomNav` takes `labelActive` to name the active tab (coach role); `OverviewCards` takes `strip` for one scrolling row on a phone.
+
 ## Adding a component
 
 1. **Check again**: can an existing component take a prop instead? Prefer that.

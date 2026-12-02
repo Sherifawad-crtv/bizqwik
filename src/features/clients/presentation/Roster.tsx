@@ -74,7 +74,10 @@ export function ClientRoster({
       : null;
   // The founder sees the same one-word status as the front desk; a coach sees their PT package's state.
   const pillFor = (c: ClientWithPackage) => (showAssignedCoach ? <PlanPill client={c} /> : c.currentPackage ? <PackageStatusPill status={c.currentPackage.status} /> : null);
-  const valueFor = (c: ClientWithPackage) => (c.currentPackage ? egp(c.currentPackage.priceAtSale) : "—");
+  // The founder sees what was paid; a coach sees what they act on: sessions left (the price is in the client's sheet).
+  const pkgOf = (c: ClientWithPackage) => c.currentPackage;
+  const valueFor = (c: ClientWithPackage) => (showAssignedCoach ? (pkgOf(c) ? egp(pkgOf(c)!.priceAtSale) : "—") : pkgOf(c)?.status === "active" ? String(pkgOf(c)!.sessionsRemaining) : "—");
+  const valueUnit = showAssignedCoach ? "EGP" : "LEFT";
 
   if (clients.length === 0 && filtered) {
     return <EmptyState icon="clients" title="No clients match" body="Try a different filter, or clear them to see everyone." />;
@@ -108,7 +111,7 @@ export function ClientRoster({
             {c.currentPackage && (
               <div className="bq-text-right bq-flex-none">
                 <div className="tabular bq-stat-sm" >{valueFor(c).split(" ")[0]}</div>
-                <div className="bq-label">EGP</div>
+                <div className="bq-label">{valueUnit}</div>
               </div>
             )}
             {canManage && (
@@ -130,7 +133,7 @@ export function ClientRoster({
         <span>CLIENT</span>
         <span>{showAssignedCoach ? "COACH" : "PACKAGE"}</span>
         <span>STATUS</span>
-        <span className="bq-text-right">VALUE</span>
+        <span className="bq-text-right">{showAssignedCoach ? "VALUE" : "LEFT"}</span>
         <span />
       </div>
       {clients.map((c) => (

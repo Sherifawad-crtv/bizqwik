@@ -5,7 +5,7 @@ import type { ClientWithPackage } from "../../../shared/types";
 
 export type StatusFilter = "all" | "active" | "low" | "ended" | "none";
 export type ExpiryFilter = "any" | "today" | "7" | "14" | "30" | "month" | "custom";
-export type SortKey = "name" | "expiry" | "expiry_late" | "left" | "left_most";
+export type SortKey = "name" | "attention" | "expiry" | "expiry_late" | "left" | "left_most";
 
 export interface ClientFilters {
   q: string;
@@ -122,8 +122,16 @@ export function filterClients(clients: ClientWithPackage[], f: ClientFilters, no
     return (x - y) * dir || byName(a, b);
   };
   const endsKey = (x: { facts: PlanFacts }) => (x.facts.endsOn ? dayNumber(x.facts.endsOn) : null);
+  // What a coach acts on first: running low or ending soon, then everyone else on a plan, then the finished, then no plan.
+  const attention = (x: { facts: PlanFacts }) => {
+    const { state, left, daysLeft } = x.facts;
+    if (state === "active") return (left !== null && left <= LOW_SESSIONS) || (daysLeft !== null && daysLeft <= 7) ? 0 : 1;
+    return state === "ended" ? 2 : 3;
+  };
+  const byAttention = (a: { c: ClientWithPackage; facts: PlanFacts }, b: { c: ClientWithPackage; facts: PlanFacts }) => attention(a) - attention(b) || (a.facts.daysLeft ?? 1e9) - (b.facts.daysLeft ?? 1e9) || byName(a, b);
   const order =
-    f.sort === "expiry" ? nullsLast(endsKey, 1)
+    f.sort === "attention" ? byAttention
+    : f.sort === "expiry" ? nullsLast(endsKey, 1)
     : f.sort === "expiry_late" ? nullsLast(endsKey, -1)
     : f.sort === "left" ? nullsLast((x) => x.facts.left, 1)
     : f.sort === "left_most" ? nullsLast((x) => x.facts.left, -1)

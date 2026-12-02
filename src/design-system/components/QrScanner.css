@@ -122,3 +122,7 @@
   font: 600 var(--text-subheadline-size)/1.5 var(--font-family-body);
   margin-bottom: var(--space-3);
 }
+
+.bq-qr-scanner-manual {
+  padding: var(--space-3) var(--space-4) calc(env(safe-area-inset-bottom) + var(--space-4));
+}
