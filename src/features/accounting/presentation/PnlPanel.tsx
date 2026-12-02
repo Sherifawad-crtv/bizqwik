@@ -36,7 +36,8 @@ function PnlChart({ trend }: { trend: PnlReport["trend"] }) {
   );
 }
 
-export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { report: PnlReport | null; loading: boolean; onAddExpense: () => void; onCoachPayouts: () => void }) {
+/** `showAdd` false: the expenses sit right beside this panel and carry their own Add button. */
+export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts, showAdd = true }: { report: PnlReport | null; loading: boolean; onAddExpense: () => void; onCoachPayouts: () => void; showAdd?: boolean }) {
   if (loading || !report) return <Spinner />;
   if (isEmptyReport(report)) {
     return (
@@ -117,9 +118,11 @@ export function PnlPanel({ report, loading, onAddExpense, onCoachPayouts }: { re
         )}
       </SectionCard>
 
-      <Button className="bq-mt-1 bq-mb-4" fullWidth size="lg" onClick={onAddExpense}>
-        Add expense
-      </Button>
+      {showAdd && (
+        <Button className="bq-mt-1 bq-mb-4" fullWidth size="lg" onClick={onAddExpense}>
+          Add expense
+        </Button>
+      )}
     </>
   );
 }

@@ -10,6 +10,7 @@ import { SectionHeader } from "../../../design-system/components/SectionHeader";
 import { CategoriesSheet, ExpenseSheet } from "./ExpenseSheet";
 import { MotionList } from "../../../design-system/components/MotionList";
 import { Chip } from "../../../design-system/components/Chip";
+import { Tag } from "../../../design-system/components/Tag";
 import { useExpenses } from "./hooks/useAccounting";
 import "./Expenses.css";
 
@@ -94,7 +95,7 @@ export function ExpensesPanel({
           <button key={e.id} className={cx(`bq-plain bq-scale bq-listrow bq-listrow--compact ${!(i === expenses.length - 1) ? "bq-listrow--divider" : ""}`, "bq-accounting-expenses-row")} onClick={() => setSheetMode(e)}>
             <div className="bq-grow">
               <div className="bq-flex bq-items-center bq-gap-1-5">
-                <span className="bq-accounting-expenses-row-category">{e.categoryName}</span>
+                <Tag tone="neutral">{e.categoryName}</Tag>
                 <ReceiptIcon has={e.hasReceipt} />
               </div>
               <div className="bq-accounting-expenses-row-details">

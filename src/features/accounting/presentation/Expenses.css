@@ -67,13 +67,6 @@
   text-align: left;
 }
 
-.bq-accounting-expenses-row-category {
-  font: 700 var(--text-body-size) var(--font-family-body);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .bq-accounting-expenses-row-details {
   font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);

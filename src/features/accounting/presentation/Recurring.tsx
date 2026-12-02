@@ -15,6 +15,7 @@ import { Card } from "../../../design-system/components/Card";
 import { SectionHeader } from "../../../design-system/components/SectionHeader";
 import { CategoriesSheet } from "./ExpenseSheet";
 import { catOptions } from "./options";
+import { Tag } from "../../../design-system/components/Tag";
 import { MotionList } from "../../../design-system/components/MotionList";
 import { newRecurringTemplate, nextOccurrence } from "../domain/accounting";
 import { CURRENT_MONTH, useRecurring } from "./hooks/useAccounting";
@@ -38,7 +39,7 @@ export function RecurringPanel({ categories, onChanged, onCategoriesChanged }: {
           return (
             <button key={r.id} className={cx(`bq-plain bq-scale bq-listrow bq-listrow--compact ${!(i === recurring.length - 1) ? "bq-listrow--divider" : ""}`, "bq-accounting-recurring-row")} onClick={() => setEditing(r)} style={{ opacity: r.active ? 1 : 0.5 }}>
               <div className="bq-grow">
-                <div className="bq-accounting-recurring-row-title">{r.categoryName}{r.note ? ` · ${r.note}` : ""}</div>
+                <div className="bq-accounting-recurring-row-title"><Tag tone="neutral">{r.categoryName}</Tag>{r.note ? ` ${r.note}` : ""}</div>
                 <div className="bq-accounting-recurring-row-schedule">
                   Day {r.dayOfMonth} · {r.active ? (next ? `Next ${next.slice(8, 10)} ${monthAbbr(next.slice(0, 7))}` : "Ended") : "Paused"}
                 </div>

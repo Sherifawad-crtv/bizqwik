@@ -168,3 +168,13 @@ test("accounting: a new category can be added from either tab", async ({ page })
   await page.getByRole("button", { name: "Add category" }).click();
   expect(createdName).toBe("Insurance");
 });
+
+test("accounting: on a wide desk the P&L and the expenses sit side by side, with one Add expense", async ({ page }) => {
+  await boot(page, "accountant");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/accounting");
+  await expect(page.getByText("REVENUE · EGP")).toBeVisible();
+  await expect(page.getByText("October rent")).toBeVisible(); // the expenses, without switching tabs
+  await expect(page.getByRole("button", { name: "Add expense" })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "P&L + EXPENSES" })).toBeVisible();
+});
