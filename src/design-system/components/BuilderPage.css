@@ -38,7 +38,7 @@
 
 .bq-builder-page-body {
   display: grid;
-  grid-template-columns: var(--size-nav) minmax(0, var(--size-form));
+  grid-template-columns: var(--size-nav) minmax(0, 1fr);
   justify-content: center;
   column-gap: var(--space-8);
   align-items: start;

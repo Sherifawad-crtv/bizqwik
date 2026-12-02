@@ -55,13 +55,14 @@ test("activity: the feed and the log are tables, with no phone-style Back link o
   await expect(page.getByText("Activity", { exact: true })).toHaveCount(2); // sidebar link + page title
 });
 
-test("account: a settings page of a readable width, not stretched edge to edge", async ({ page }) => {
+test("account: the settings page fills the page like every other desktop screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1800, height: 900 });
   await mockBackend(page, "front_desk", DATA);
   await page.goto("/account");
   const card = page.getByRole("button", { name: "Account Settings" });
   await expect(card).toBeVisible();
   const w = (await card.boundingBox())?.width ?? 0;
-  expect(w).toBeLessThan(700);
+  expect(w).toBeGreaterThan(1000); // 1800 wide window, less the sidebar and the page padding
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
 });
 

@@ -172,9 +172,7 @@ function ShellInner() {
           {header.right && <div className="bq-ml-auto">{header.right}</div>}
         </div>
         <div className="bq-shell-inner-desk-body">
-          <div className="bq-shell-inner-desk-page">
-            <Suspense fallback={<Spinner />}><Outlet /></Suspense>
-          </div>
+          <Suspense fallback={<Spinner />}><Outlet /></Suspense>
         </div>
       </div>
     </div>

@@ -164,8 +164,6 @@ A value between two steps goes to the nearest one; a tie goes to the multiple of
 | `--size-control-sm` | 36 | compact controls: chips, icon buttons, small pill buttons |
 | `--size-touch` | 44 | smallest size of anything tappable |
 | `--size-control-lg` | 56 | height of a prominent action on a desktop page (the desk's quick-action tiles) |
-| `--size-page` | 1360 | max width of a desktop page's content, so wide monitors don't stretch it |
-| `--size-form` | 640 | max width of a settings or form page on desktop (Account) |
 | `--size-aside` | 400 | width of the side column on a desktop page (next to the main column) |
 | `--size-column` | 420 | max width of one-column content: sheets, the QR scanner, phone sign-in cards, the floating bookings bar |
 | `--size-label-column` | 110 | width of the label column in a detail sheet's label / value rows |
@@ -350,6 +348,8 @@ height, a width that animates, a colour from data).
 ---
 
 ## 4. Screen patterns
+
+**Width:** a desktop screen always fills the page area beside the sidebar, in every role's app. No page or screen has a `max-width`, and none is centred or pinned to one side; use fluid grids so content adapts. Only sheets, the scanner and single cards are limited in width.
 
 - **Tab screens** have the tab bar (+ FAB). **Sub-pages** (anything opened from a
   tab) have no tab bar: a sticky **Back** on the title's line, and their main

@@ -86,12 +86,8 @@
   display: contents;
 }
 
-/* Desktop: a settings page of a readable width, with the person on one line. */
+/* Desktop: the settings page fills the page like every other screen, with the person on one line. */
 @media (min-width: 1024px) {
-  .bq-account-page {
-    max-width: var(--size-form);
-  }
-
   .bq-account-header {
     flex-direction: row;
     align-items: center;
