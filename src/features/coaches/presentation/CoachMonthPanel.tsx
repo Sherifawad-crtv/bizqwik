@@ -3,7 +3,7 @@ import { useFloatingActions } from "../../../shared/screen/floatingActions";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
 import { fmt } from "../../../shared/format";
 import { daysLogged, sessionsOn, stateLabel, withAddedSessions } from "../domain/payroll";
-import { CURRENT_MONTH, useCoachMonth, useMonthActions } from "./hooks/useCoaches";
+import { useCoachMonth, useMonthActions } from "./hooks/useCoaches";
 import { MoneyHero } from "../../../design-system/components/MoneyHero";
 import { LockedBanner } from "./LockedBanner";
 import { DayList } from "./DayList";

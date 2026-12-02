@@ -22,7 +22,9 @@ export function CoachesOverview() {
   const { profile } = useAuth();
   const [inviting, setInviting] = useState(false);
   // A wide window shows the roster on the left and the picked coach's month beside it; narrower ones open the coach's page.
-  const split = useIsWide() && !useIsMobile();
+  const wide = useIsWide();
+  const mobile = useIsMobile();
+  const split = wide && !mobile;
   const [picked, setPicked] = useState<string | null>(null);
 
   const rows = useTeamMonth(month);
