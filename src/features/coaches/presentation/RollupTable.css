@@ -66,3 +66,7 @@
 .bq-coaches-rollup-table-row-line + .bq-coaches-rollup-table-row-line {
   margin-top: var(--space-1);
 }
+
+.bq-coaches-rollup-table-row[data-selected] {
+  outline: 2px solid var(--color-bg-fill-primary-default);
+}

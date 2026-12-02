@@ -51,14 +51,19 @@ export function RollupTable({
   colB,
   rows,
   empty,
+  list = false,
+  selectedId = null,
 }: {
   colA: string;
   colB: string;
   rows: ListRow[];
   /** Why the list is empty and what to do about it. */
   empty?: EmptyProps;
+  /** Card rows even on a wide screen: the narrow list beside the detail pane. */
+  list?: boolean;
+  selectedId?: string | null;
 }) {
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobile() || list;
 
   if (rows.length === 0) {
     return <EmptyState icon="coaches" title="Nothing here yet" {...empty} />;
@@ -68,7 +73,7 @@ export function RollupTable({
     return (
       <div className="bq-stack">
         {rows.map((r) => (
-          <div key={r.id} onClick={r.onClick} className="bq-card bq-card--sm bq-flex bq-gap-4 bq-items-center bq-coaches-rollup-table-row" data-clickable={r.onClick ? "" : undefined}>
+          <div key={r.id} onClick={r.onClick} className="bq-card bq-card--sm bq-flex bq-gap-4 bq-items-center bq-coaches-rollup-table-row" data-clickable={r.onClick ? "" : undefined} data-selected={r.id === selectedId || undefined}>
             <Avatar name={r.name} size={38} src={r.avatarUrl} />
             <div className="bq-grow">
               <div className="bq-coaches-rollup-table-row-line">

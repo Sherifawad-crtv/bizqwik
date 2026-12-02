@@ -10,6 +10,10 @@ import { InviteFlow } from "../../../shared/components/InviteFlow";
 import { Num } from "../../../design-system/components/Num";
 import { stillLogging, sumSessions, sumTotal } from "../domain/payroll";
 import { CURRENT_MONTH, useTeamMonth } from "./hooks/useCoaches";
+import { CoachMonthPanel } from "./CoachMonthPanel";
+import { EmptyState } from "../../../design-system/components/EmptyState";
+import { useIsWide } from "../../../design-system/hooks/useIsWide";
+import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
 import "./CoachesOverview.css";
 
 export function CoachesOverview() {
@@ -17,6 +21,9 @@ export function CoachesOverview() {
   const navigate = useNavigate();
   const { profile } = useAuth();
   const [inviting, setInviting] = useState(false);
+  // A wide window shows the roster on the left and the picked coach's month beside it; narrower ones open the coach's page.
+  const split = useIsWide() && !useIsMobile();
+  const [picked, setPicked] = useState<string | null>(null);
 
   const rows = useTeamMonth(month);
 
@@ -33,7 +40,7 @@ export function CoachesOverview() {
     sub: r.state === "paid" && r.paidAt ? `PAID` : r.state === "settled" ? "AWAITING PAY" : "IN PROGRESS",
     state: r.state,
     amount: r.total,
-    onClick: () => navigate(`/coaches/${r.coachId}`, { state: { month, from: "team" } }),
+    onClick: () => (split ? setPicked(r.coachId) : navigate(`/coaches/${r.coachId}`, { state: { month, from: "team" } })),
   }));
 
   return (
@@ -62,11 +69,15 @@ export function CoachesOverview() {
           <Icon name="chevron-right" size={18} />
         </button>
       )}
+      <div className={split ? "bq-coaches-overview-split" : undefined}>
+        <div className="bq-coaches-overview-master">
       <div className="bq-coaches-overview-roster-header">
         <span className="bq-h2">Roster</span>
         <span className="bq-meta">{rows.length} coaches</span>
       </div>
       <RollupTable
+        list={split}
+        selectedId={split ? picked : null}
         colA="COACH"
         colB="ACTIVITY"
         rows={rowItems}
@@ -78,6 +89,13 @@ export function CoachesOverview() {
       />
       <div className="bq-coaches-overview-hint">
         {rows.length > 0 ? "Tap a coach to review their sessions and settle the month." : null}
+      </div>
+        </div>
+        {split && (
+          <aside className="bq-coaches-overview-detail" aria-label="Coach month">
+            {picked ? <CoachMonthPanel key={picked} coachId={picked} month={month} embedded /> : <EmptyState bare icon="coaches" title="No coach selected" body="Pick a coach from the roster to review their sessions and settle the month." />}
+          </aside>
+        )}
       </div>
       <InviteFlow open={inviting} onClose={() => setInviting(false)} />
     </div>

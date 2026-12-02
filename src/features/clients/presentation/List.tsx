@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useLatch } from "../../../shared/hooks/useLatch";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
+import { useIsWide } from "../../../design-system/hooks/useIsWide";
+import { EmptyState } from "../../../design-system/components/EmptyState";
 import type { ClientWithPackage, Role } from "../../../shared/types";
 import { ConfirmSheet } from "../../../design-system/components/ConfirmSheet";
 import { NO_FILTERS, filterClients, isFiltering, type ClientFilters } from "../domain/clientFilters";
@@ -29,6 +31,8 @@ export function ClientList({
   canManage: boolean;
 }) {
   const isMobile = useIsMobile();
+  // A wide window shows the list on the left and the selected client beside it; narrower ones open a sheet.
+  const split = useIsWide() && !isMobile;
   // ?filter=soon arrives from "Needs you" on the founder's Overview: running plans that end within 7 days.
   const [params] = useSearchParams();
   const [filters, setFilters] = useState<ClientFilters>(() => (params.get("filter") === "soon" ? ({ ...NO_FILTERS, status: "active", expiry: "7" } as ClientFilters) : NO_FILTERS));
@@ -55,6 +59,8 @@ export function ClientList({
         </div>
       )}
 
+      <div className={split ? "bq-clients-list-split" : undefined}>
+        <div className="bq-clients-list-master">
       <div className="bq-clients-list-roster-header">
         <span className="bq-h2">Roster</span>
         <span data-testid="roster-count" className="bq-note">
@@ -70,6 +76,8 @@ export function ClientList({
       </div>
 
       <ClientRoster
+        list={split}
+        selectedId={split ? (selected?.id ?? null) : null}
         clients={shown}
         filtered={filtering}
         showAssignedCoach={showAssignedCoach}
@@ -81,7 +89,19 @@ export function ClientList({
         onOpenActions={setActionsFor}
       />
 
-      {shownSelected && (
+        </div>
+        {split && (
+          <aside className="bq-clients-list-detail" aria-label="Client details">
+            {shownSelected ? (
+              <ClientDetailSheet key={shownSelected.id} embedded open client={shownSelected} role={role} myId={myId} coachName={coachName} onClose={() => setSelected(null)} />
+            ) : (
+              <EmptyState bare icon="clients" title="No client selected" body="Pick a client from the list to see their plan, package and coach." />
+            )}
+          </aside>
+        )}
+      </div>
+
+      {shownSelected && !split && (
         <ClientDetailSheet
           open={!!selected}
           client={shownSelected}

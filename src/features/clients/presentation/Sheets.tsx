@@ -21,6 +21,7 @@ export function ClientDetailSheet({
   myId,
   coachName,
   onClose,
+  embedded = false,
 }: {
   open: boolean;
   client: ClientWithPackage;
@@ -28,6 +29,8 @@ export function ClientDetailSheet({
   myId: string;
   coachName: (id: string | null) => string | null;
   onClose: () => void;
+  /** Sits in the page (the desktop detail pane) instead of opening as a sheet. */
+  embedded?: boolean;
 }) {
   const [mode, setMode] = useState<"view" | "compensate">("view");
   const [compAmount, setCompAmount] = useState("");
@@ -57,8 +60,8 @@ export function ClientDetailSheet({
     }
   };
 
-  return (
-    <Sheet open={open} onClose={onClose}>
+  const content = (
+    <>
       {confirmed ? (
         <SheetSuccessIcon label={successLabel} iconIn={iconIn} />
       ) : (
@@ -167,6 +170,12 @@ export function ClientDetailSheet({
           )}
         </>
       )}
+    </>
+  );
+  if (embedded) return <div className="bq-clients-detail-pane">{content}</div>;
+  return (
+    <Sheet open={open} onClose={onClose}>
+      {content}
     </Sheet>
   );
 }
