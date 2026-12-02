@@ -109,3 +109,26 @@ export function rangeCoverage(view: RevenueView | null, n: number) {
     firstMonths: view ? !hasHistoryForChange(depth) : false,
   };
 }
+
+// ---- Dated list ---------------------------------------------------------------
+
+export interface DayGroup { key: string; label: string; entries: ActivityEntry[] }
+
+/** Entries (already newest first) grouped by day, each day headed Today, Yesterday or its date. */
+export function groupByDay(entries: ActivityEntry[], now: number = Date.now()): DayGroup[] {
+  const today = new Date(now).toDateString();
+  const yesterday = new Date(now - 86400000).toDateString();
+  const groups: DayGroup[] = [];
+  for (const e of entries) {
+    const d = new Date(e.at);
+    const key = d.toDateString();
+    let g = groups[groups.length - 1];
+    if (!g || g.key !== key) {
+      const label = key === today ? "Today" : key === yesterday ? "Yesterday" : d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+      g = { key, label, entries: [] };
+      groups.push(g);
+    }
+    g.entries.push(e);
+  }
+  return groups;
+}

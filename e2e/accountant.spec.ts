@@ -72,6 +72,28 @@ test("accountant: revenue and every money transaction are on hand", async ({ pag
   await expect(page.getByText("Nour bought 1 Month")).toHaveCount(0);
 });
 
+test("accountant: a transaction opens in a sheet with the transaction only, no client contact details", async ({ page }) => {
+  await boot(page);
+  await page.goto("/transactions");
+  await page.getByRole("button", { name: /Nour bought 1 Month/ }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.getByText("SALE · CASH")).toBeVisible();
+  await expect(sheet.getByText("4,000")).toBeVisible();
+  await expect(sheet.getByText("DATE & TIME")).toBeVisible();
+  await expect(sheet.getByText("PHONE")).toHaveCount(0);
+  await expect(sheet.getByText("EMAIL")).toHaveCount(0);
+  await expect(sheet.getByText("PLAN NOW")).toHaveCount(0);
+});
+
+test("accountant: on a desk, transactions are a table and a row opens the same sheet", async ({ page }) => {
+  await boot(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/transactions");
+  await expect(page.getByRole("columnheader", { name: "Amount" })).toBeVisible();
+  await page.getByRole("row", { name: /Omar was refunded/ }).click();
+  await expect(page.getByRole("dialog").getByText("REFUND", { exact: true })).toBeVisible();
+});
+
 test("accountant: history rows open a receipt with the payment record", async ({ page }) => {
   await boot(page);
   await page.goto("/history");

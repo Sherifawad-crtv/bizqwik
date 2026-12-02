@@ -129,3 +129,14 @@
   font-variant-numeric: tabular-nums;
   color: var(--tone-fg, var(--color-text-secondary-default));
 }
+
+/* A row that opens a detail sheet: fills the width and reads left to right like the plain one. */
+.bq-activity-panel-feed-entry--pick {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bq-activity-panel-table-row[data-pick] {
+  cursor: pointer;
+}

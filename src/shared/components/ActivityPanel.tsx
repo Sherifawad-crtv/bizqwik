@@ -4,30 +4,17 @@ import { useSticky } from "../../design-system/hooks/useSticky";
 import { useIsMobile } from "../../design-system/hooks/useIsMobile";
 import { api } from "../api/backend";
 import { useAsync } from "../api/useAsync";
-import { egp } from "../format";
 import type { ActivityEntry } from "../types";
 import { InlineSpinner } from "../../design-system/components/Spinner";
 import { Chip } from "../../design-system/components/Chip";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../session/auth";
 import { useNow } from "../hooks/useNow";
+import { amountLabel, catOf, describe, timeLabel, type Cat } from "../domain/activityText";
 import { ACTIVITY_SHOW_LABEL, filterActivity, type ActivityShow } from "../domain/activityFilter";
 import { Segmented } from "../../design-system/components/Segmented";
 import { Tag, type Tone } from "../../design-system/components/Tag";
 import "./ActivityPanel.css";
-
-export type Cat = "sale" | "refund" | "wallet" | "points" | "class" | "checkin" | "other";
-
-function catOf(type: string): Cat {
-  if (type.startsWith("sale_") || type === "class_collected") return "sale";
-  if (type === "refund_desk" || type === "wallet_refund") return "refund";
-  if (type.startsWith("wallet_")) return "wallet";
-  if (type.startsWith("points")) return "points";
-  if (type.startsWith("class")) return "class";
-  if (type === "booking_arrived" || type === "booking_no_show") return "class";
-  if (type === "check_in") return "checkin";
-  return "other";
-}
 
 const CAT_TONE: Record<Cat, { tone: Tone; label: string }> = {
   sale: { tone: "paid", label: "SALE" },
@@ -38,69 +25,6 @@ const CAT_TONE: Record<Cat, { tone: Tone; label: string }> = {
   checkin: { tone: "neutral", label: "CHECK-IN" },
   other: { tone: "neutral", label: "EVENT" },
 };
-
-function metaStr(m: Record<string, unknown> | null, key: string): string | null {
-  const v = m?.[key];
-  return typeof v === "string" ? v : null;
-}
-
-/** A friendly sentence for the feed. `who` is the client's name or a fallback. */
-function describe(e: ActivityEntry): string {
-  const who = e.clientName ?? "A member";
-  const title = metaStr(e.meta, "title");
-  switch (e.type) {
-    case "check_in":
-      return `${who} checked in`;
-    case "class_booked":
-      if (metaStr(e.meta, "coverage") === "plan") return `${who} booked ${title ?? "a class"} on their plan`;
-      return `${who} booked ${title ?? "a class"}${metaStr(e.meta, "payMethod") === "wallet" ? " (paid from wallet)" : ""}`;
-    case "class_cancelled":
-      return `${who} cancelled a class booking`;
-    case "class_cancelled_by_staff":
-      return `Class cancelled — ${title ?? "a class"}`;
-    case "points_earned":
-      return `${who} earned ${e.amount ?? 0} point${e.amount === 1 ? "" : "s"}`;
-    case "sale_package":
-      return `${who} bought a package`;
-    case "sale_membership":
-      return `${who} started a membership`;
-    case "sale_dropin":
-      return `${who} paid for a drop-in${title ? ` — ${title}` : ""}`;
-    case "sale_plan":
-      return `${who} bought ${metaStr(e.meta, "name") ?? "a plan"}`;
-    case "class_series_created":
-      return `New class added — ${title ?? "a class"}`;
-    case "class_series_ended":
-      return `Class ended — ${title ?? "a class"}`;
-    case "refund_desk":
-      return `${who} was refunded${metaStr(e.meta, "payMethod") ? ` (${metaStr(e.meta, "payMethod")})` : " at the desk"}`;
-    case "class_collected":
-      return `${who} paid for a class at the desk`;
-    case "wallet_refund":
-      return `${who} was refunded to wallet`;
-    case "wallet_credit":
-      return `${who}'s wallet was credited`;
-    case "wallet_reward":
-      return `${who} redeemed points for wallet credit`;
-    case "wallet_compensation":
-      return `${who} was compensated to wallet`;
-    case "wallet_expired":
-      return `${who}'s wallet credit expired`;
-    default:
-      return `${who} — ${e.type.replace(/_/g, " ")}`;
-  }
-}
-
-function amountLabel(e: ActivityEntry): string | null {
-  if (e.amount == null) return null;
-  if (e.type.startsWith("points")) return `+${e.amount} pts`;
-  const sign = e.type === "wallet_expired" ? "−" : "";
-  return `${sign}${egp(Math.abs(e.amount))}`;
-}
-
-function timeLabel(iso: string): string {
-  return new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-}
 
 /** Member feed + full transaction log. Embedded in the dept_head's History
  * tab and in the front desk's Activity screen. */
@@ -152,7 +76,8 @@ export function ActivityPanel({ show = null, onClearShow }: { show?: ActivitySho
 
 /** The desktop view of both tabs: one row per event, one column per thing you
  * look up. The feed says what happened in words; the log shows the event's own name. */
-function ActivityTable({ entries, variant }: { entries: ActivityEntry[]; variant: "feed" | "logs" }) {
+/** `onPick`: rows open that entry (a detail sheet). */
+export function ActivityTable({ entries, variant, onPick }: { entries: ActivityEntry[]; variant: "feed" | "logs"; onPick?: (e: ActivityEntry) => void }) {
   if (entries.length === 0) return null;
   const heads = variant === "feed" ? ["When", "Type", "What happened", "By", "Amount"] : ["When", "Event", "Member", "By", "Amount"];
   return (
@@ -172,7 +97,7 @@ function ActivityTable({ entries, variant }: { entries: ActivityEntry[]; variant
             const tone = CAT_TONE[catOf(e.type)];
             const amt = amountLabel(e);
             return (
-              <tr key={e.id} className="bq-activity-panel-table-row">
+              <tr key={e.id} className="bq-activity-panel-table-row" data-pick={onPick ? "" : undefined} onClick={onPick ? () => onPick(e) : undefined}>
                 <td className={cx("bq-activity-panel-table-cell", "bq-activity-panel-table-when")}>{timeLabel(e.at)}</td>
                 <td className="bq-activity-panel-table-cell">{variant === "feed" ? <Tag tone={tone.tone}>{tone.label}</Tag> : <span className="bq-activity-panel-table-event">{e.type}</span>}</td>
                 <td className={cx("bq-activity-panel-table-cell", "bq-activity-panel-table-what")}>{variant === "feed" ? describe(e) : (e.clientName ?? "—")}</td>
@@ -187,22 +112,30 @@ function ActivityTable({ entries, variant }: { entries: ActivityEntry[]; variant
   );
 }
 
-export function Feed({ entries }: { entries: ActivityEntry[] }) {
+/** `onPick`: rows open that entry (a detail sheet); without it they are plain. */
+export function Feed({ entries, onPick }: { entries: ActivityEntry[]; onPick?: (e: ActivityEntry) => void }) {
   if (entries.length === 0) return null;
   return (
     <div className="bq-flex bq-col bq-gap-2">
       {entries.map((e) => {
         const tone = CAT_TONE[catOf(e.type)];
         const amt = amountLabel(e);
-        return (
-          <div key={e.id} className="bq-card bq-activity-panel-feed-entry">
+        const body = (
+          <>
             <Tag className="bq-activity-panel-feed-body" tone={tone.tone}>{tone.label}</Tag>
             <span className="bq-grow">
               <span className="bq-activity-panel-feed-description">{describe(e)}</span>
               <span className="bq-activity-panel-feed-meta">{timeLabel(e.at)}{e.actorName ? ` · by ${e.actorName}` : ""}</span>
             </span>
             {amt && <span className={cx(`tabular bq-tone-${tone.tone}`, "bq-activity-panel-feed-title")}>{amt}</span>}
-          </div>
+          </>
+        );
+        return onPick ? (
+          <button key={e.id} type="button" className="bq-plain bq-scale bq-card bq-activity-panel-feed-entry bq-activity-panel-feed-entry--pick" onClick={() => onPick(e)}>
+            {body}
+          </button>
+        ) : (
+          <div key={e.id} className="bq-card bq-activity-panel-feed-entry">{body}</div>
         );
       })}
     </div>

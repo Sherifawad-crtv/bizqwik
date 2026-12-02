@@ -292,7 +292,7 @@ Used by two or more features. Not generic enough for the library.
 | Add a session (coach scan / coach month) | `AddSessionSheet` |
 | Invite a team member | `InviteFlow`, `InviteSheet` |
 | Scan a member's QR (coach) | `ScanFlow` |
-| The activity feed / logs | `ActivityPanel`, `Feed` |
+| The activity feed / logs | `ActivityPanel`, `Feed` (cards; `onPick` makes rows open a detail sheet), `ActivityTable` (the desk's one-row-per-event table; same `onPick`) |
 
 ### Classes (`src/shared/classes/`)
 

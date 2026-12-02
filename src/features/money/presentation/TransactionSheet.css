@@ -1,0 +1,45 @@
+/* Styles for TransactionSheet.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-money-transaction-sheet-amount {
+  font: 800 var(--text-stat-hero-size)/1.1 var(--font-family-body);
+  letter-spacing: -.02em;
+  margin: var(--space-1-5) 0 var(--space-0-5);
+}
+
+.bq-money-transaction-sheet-currency {
+  font: 700 var(--text-callout-size) var(--font-family-mono);
+  color: var(--color-text-tertiary-default);
+}
+
+.bq-money-transaction-sheet-what {
+  font: 400 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+  margin-bottom: var(--space-3);
+}
+
+.bq-money-transaction-sheet-row {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-divider);
+}
+
+.bq-money-transaction-sheet-key {
+  width: 110px;
+  flex: none;
+  font: 700 var(--text-caption-2-size) var(--font-family-mono);
+  letter-spacing: .08em;
+  color: var(--color-text-tertiary-default);
+  padding-top: var(--space-0-5);
+}
+
+.bq-money-transaction-sheet-value {
+  flex: 1;
+  min-width: 0;
+  font: 600 var(--text-body-size)/1.4 var(--font-family-body);
+  word-break: break-word;
+}
+
+.bq-money-transaction-sheet-amount[data-negative] {
+  color: var(--color-text-status-danger-default);
+}

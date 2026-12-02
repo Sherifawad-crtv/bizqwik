@@ -13,21 +13,24 @@
   margin-bottom: var(--space-4);
 }
 
-.bq-money-activity-total-value {
-  font: 800 var(--text-title-2-size)/1.15 var(--font-family-body);
-  letter-spacing: -.02em;
-  margin-top: var(--space-1);
-}
-
-.bq-money-activity-total-hint {
-  font: 400 var(--text-caption-1-size) var(--font-family-body);
-  color: var(--color-text-tertiary-default);
-  margin-top: var(--space-1);
-}
-
 .bq-money-activity-limit-note {
   text-align: center;
   font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   margin: var(--space-4) 0;
+}
+
+.bq-money-activity-day {
+  padding: 0 var(--space-0-5) var(--space-2);
+}
+
+/* A phone: Sales across the top, Refunds and Wallet changes side by side (not two and one left over). */
+@media (max-width: 640px) {
+  .bq-money-activity-totals {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bq-money-activity-totals > :first-child {
+    grid-column: 1 / -1;
+  }
 }
