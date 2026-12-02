@@ -72,6 +72,7 @@
   --radius-full: 999px; /** pills, circles, avatars, switches, the tab bar */
   --size-column: 420px; /** max width of one-column content: sheets, the QR scanner, phone sign-in cards, the floating bookings bar */
   --size-page: 1360px; /** max width of a desktop page's content, so wide monitors don't stretch it */
+  --size-nav: 220px; /** width of the section nav beside a builder page (Basic details, Pricing, Settings) */
   --size-dashboard: 1100px; /** max width of a desktop dashboard page, two columns inside it (the front desk home) */
   --size-form: 640px; /** max width of a settings or form page on desktop (Account) */
   --size-aside: 400px; /** width of the side column on a desktop page (next to the main column) */

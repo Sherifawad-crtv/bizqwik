@@ -1,0 +1,114 @@
+/* BuilderPage: the desktop editor page (a phone gets a Sheet). Tokens only. */
+.bq-builder-page {
+  position: fixed;
+  inset: 0;
+  z-index: 56;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--color-bg-canvas-default);
+}
+
+.bq-builder-page-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-8);
+  border-bottom: var(--border-divider);
+  background: var(--color-bg-surface-primary-default);
+}
+
+.bq-builder-page-bar-title {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.bq-builder-page-bar-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 var(--text-title-3-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+}
+
+.bq-builder-page-body {
+  display: grid;
+  grid-template-columns: var(--size-nav) minmax(0, var(--size-form));
+  justify-content: center;
+  column-gap: var(--space-8);
+  align-items: start;
+  padding: var(--space-8);
+}
+
+.bq-builder-page-nav {
+  position: sticky;
+  top: calc(var(--space-16) + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+}
+
+.bq-builder-page-nav-item {
+  padding: var(--space-3) var(--space-3);
+  border-radius: var(--radius-item);
+  text-align: left;
+  cursor: pointer;
+  font: 600 var(--text-subheadline-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+.bq-builder-page-nav-item[data-on] {
+  background: var(--color-bg-fill-accent-default);
+  color: var(--color-text-accent-default);
+}
+
+.bq-builder-page-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.bq-builder-page-section {
+  scroll-margin-top: calc(var(--space-16) + var(--space-4));
+}
+
+.bq-builder-page-section-title {
+  margin: 0;
+  font: 700 var(--text-title-3-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+}
+
+.bq-builder-page-section-hint {
+  margin: var(--space-1) 0 var(--space-3);
+  font: 400 var(--text-footnote-size)/1.4 var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+.bq-builder-page-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.bq-builder-page-footnote {
+  font: 400 var(--text-footnote-size)/1.4 var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+.bq-builder-page-flat {
+  display: contents;
+}
+
+.bq-builder-page-done {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}

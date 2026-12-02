@@ -9,11 +9,10 @@ import { CategoryPill } from "../../../shared/category";
 import { LocationField, LocationPill, useCurrentLocation, useLocations } from "../../../shared/session/locations";
 import { Segmented } from "../../../design-system/components/Segmented";
 import { Button } from "../../../design-system/components/Button";
-import { Sheet } from "../../../design-system/components/Sheet";
+import { BuilderPage } from "../../../design-system/components/BuilderPage";
 import { ConfirmSheet } from "../../../design-system/components/ConfirmSheet";
 import { TextField, SelectField } from "../../../design-system/components/FormField";
 import { Spinner } from "../../../design-system/components/Spinner";
-import { SheetSuccessIcon } from "../../../design-system/components/SheetSuccessIcon";
 import { useAuth } from "../../../shared/session/auth";
 import { EmptyRow } from "./shared";
 import { SectionHeader } from "../../../design-system/components/SectionHeader";
@@ -158,54 +157,80 @@ export function PlanTypeSheet({ open, kind: kindProp, planType: planTypeProp, on
   const noun = isBundle ? "bundle" : "membership";
   const split = sharedSplit(credits, price, shared);
   return (
-    <Sheet open={open} onClose={busy ? () => {} : onClose}>
-      {confirmed ? (
-        <SheetSuccessIcon label={planType ? "Plan updated" : `${isBundle ? "Bundle" : "Membership"} created`} iconIn={iconIn} />
-      ) : (
+    <BuilderPage
+      open={open}
+      onClose={onClose}
+      kicker={planType ? `EDIT ${noun.toUpperCase()}` : isBundle ? "NEW CLASS BUNDLE" : "NEW MEMBERSHIP"}
+      title={planType ? planType.name : isBundle ? "New bundle" : "New membership"}
+      busy={busy}
+      error={error}
+      saveLabel={planType ? "Save changes" : `Create ${noun}`}
+      onSave={save}
+      confirmed={confirmed}
+      successLabel={planType ? "Plan updated" : `${isBundle ? "Bundle" : "Membership"} created`}
+      iconIn={iconIn}
+      footnote={
         <>
-          <div className="bq-label">{planType ? `EDIT ${noun.toUpperCase()}` : isBundle ? "NEW CLASS BUNDLE" : "NEW MEMBERSHIP"}</div>
-          <div className="bq-title">{planType ? planType.name : isBundle ? "New bundle" : "New membership"}</div>
-          <div className="bq-flex bq-col bq-gap-3">
-            <TextField label="NAME" value={name} onChange={(e) => setName(e.target.value)} placeholder={isBundle ? "10-Class Pack" : "All-Access · 3 Months"} />
-            <TextField label="PRICE · EGP" type="number" min={0} inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />
-            <LocationField locations={locations} value={locationId} onChange={setLocationId} />
-            {isBundle && <TextField label="CLASSES INCLUDED" type="number" min={1} value={credits} onChange={(e) => setCredits(e.target.value)} placeholder="10" />}
-            {isBundle && (
-              <SelectField label="SHARED BY" value={shared} onChange={setShared} options={[{ value: "1", label: "One person" }, { value: "2", label: "2 people" }, { value: "3", label: "3 people" }, { value: "4", label: "4 people" }]} />
-            )}
-            {isBundle && Number(shared) > 1 && (
-              <div className="bq-catalog-plans-sheet-split-note">
-                {split ? `Each person gets ${split.classes} classes and ${fmt(split.price)} EGP of the price, valid for the months below.` : "Classes and price are split evenly. Classes must divide evenly."} Sold at the desk to everyone at once.
-              </div>
-            )}
-            <SelectField label={isBundle ? "VALID FOR" : "LENGTH"} value={months} options={sheetSolo ? SOLO_MONTH_OPTIONS : MONTH_OPTIONS} onChange={setMonths} />
-            <TextField label="GUEST PASSES INCLUDED" type="number" min={0} value={invitations} onChange={(e) => setInvitations(e.target.value)} placeholder="0" />
-            {planType && (
-              <Segmented
-                value={onSale}
-                onChange={setOnSale}
-                options={[
-                  { value: "on", label: "ON SALE" },
-                  { value: "off", label: "OFF SALE" },
-                ]}
-              />
-            )}
-          </div>
-          <div className="bq-catalog-plans-sheet-validity-note">
-            {isBundle ? "One session is used each day the member checks in (booking a class only reserves the spot). " : "Covers every class. "}
-            Runs from the day it's bought. Changes apply to future sales only.
-          </div>
-          {error && (
-            <div  className="bq-error bq-error--spaced bq-rise">{error}</div>
-          )}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
-            {busy ? "Saving…" : planType ? "Save changes" : `Create ${noun}`}
-          </Button>
-          <Button className="bq-mt-2" variant="secondary" fullWidth onClick={onClose} disabled={busy}>
-            Cancel
-          </Button>
+          {isBundle ? "One session is used each day the member checks in (booking a class only reserves the spot). " : "Covers every class. "}
+          Runs from the day it's bought. Changes apply to future sales only.
         </>
-      )}
-    </Sheet>
+      }
+      sections={[
+        {
+          id: "basic",
+          label: "Basic details",
+          title: "Basic details",
+          hint: "What it is called and what it includes.",
+          children: (
+            <>
+              <TextField label="NAME" value={name} onChange={(e) => setName(e.target.value)} placeholder={isBundle ? "10-Class Pack" : "All-Access · 3 Months"} />
+              <LocationField locations={locations} value={locationId} onChange={setLocationId} />
+              {isBundle && <TextField label="CLASSES INCLUDED" type="number" min={1} value={credits} onChange={(e) => setCredits(e.target.value)} placeholder="10" />}
+              {isBundle && (
+                <SelectField label="SHARED BY" value={shared} onChange={setShared} options={[{ value: "1", label: "One person" }, { value: "2", label: "2 people" }, { value: "3", label: "3 people" }, { value: "4", label: "4 people" }]} />
+              )}
+              {isBundle && Number(shared) > 1 && (
+                <div className="bq-catalog-plans-sheet-split-note">
+                  {split ? `Each person gets ${split.classes} classes and ${fmt(split.price)} EGP of the price, valid for the months below.` : "Classes and price are split evenly. Classes must divide evenly."} Sold at the desk to everyone at once.
+                </div>
+              )}
+            </>
+          ),
+        },
+        {
+          id: "pricing",
+          label: "Pricing and duration",
+          title: "Pricing and duration",
+          hint: "What it costs and how long it runs.",
+          children: (
+            <>
+              <TextField label="PRICE · EGP" type="number" min={0} inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />
+              <SelectField label={isBundle ? "VALID FOR" : "LENGTH"} value={months} options={sheetSolo ? SOLO_MONTH_OPTIONS : MONTH_OPTIONS} onChange={setMonths} />
+            </>
+          ),
+        },
+        {
+          id: "settings",
+          label: "Settings",
+          title: "Settings",
+          hint: "Guest passes and whether it can be sold.",
+          children: (
+            <>
+              <TextField label="GUEST PASSES INCLUDED" type="number" min={0} value={invitations} onChange={(e) => setInvitations(e.target.value)} placeholder="0" />
+              {planType && (
+                <Segmented
+                  value={onSale}
+                  onChange={setOnSale}
+                  options={[
+                    { value: "on", label: "ON SALE" },
+                    { value: "off", label: "OFF SALE" },
+                  ]}
+                />
+              )}
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

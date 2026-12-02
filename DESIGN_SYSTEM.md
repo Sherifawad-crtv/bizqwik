@@ -237,6 +237,7 @@ Cards don't have shadows.
 |---|---|---|
 | A button | `Button` (`variant` primary / secondary / quiet / danger, `size`, `fullWidth`) | never style a `<button>` by hand |
 | An icon-only round button | `IconButton` (`icon`, `label`, `tone`) | `label` is required |
+| An editor with several fields (a plan, a PT bundle) | `BuilderPage` (`sections`, `onSave`, success props) | a bottom sheet on a phone; on desktop a full page with Close and Save on top and a section nav on the left |
 | Everything you can do to a list row (edit, duplicate, delete) | `RowMenu` | the "⋯" at the end of the row; `items` with `danger` last and red; pair delete with `ConfirmSheet`; never an inline trash icon |
 | A selectable filter / choice | `Chip` (+ `ChipGroup`) | `size="sm"` for dense rows |
 | How much of a plan or a pack is left (thin progress bar) | `CapacityBar` | `value` 0–1, `tone="warning"` when nearly out |

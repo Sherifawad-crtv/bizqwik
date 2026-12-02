@@ -8,11 +8,10 @@ import { useLatch } from "../../../shared/hooks/useLatch";
 import type { BundleType } from "../../../shared/types";
 import { Segmented } from "../../../design-system/components/Segmented";
 import { Button } from "../../../design-system/components/Button";
-import { Sheet } from "../../../design-system/components/Sheet";
+import { BuilderPage } from "../../../design-system/components/BuilderPage";
 import { ConfirmSheet } from "../../../design-system/components/ConfirmSheet";
 import { TextField } from "../../../design-system/components/FormField";
 import { Spinner } from "../../../design-system/components/Spinner";
-import { SheetSuccessIcon } from "../../../design-system/components/SheetSuccessIcon";
 import { useSheetSuccess } from "../../../design-system/components/useSheetSuccess";
 import { useAuth } from "../../../shared/session/auth";
 import { MotionList } from "../../../design-system/components/MotionList";
@@ -125,37 +124,53 @@ export function BundleSheet({ open, bundleType: bundleTypeProp, onClose }: { ope
   };
 
   return (
-    <Sheet open={open} onClose={onClose}>
-      {confirmed ? (
-        <SheetSuccessIcon label={bundleType ? "Bundle updated" : "Bundle created"} iconIn={iconIn} />
-      ) : (
-        <>
-          <div className="bq-label">{bundleType ? "EDIT BUNDLE" : "NEW BUNDLE"}</div>
-          <div className="bq-title">{bundleType ? bundleType.name : "New bundle"}</div>
-          <div className="bq-stack">
-            <TextField label="NAME" value={name} onChange={(e) => setName(e.target.value)} placeholder="24-Session Pack" />
-            <TextField label="PRICE · EGP" type="number" min={1} value={price} onChange={(e) => setPrice(e.target.value)} />
-            <LocationField locations={locations} value={locationId} onChange={setLocationId} />
-            <TextField label="SESSIONS INCLUDED" type="number" min={1} value={sessionsIncluded} onChange={(e) => setSessionsIncluded(e.target.value)} placeholder="24" />
-            <TextField label={bundleSolo ? "EXPIRES AFTER · DAYS (BLANK = NO EXPIRY)" : "EXPIRES AFTER · DAYS"} type="number" min={1} value={expiryDays} onChange={(e) => setExpiryDays(e.target.value)} placeholder={bundleSolo ? "No expiry" : "45"} />
-            {bundleType && (
-              <Segmented value={onSale} onChange={setOnSale} options={[{ value: "on", label: "ON SALE" }, { value: "off", label: "OFF SALE" }]} />
-            )}
-          </div>
-          {error && (
-            <div  className="bq-error bq-error--spaced bq-rise">
-              {error}
-            </div>
-          )}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
-            {busy ? "Saving…" : bundleType ? "Save changes" : "Create bundle"}
-          </Button>
-          <Button className="bq-mt-2" variant="secondary" fullWidth onClick={onClose} disabled={busy}>
-            Cancel
-          </Button>
-        </>
-      )}
-    </Sheet>
+    <BuilderPage
+      open={open}
+      onClose={onClose}
+      kicker={bundleType ? "EDIT BUNDLE" : "NEW BUNDLE"}
+      title={bundleType ? bundleType.name : "New bundle"}
+      busy={busy}
+      error={error}
+      saveLabel={bundleType ? "Save changes" : "Create bundle"}
+      onSave={save}
+      confirmed={confirmed}
+      successLabel={bundleType ? "Bundle updated" : "Bundle created"}
+      iconIn={iconIn}
+      sections={[
+        {
+          id: "basic",
+          label: "Basic details",
+          title: "Basic details",
+          hint: "What it is called and how many sessions it holds.",
+          children: (
+            <>
+              <TextField label="NAME" value={name} onChange={(e) => setName(e.target.value)} placeholder="24-Session Pack" />
+              <TextField label="SESSIONS INCLUDED" type="number" min={1} value={sessionsIncluded} onChange={(e) => setSessionsIncluded(e.target.value)} placeholder="24" />
+              <LocationField locations={locations} value={locationId} onChange={setLocationId} />
+            </>
+          ),
+        },
+        {
+          id: "pricing",
+          label: "Pricing and expiry",
+          title: "Pricing and expiry",
+          hint: "What it costs and how long the sessions last.",
+          children: (
+            <>
+              <TextField label="PRICE · EGP" type="number" min={1} value={price} onChange={(e) => setPrice(e.target.value)} />
+              <TextField label={bundleSolo ? "EXPIRES AFTER · DAYS (BLANK = NO EXPIRY)" : "EXPIRES AFTER · DAYS"} type="number" min={1} value={expiryDays} onChange={(e) => setExpiryDays(e.target.value)} placeholder={bundleSolo ? "No expiry" : "45"} />
+            </>
+          ),
+        },
+        {
+          id: "settings",
+          label: "Settings",
+          title: "Settings",
+          hint: "Whether it can be sold.",
+          children: bundleType ? <Segmented value={onSale} onChange={setOnSale} options={[{ value: "on", label: "ON SALE" }, { value: "off", label: "OFF SALE" }]} /> : <div className="bq-note">New bundles go on sale as soon as they are created.</div>,
+        },
+      ]}
+    />
   );
 }
 
