@@ -51,8 +51,6 @@ export function ClientRoster({
   onEdit,
   onDelete,
   onOpenActions,
-  list = false,
-  selectedId = null,
 }: {
   clients: ClientWithPackage[];
   filtered?: boolean;
@@ -63,11 +61,8 @@ export function ClientRoster({
   onEdit: (c: ClientWithPackage) => void;
   onDelete: (c: ClientWithPackage) => void;
   onOpenActions: (c: ClientWithPackage) => void;
-  /** Card rows even on a wide screen: the narrow list beside the detail pane. */
-  list?: boolean;
-  selectedId?: string | null;
 }) {
-  const isMobile = useIsMobile() || list;
+  const isMobile = useIsMobile();
   const metaFor = (c: ClientWithPackage) => (showAssignedCoach ? (coachName(c.assignedCoachId) ?? "Unassigned") : packageMetaText(c));
   const subFor = (c: ClientWithPackage) =>
     showAssignedCoach
@@ -99,8 +94,7 @@ export function ClientRoster({
           <div
             key={c.id}
             onClick={() => onSelect(c)}
-            className="bq-card bq-card--sm bq-flex bq-gap-4 bq-items-center bq-pointer bq-clients-roster-card"
-            data-selected={c.id === selectedId || undefined}
+            className="bq-card bq-card--sm bq-flex bq-gap-4 bq-items-center bq-pointer"
           >
             <Avatar name={c.name} size={38} />
             <div className="bq-grow">

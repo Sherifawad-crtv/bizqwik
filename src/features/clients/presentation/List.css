@@ -22,25 +22,3 @@
   cursor: pointer;
   padding: var(--space-1);
 }
-
-/* Wide window: the list on the left, the selected client beside it. */
-.bq-clients-list-split {
-  display: grid;
-  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
-  column-gap: var(--space-8);
-  align-items: start;
-}
-
-.bq-clients-list-master {
-  min-width: 0;
-}
-
-.bq-clients-list-detail {
-  position: sticky;
-  top: var(--space-24);
-  max-height: calc(100vh - var(--space-24) - var(--space-6));
-  overflow-y: auto;
-  padding: var(--space-5);
-  border-radius: var(--radius-card);
-  background: var(--color-bg-surface-primary-default);
-}

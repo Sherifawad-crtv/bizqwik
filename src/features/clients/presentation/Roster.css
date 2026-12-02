@@ -61,7 +61,3 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-.bq-clients-roster-card[data-selected] {
-  outline: 2px solid var(--color-bg-fill-primary-default);
-}
