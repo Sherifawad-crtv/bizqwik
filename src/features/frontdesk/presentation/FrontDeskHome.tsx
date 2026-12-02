@@ -251,7 +251,7 @@ export function FrontDeskHome() {
   );
 
   return (
-    <div className="bq-frontdesk-front-desk-home-page">
+    <div>
       <HomeAvatar name={profile.name} avatarUrl={profile.avatarUrl} greeting={`Hi, ${profile.name.split(" ")[0]}`} />
 
       {isMobile ? (

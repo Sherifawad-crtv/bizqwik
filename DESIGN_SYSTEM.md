@@ -165,7 +165,6 @@ A value between two steps goes to the nearest one; a tie goes to the multiple of
 | `--size-touch` | 44 | smallest size of anything tappable |
 | `--size-control-lg` | 56 | height of a prominent action on a desktop page (the desk's quick-action tiles) |
 | `--size-page` | 1360 | max width of a desktop page's content, so wide monitors don't stretch it |
-| `--size-dashboard` | 1100 | max width of a desktop dashboard page, two columns inside it (the front desk home) |
 | `--size-form` | 640 | max width of a settings or form page on desktop (Account) |
 | `--size-aside` | 400 | width of the side column on a desktop page (next to the main column) |
 | `--size-column` | 420 | max width of one-column content: sheets, the QR scanner, phone sign-in cards, the floating bookings bar |

@@ -85,7 +85,6 @@ export const tokens = {
   sizeColumn: 420,
   sizePage: 1360,
   sizeNav: 220,
-  sizeDashboard: 1100,
   sizeForm: 640,
   sizeAside: 400,
   sizeLabelColumn: 110,

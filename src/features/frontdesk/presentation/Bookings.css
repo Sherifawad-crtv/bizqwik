@@ -90,10 +90,6 @@
 
 /* Wide desktop: the schedule on the left, the roster of the class you picked
    beside it. */
-.bq-frontdesk-bookings-page {
-  max-width: var(--size-page);
-}
-
 .bq-frontdesk-bookings-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--size-aside);

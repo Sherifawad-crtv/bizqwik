@@ -38,7 +38,7 @@ export function ActivityPanel({ show = null, onClearShow }: { show?: ActivitySho
   const isMobile = useIsMobile();
 
   return (
-    <div className={isMobile ? undefined : "bq-activity-panel-page"}>
+    <div>
       <div className="bq-flex bq-items-center bq-gap-3 bq-mb-4">
         <Segmented
           value={tab}

@@ -70,11 +70,6 @@
   color: var(--color-text-secondary-default);
 }
 
-/* Desktop: the page is as wide as the app allows, and both tabs are tables. */
-.bq-activity-panel-page {
-  max-width: var(--size-page);
-}
-
 .bq-activity-panel-table {
   width: 100%;
   border-collapse: collapse;

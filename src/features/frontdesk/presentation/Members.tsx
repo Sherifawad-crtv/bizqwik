@@ -110,7 +110,7 @@ export function Members() {
   // Desktop: search, filters and the new-client button on one line, then a table.
   if (!isMobile) {
     return (
-      <div className="bq-frontdesk-members-page">
+      <div>
         <LocationSwitcher />
         <div className="bq-frontdesk-members-toolbar">
           <div className="bq-frontdesk-members-search">

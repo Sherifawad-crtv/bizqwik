@@ -146,3 +146,9 @@
 .bq-shell-inner-desk-body {
   padding: var(--space-6) var(--space-8) var(--space-16);
 }
+
+/* Every desktop screen is as wide as the page token allows, so a wide monitor never stretches one screen
+   more than another. Screens that need less (Account) narrow themselves further. */
+.bq-shell-inner-desk-page {
+  max-width: var(--size-page);
+}

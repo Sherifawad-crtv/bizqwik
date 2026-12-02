@@ -1,9 +1,5 @@
 /* Styles for FrontDeskHome.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-frontdesk-front-desk-home-page {
-  max-width: var(--size-dashboard);
-}
-
 /* A phone stacks the blocks; a desktop puts them in two columns (below). */
 .bq-frontdesk-front-desk-home-stack {
   display: flex;
@@ -188,10 +184,4 @@
   font: 400 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
   white-space: nowrap;
-}
-
-/* The desktop rail is narrow: its numbers stack one per row. */
-.bq-frontdesk-front-desk-home-rail .bq-frontdesk-front-desk-home-kpis {
-  grid-template-columns: 1fr;
-  gap: var(--space-3);
 }

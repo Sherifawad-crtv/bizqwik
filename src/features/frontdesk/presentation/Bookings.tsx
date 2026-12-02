@@ -174,7 +174,7 @@ export function Bookings() {
   );
 
   return (
-    <div className={split ? "bq-frontdesk-bookings-page" : undefined}>
+    <div>
       {switcher}
       {split ? (
         <div className="bq-frontdesk-bookings-layout">
