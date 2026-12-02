@@ -136,7 +136,8 @@
   z-index: 20;
   background: var(--color-bg-canvas-translucent-strong);
   border-bottom: var(--border-divider);
-  padding: var(--space-6) var(--space-8) var(--space-4);
+  /* The title lines up with the page: both keep to --size-page and centre beyond it. */
+  padding: var(--space-6) max(var(--space-8), calc((100% - var(--size-page)) / 2)) var(--space-4);
   display: flex;
   align-items: flex-end;
   gap: var(--space-4);
@@ -144,5 +145,5 @@
 }
 
 .bq-shell-inner-desk-body {
-  padding: var(--space-6) var(--space-8) var(--space-16);
+  padding: var(--space-6) max(var(--space-8), calc((100% - var(--size-page)) / 2)) var(--space-16);
 }

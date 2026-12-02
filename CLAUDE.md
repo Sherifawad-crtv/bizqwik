@@ -42,14 +42,15 @@
   feature's, or a design-system component's internal classes. Use only the
   public library classes listed in `DESIGN_SYSTEM.md`, or make a shared component.
 - Sizes that have a token use it (`--size-control` 48px, `--size-control-md`
-  40px, `--size-control-sm` 36px, `--size-touch` 44px, `--size-column` 420px,
+  40px, `--size-control-sm` 36px, `--size-touch` 44px, `--size-column` 420px, `--size-page` 1440px (desktop page content),
   `--size-aside` 400px (desktop side column), `--size-nav` 220px (builder page section nav), `--size-label-column` 110px, `--size-tile-min` 140px, `--size-kpi-min` 150px,
   `--size-logo-auth-min/max`); a new size that repeats gets a token in `tokens.json`.
-- **Desktop screens stretch the full width of the page area beside the sidebar, in every role's app
-  (front desk, coach, founder, accountant, ops, solo). Never put a `max-width` on a page or screen, and never
-  centre or pin a narrow column to one side to "stop wide monitors stretching it".** Lay the page out with
-  fluid grids (`minmax`, `fr`, `auto-fit`) so it adapts. Only overlays (sheets, the QR scanner) and
-  single-purpose cards have a width limit.
+- **Desktop screens fill the page area beside the sidebar, in every role's app (front desk, coach, founder,
+  accountant, ops, solo), up to `--size-page` (1440px); beyond that the page stays 1440px and is centred.**
+  The limit is set once, in the shell (`Shell.css`: the header and body padding), so the title and the page
+  line up. A screen never sets its own `max-width` or pins a narrow column to one side; lay it out with fluid
+  grids (`minmax`, `fr`, `auto-fit`) so it adapts. Only overlays (sheets, the QR scanner) and single-purpose
+  cards have their own width limit.
 - These three rules are not checked automatically: check every new or changed
   class and size against them while writing it, and fix it in the same change.
 - `npm run check` must pass: tokens up to date, build, lint, first-download size,

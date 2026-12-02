@@ -84,6 +84,7 @@ export const tokens = {
   radiusFull: 999,
   sizeColumn: 420,
   sizeNav: 220,
+  sizePage: 1440,
   sizeAside: 400,
   sizeLabelColumn: 110,
   sizeTileMin: 140,

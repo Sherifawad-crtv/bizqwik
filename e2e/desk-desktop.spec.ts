@@ -55,6 +55,30 @@ test("activity: the feed and the log are tables, with no phone-style Back link o
   await expect(page.getByText("Activity", { exact: true })).toHaveCount(2); // sidebar link + page title
 });
 
+test("desktop pages fill the width up to 1440px, then stay 1440px and centred, title and page lined up", async ({ page }) => {
+  await mockBackend(page, "front_desk", { ...DATA, "front-desk/summary": { todayCheckIns: 1, todayDropIns: 0, activeNow: 0, recent: [] }, classes: { classes: [] } });
+  const measure = async () =>
+    page.evaluate(() => {
+      const body = document.querySelector(".bq-shell-inner-desk-body") as HTMLElement;
+      const head = document.querySelector(".bq-shell-inner-desk-header") as HTMLElement;
+      const pad = (el: HTMLElement) => {
+        const s = getComputedStyle(el);
+        return { l: parseFloat(s.paddingLeft), r: parseFloat(s.paddingRight), w: el.clientWidth };
+      };
+      return { body: pad(body), head: pad(head) };
+    });
+  await page.setViewportSize({ width: 2400, height: 900 });
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Drop-in pass", exact: true })).toBeVisible();
+  const wide = await measure();
+  expect(Math.round(wide.body.w - wide.body.l - wide.body.r)).toBe(1440); // never wider than the limit
+  expect(Math.abs(wide.body.l - wide.body.r)).toBeLessThan(1); // centred
+  expect(wide.head.l).toBe(wide.body.l); // the title lines up with the page
+  await page.setViewportSize({ width: 1500, height: 900 });
+  const narrow = await measure();
+  expect(narrow.body.l).toBe(32); // under the limit it fills: just the normal page padding
+});
+
 test("account: the settings page fills the page like every other desktop screen", async ({ page }) => {
   await page.setViewportSize({ width: 1800, height: 900 });
   await mockBackend(page, "front_desk", DATA);

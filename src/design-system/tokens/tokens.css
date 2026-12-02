@@ -72,6 +72,7 @@
   --radius-full: 999px; /** pills, circles, avatars, switches, the tab bar */
   --size-column: 420px; /** max width of one-column content: sheets, the QR scanner, phone sign-in cards, the floating bookings bar */
   --size-nav: 220px; /** width of the section nav beside a builder page (Basic details, Pricing, Settings) */
+  --size-page: 1440px; /** widest a desktop page's content gets; beyond it the page stays this wide and is centred (set once, in the shell) */
   --size-aside: 400px; /** width of the side column on a desktop page (next to the main column) */
   --size-label-column: 110px; /** width of the label column in a detail sheet's label / value rows */
   --size-tile-min: 140px; /** narrowest a summary tile gets before the row wraps (or scrolls sideways on a phone) */
