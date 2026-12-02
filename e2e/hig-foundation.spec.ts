@@ -113,17 +113,17 @@ test("tab switch: the new screen fades in, nothing slides sideways", async ({ pa
   await expect(page.getByRole("button", { name: "PLANS" })).toBeVisible();
 });
 
-test("tap targets: edit and delete icons respond within 44 px of their centre", async ({ page }) => {
+test("tap targets: the row menu button responds within 44 px of their centre", async ({ page }) => {
   await boot(page);
   await page.goto("/catalog");
   await page.getByRole("button", { name: "PLANS" }).click();
-  const edit = page.getByRole("button", { name: "Edit Calisthenics - 1 Month" });
+  const edit = page.getByRole("button", { name: "Calisthenics - 1 Month actions" });
   const box = (await edit.boundingBox())!;
   const cx = box.x + box.width / 2;
   const cy = box.y + box.height / 2;
   for (const [dx, dy] of [[21, 0], [-21, 0], [0, 21], [0, -21]]) {
     const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest("button")?.getAttribute("aria-label") ?? null, [cx + dx, cy + dy]);
-    expect(hit).toBe("Edit Calisthenics - 1 Month");
+    expect(hit).toBe("Calisthenics - 1 Month actions");
   }
 });
 

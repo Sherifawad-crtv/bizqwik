@@ -150,6 +150,7 @@ test("dept head: deleting a tier that is in use says who is on it, instead of a 
     invites: { invites: [] },
   });
   await page.goto("/manage");
+  await page.getByRole("button", { name: "Tier 2 actions" }).click();
   await page.getByRole("button", { name: "Delete tier" }).click();
   await expect(page.getByText("Tier 2 is still in use")).toBeVisible();
   await expect(page.getByText("Mostafa Nezam")).toBeVisible();

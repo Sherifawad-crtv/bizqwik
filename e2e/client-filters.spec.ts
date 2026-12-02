@@ -94,8 +94,8 @@ test("filters: coach and sorting, on a phone", async ({ page }) => {
   const order = await page.getByText(/Tantawy|Essam|Mostafa/).allTextContents();
   expect(order.length).toBeGreaterThan(0);
   await expect(page.getByTestId("client-filters")).toBeVisible();
-  // On a phone the chips replace the summary cards: nothing but search and chips above the roster.
-  await expect(page.getByText("TOTAL CLIENTS")).toHaveCount(0);
+  // On a phone the summary numbers sit in one row that scrolls sideways, above the chips.
+  await expect(page.getByText("TOTAL CLIENTS")).toHaveCount(1);
   await expect(page.getByTestId("status-ended")).toContainText("1");
   await page.waitForTimeout(500);
   await page.screenshot({ path: "test-results/filters-phone.png", fullPage: false });

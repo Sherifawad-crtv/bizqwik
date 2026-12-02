@@ -37,4 +37,5 @@
 
 .bq-bottom-nav-tab-label {
   font: 700 var(--text-caption-2-size)/1 var(--font-family-body);
+  white-space: nowrap;
 }

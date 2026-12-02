@@ -78,7 +78,7 @@ test("coach: scanning a member's PT code confirms and deducts one session", asyn
   expect(delivered).toEqual({ qrToken: "bqpt_abc" });
 });
 
-test("coach: no manual logging — desktop gets Scan QR, the day sheet only removes", async ({ page }) => {
+test("coach: no manual logging — desktop gets Log a session, the day sheet only removes", async ({ page }) => {
   await mockBackend(page, "coach", {
     [`month/${MONTH}`]: { rows: [{ ...ROW, count: 1, groupTotal: 150, total: 150 }] },
     [`prof-zz/${MONTH}`]: { sessions: [{ id: "s1", coachId: "prof-zz", month: MONTH, date: TODAY, createdBy: "prof-zz", source: "qr" }] },
@@ -86,9 +86,10 @@ test("coach: no manual logging — desktop gets Scan QR, the day sheet only remo
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   await expect(page.getByRole("button", { name: "+ Add session" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Scan QR" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Log a session" })).toBeVisible();
   await page.getByText(/1 session/).last().click();
   await expect(page.getByText("QR", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /actions/ }).click();
   await expect(page.getByRole("button", { name: "Remove session" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Change date" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /Add another session/ })).toHaveCount(0);
