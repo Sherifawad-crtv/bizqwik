@@ -15,8 +15,7 @@ const REGULAR = { ITEM: 50, GAP: 6, PAD: 6 };
 // a slightly smaller circle and a gap of 7, which keeps the bar 64px tall.
 const COMPACT = { ITEM: 48, GAP: 4, PAD: 7 };
 
-/** `labelActive`: the tab you are on also says its name under the icon (the coach's bar: three similar glyphs). */
-export function BottomNav({ items, labelActive = false }: { items: NavItem[]; labelActive?: boolean }) {
+export function BottomNav({ items }: { items: NavItem[] }) {
   const { pathname } = useLocation();
   const activeIndex = matchTabIndex(pathname, items);
   const narrow = useIsNarrowPhone();
@@ -77,7 +76,6 @@ export function BottomNav({ items, labelActive = false }: { items: NavItem[]; la
                 style={{ width: ITEM, height: ITEM, color: isActive ? "var(--color-bg-fill-primary-active)" : "var(--color-text-secondary-default)", transition: tr("color", QUICK_MS) }}
               >
                 <Icon name={t.icon} solid={isActive} />
-                {labelActive && isActive && <span className="bq-bottom-nav-tab-label">{t.label}</span>}
               </span>
             </>
           )}
