@@ -112,8 +112,8 @@ export function CreateOrgSheet({ open, onClose, plans, onCreated }: { open: bool
           They'll sign up with this email to claim the dept-head account. Two starter pay tiers are created automatically.
         </div>
         {error && <ErrorBanner text={error} />}
-        <Button className="bq-mt-1" fullWidth size="lg" disabled={busy} onClick={submit}>
-          {busy ? "Creating…" : "Create organization"}
+        <Button loading={busy} className="bq-mt-1" fullWidth size="lg" disabled={busy} onClick={submit}>
+          Create organization
         </Button>
       </div>
     </Sheet>

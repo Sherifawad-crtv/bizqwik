@@ -131,8 +131,8 @@ export function FrontDeskHome() {
                       <Icon name="check" size={18} /> Done
                     </span>
                   ) : canEnter ? (
-                    <Button size="md" disabled={q?.state === "busy"} onClick={() => quickCheckIn(c)}>
-                      {q?.state === "busy" ? "…" : "Check in"}
+                    <Button size="md" loading={q?.state === "busy"} onClick={() => quickCheckIn(c)}>
+                      Check in
                     </Button>
                   ) : (
                     <Button variant="secondary" size="md" onClick={() => setPicked(c)}>

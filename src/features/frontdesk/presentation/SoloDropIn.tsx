@@ -113,8 +113,8 @@ export function SoloDropIn({ onDone }: { onDone: () => void }) {
       {method && (
         <>
           {error && <ErrorBanner text={error} />}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={confirm}>
-            {busy ? "Saving…" : method === "instapay" ? "Payment received" : "Cash received"}
+          <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={confirm}>
+            {method === "instapay" ? "Payment received" : "Cash received"}
           </Button>
           <Button className="bq-mt-2" variant="quiet" fullWidth disabled={busy} onClick={() => setMethod(null)}>Back</Button>
         </>

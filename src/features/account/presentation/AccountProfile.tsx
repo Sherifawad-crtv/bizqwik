@@ -112,8 +112,8 @@ export function AccountProfile() {
             Saved.
           </div>
         )}
-        <Button className="bq-mt-4" fullWidth size="lg" disabled={busy || !dirty} onClick={save}>
-          {busy ? "Saving…" : "Save name"}
+        <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy || !dirty} onClick={save}>
+          Save name
         </Button>
       </div>
 

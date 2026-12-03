@@ -78,8 +78,8 @@ export function ResetPassword() {
             </div>
           )}
 
-          <Button className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
-            {busy ? "Saving…" : "Save password"}
+          <Button loading={busy} className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
+            Save password
           </Button>
         </form>
       </div>

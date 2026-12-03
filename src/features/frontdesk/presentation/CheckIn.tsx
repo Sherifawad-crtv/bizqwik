@@ -173,8 +173,8 @@ export function ConfirmCheckInSheet({ client, onClose, onDropIn }: { client: Cli
             </div>
           )}
           {eligible ? (
-            <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={confirm}>
-              {busy ? "Checking in…" : "Confirm check-in"}
+            <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={confirm}>
+              Confirm check-in
             </Button>
           ) : (
             <>

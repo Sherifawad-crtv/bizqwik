@@ -128,8 +128,8 @@ function PtDeliverSheet({ scan, onClose }: { scan: { token: string; preview: PtS
               {error}
             </div>
           )}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={confirm}>
-            {busy ? "Logging…" : "Deduct 1 session"}
+          <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={confirm}>
+            Deduct 1 session
           </Button>
           <Button className="bq-mt-2" fullWidth variant="secondary" disabled={busy} onClick={onClose}>
             Cancel

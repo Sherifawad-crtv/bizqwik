@@ -149,8 +149,8 @@ export function ExpenseSheet({
           {error && (
             <div  className="bq-error bq-error--spaced bq-rise">{error}</div>
           )}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
-            {busy ? "Saving…" : editing ? "Save changes" : repeat ? "Set up repeating expense" : "Add expense"}
+          <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
+            {editing ? "Save changes" : repeat ? "Set up repeating expense" : "Add expense"}
           </Button>
           {editing && (
             <DeleteExpenseButton id={editing.id} onDeleted={() => { onSaved(); onClose(); }} />
@@ -225,7 +225,7 @@ export function CategoriesSheet({ open, categories, onClose, onChanged }: { open
         <div className="bq-mt-3">
           <TextField label="NEW CATEGORY" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Insurance" />
           {error && <div className="bq-accounting-expense-sheet-categories-error">{error}</div>}
-          <Button className="bq-mt-2" fullWidth disabled={busy} onClick={add}>{busy ? "Adding…" : "Add category"}</Button>
+          <Button loading={busy} className="bq-mt-2" fullWidth disabled={busy} onClick={add}>Add category</Button>
         </div>
       ) : (
         <Button className="bq-mt-3" variant="secondary" fullWidth onClick={() => setAdding(true)}>+ New category</Button>

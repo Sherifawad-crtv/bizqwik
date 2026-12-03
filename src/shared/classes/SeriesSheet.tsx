@@ -155,8 +155,8 @@ export function SeriesSheet({ open, series: seriesProp, onClose }: { open: boole
             {error && (
               <div  className="bq-error bq-error--spaced bq-rise">{error}</div>
             )}
-            <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
-              {busy ? "Saving…" : series ? "Save changes" : "Create class"}
+            <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
+              {series ? "Save changes" : "Create class"}
             </Button>
             {series && (
               <Button className="bq-mt-2" variant="danger" fullWidth disabled={busy} onClick={() => setConfirmEnd(true)}>

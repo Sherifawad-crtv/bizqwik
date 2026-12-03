@@ -74,13 +74,13 @@ function RequestRow({ r, onDone }: { r: PaymentRequest; onDone: () => void }) {
         <div className="bq-mt-3 bq-flex bq-col bq-gap-2">
           <TextField label="TELL THEM WHY (OPTIONAL)" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Amount didn't match" />
           <div className="bq-flex bq-gap-2">
-            <Button className="bq-flex-1" variant="danger" disabled={busy} onClick={() => reject(note)}>{busy ? "Sending…" : "Reject"}</Button>
+            <Button loading={busy} className="bq-flex-1" variant="danger" disabled={busy} onClick={() => reject(note)}>Reject</Button>
             <Button variant="quiet" disabled={busy} onClick={() => setRejecting(false)}>Back</Button>
           </div>
         </div>
       ) : (
         <div className="bq-mt-3 bq-flex bq-gap-2">
-          <Button className="bq-flex-1" disabled={busy} onClick={approve}>{busy ? "Approving…" : "Approve"}</Button>
+          <Button loading={busy} className="bq-flex-1" disabled={busy} onClick={approve}>Approve</Button>
           <Button variant="quiet" disabled={busy} onClick={() => setRejecting(true)}>Reject</Button>
         </div>
       )}

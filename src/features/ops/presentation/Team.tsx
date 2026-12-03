@@ -51,8 +51,8 @@ function InviteSheet({ open, onClose, onDone }: { open: boolean; onClose: () => 
           They'll sign up with this email to join the ops team.
         </div>
         {error && <ErrorBanner text={error} />}
-        <Button className="bq-mt-1" fullWidth size="lg" disabled={busy} onClick={submit}>
-          {busy ? "Sending…" : "Send invite"}
+        <Button loading={busy} className="bq-mt-1" fullWidth size="lg" disabled={busy} onClick={submit}>
+          Send invite
         </Button>
       </div>
     </Sheet>

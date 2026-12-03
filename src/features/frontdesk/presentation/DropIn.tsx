@@ -189,8 +189,8 @@ export function DropIn({ embedded = false, initialClient = null, initialMode = "
       </div>
 
       {error && <ErrorBanner text={error} />}
-      <Button className="bq-mt-4" fullWidth size="lg" disabled={busy || checkDropIn(sale) !== null} onClick={submit}>
-        {busy ? "Saving…" : amount !== null ? `Charge ${fmt(amount)} EGP · ${tender}` : "Confirm drop-in"}
+      <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy || checkDropIn(sale) !== null} onClick={submit}>
+        {amount !== null ? `Charge ${fmt(amount)} EGP · ${tender}` : "Confirm drop-in"}
       </Button>
 
       <PickClientSheet

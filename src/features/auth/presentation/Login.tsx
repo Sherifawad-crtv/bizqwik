@@ -88,8 +88,8 @@ export function Login() {
             </div>
           )}
 
-          <Button className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
-            {busy ? "Signing in…" : "Sign in"}
+          <Button loading={busy} className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
+            Sign in
           </Button>
           <Link className="bq-auth-login-signup-link" to="/signup">
             First time? <span className="bq-auth-login-signup-emphasis">Create an account</span>

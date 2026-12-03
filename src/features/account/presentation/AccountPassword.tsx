@@ -53,8 +53,8 @@ export function AccountPassword() {
             {error}
           </div>
         )}
-        <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
-          {busy ? "Saving…" : "Save password"}
+        <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
+          Save password
         </Button>
       </div>
     </div>

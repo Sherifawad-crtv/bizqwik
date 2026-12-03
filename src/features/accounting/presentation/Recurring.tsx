@@ -129,8 +129,8 @@ function RecurringSheet({ template, categories, onClose, onSaved }: { template: 
             {isNew ? "Changing this later only affects future months — rows already made stay as they are." : "Editing changes future months only. Rows already made for past months are untouched."}
           </div>
           {error && <div  className="bq-error bq-error--spaced bq-rise">{error}</div>}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
-            {busy ? "Saving…" : isNew ? "Set up repeating expense" : "Save changes"}
+          <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
+            {isNew ? "Set up repeating expense" : "Save changes"}
           </Button>
           {!isNew && (
             <>

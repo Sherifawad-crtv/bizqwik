@@ -37,12 +37,12 @@ export function CoachMonthPanel({ coachId, month, back, embedded = false }: { co
         </Button>
       )}
       {r.state === "logging" && r.count > 0 && (
-        <Button size="lg" className="bq-grow" disabled={busyAction} onClick={settle}>
+        <Button size="lg" className="bq-grow" loading={busyAction} onClick={settle}>
           Settle month
         </Button>
       )}
       {r.state === "settled" && (
-        <Button size="lg" variant="danger" className="bq-grow" disabled={busyAction} onClick={reopen}>
+        <Button size="lg" variant="danger" className="bq-grow" loading={busyAction} onClick={reopen}>
           Reopen
         </Button>
       )}
@@ -97,12 +97,12 @@ export function CoachMonthPanel({ coachId, month, back, embedded = false }: { co
           </Button>
         )}
         {row.state === "logging" && row.count > 0 && (
-          <Button disabled={busyAction} onClick={settle}>
+          <Button loading={busyAction} onClick={settle}>
             Settle month
           </Button>
         )}
         {row.state === "settled" && (
-          <Button variant="danger" disabled={busyAction} onClick={reopen}>
+          <Button variant="danger" loading={busyAction} onClick={reopen}>
             Reopen
           </Button>
         )}

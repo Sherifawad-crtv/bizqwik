@@ -62,8 +62,8 @@ export function ClassPhotoField({ value, onChange, title }: { value: string | nu
         <div className="bq-grow">
           <div className="bq-flex bq-gap-2 bq-items-center bq-wrap">
             <input className="bq-class-photo-field-input" ref={input} type="file" accept="image/*" onChange={onPick} data-testid="class-photo-input" />
-            <Button variant="secondary" size="md" disabled={busy} onClick={() => input.current?.click()}>
-              {busy ? "Uploading…" : value ? "Replace" : "Add photo"}
+            <Button loading={busy} variant="secondary" size="md" disabled={busy} onClick={() => input.current?.click()}>
+              {value ? "Replace" : "Add photo"}
             </Button>
             {value && !busy && (
               <button className="bq-class-photo-field-remove" onClick={() => onChange(null)}>

@@ -157,8 +157,8 @@ export function ClientDetailSheet({
                   {error}
                 </div>
               )}
-              <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={compensate}>
-                {busy ? "Crediting…" : "Credit wallet"}
+              <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={compensate}>
+                Credit wallet
               </Button>
               <Button className="bq-mt-2" variant="secondary" fullWidth onClick={() => setMode("view")} disabled={busy}>
                 Back
@@ -247,8 +247,8 @@ export function ClientEditSheet({ open, client, onClose }: { open: boolean; clie
               {error}
             </div>
           )}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
-            {busy ? "Saving…" : "Save changes"}
+          <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
+            Save changes
           </Button>
           <Button className="bq-mt-2" variant="secondary" fullWidth onClick={onClose} disabled={busy}>
             Cancel

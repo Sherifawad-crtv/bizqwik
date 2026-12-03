@@ -293,8 +293,8 @@ export function ClientSheet({
             </div>
             {sharedHint && <ErrorBanner text={sharedHint} />}
             {error && <ErrorBanner text={error} />}
-            <Button className="bq-mt-4" fullWidth size="lg" disabled={busy || stepProblem() !== null} onClick={confirmMode}>
-              {busy ? "Saving…" : mode === "assign" ? "Assign coach" : mode === "invite" ? "Send invitation" : mode === "refund" ? "Issue refund" : mode === "sell-plan" ? "Start plan" : mode === "location" ? "Save location" : "Sell package"}
+            <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy || stepProblem() !== null} onClick={confirmMode}>
+              {mode === "assign" ? "Assign coach" : mode === "invite" ? "Send invitation" : mode === "refund" ? "Issue refund" : mode === "sell-plan" ? "Start plan" : mode === "location" ? "Save location" : "Sell package"}
             </Button>
             <Button className="bq-mt-2"
               variant="secondary"

@@ -51,8 +51,8 @@ export function CheckInList() {
                     <Icon name="check" size={18} /> Done
                   </span>
                 ) : (
-                  <Button size="md" disabled={r?.state === "busy"} onClick={() => checkIn(c)}>
-                    {r?.state === "busy" ? "…" : "Check in"}
+                  <Button size="md" loading={r?.state === "busy"} onClick={() => checkIn(c)}>
+                    Check in
                   </Button>
                 )}
               </div>

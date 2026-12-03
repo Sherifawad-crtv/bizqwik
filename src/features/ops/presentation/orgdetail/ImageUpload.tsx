@@ -50,8 +50,8 @@ export function ImageUploadField({
           )}
         </div>
         <input className="bq-ops-image-upload-field-input" ref={fileInput} type="file" accept="image/*" onChange={onSelected} />
-        <Button variant="secondary" size="md" disabled={busy} onClick={() => fileInput.current?.click()}>
-          {busy ? "Uploading…" : value ? "Replace" : "Upload"}
+        <Button loading={busy} variant="secondary" size="md" disabled={busy} onClick={() => fileInput.current?.click()}>
+          {value ? "Replace" : "Upload"}
         </Button>
         {value && !busy && (
           <button className="bq-ops-image-upload-field-remove"

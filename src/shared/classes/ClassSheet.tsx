@@ -101,8 +101,8 @@ export function ClassSheet({
         <div  className="bq-error bq-error--spaced bq-rise">{error}</div>
       )}
 
-      <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
-        {busy ? "Saving…" : editing ? "Save changes" : "Create session"}
+      <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
+        {editing ? "Save changes" : "Create session"}
       </Button>
       {editing && draft.id && (
         <Button className="bq-mt-2"

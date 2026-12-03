@@ -102,8 +102,8 @@ export function Invitations({ embedded = false, onCreateClient }: { embedded?: b
                 <TextField label="VISIT DATE" type="date" min={todayIso()} value={visitDate} onChange={(e) => setVisitDate(e.target.value)} />
               </div>
               {error && <ErrorBanner text={error} />}
-              <Button className="bq-mt-4" fullWidth size="lg" disabled={busy || checkInvitation(guestName, guestPhone, visitDate, todayIso()) !== null} onClick={submit}>
-                {busy ? "Saving…" : "Record invitation"}
+              <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy || checkInvitation(guestName, guestPhone, visitDate, todayIso()) !== null} onClick={submit}>
+                Record invitation
               </Button>
             </>
           ) : (

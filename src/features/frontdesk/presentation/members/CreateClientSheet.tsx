@@ -208,8 +208,8 @@ export function CreateClientSheet({
               Next
             </Button>
           ) : (
-            <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={submit}>
-              {busy ? "Saving…" : kind === "plan" ? "Create & start plan" : "Create & sell package"}
+            <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={submit}>
+              {kind === "plan" ? "Create & start plan" : "Create & sell package"}
             </Button>
           )}
           <Button className="bq-mt-2" variant="secondary" fullWidth onClick={step === 0 ? onClose : back} disabled={busy}>

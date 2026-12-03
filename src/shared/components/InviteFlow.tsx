@@ -93,8 +93,8 @@ export function InviteSheet({ open, tiers: tiersProp, onClose }: { open: boolean
               {error}
             </div>
           )}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
-            {busy ? "Sending…" : "Send invite"}
+          <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
+            Send invite
           </Button>
           <Button className="bq-mt-2" variant="secondary" fullWidth onClick={onClose} disabled={busy}>
             Cancel

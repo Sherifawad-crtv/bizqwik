@@ -92,7 +92,7 @@ function OrgAppConfigForm({ id, initial, onSaved }: { id: string; initial: OrgCo
       {error && <ErrorBanner text={error} />}
 
       <div className="bq-flex bq-items-center bq-gap-3 bq-mt-1">
-        <Button onClick={save} disabled={busy}>{busy ? "Saving…" : "Save member app"}</Button>
+        <Button loading={busy} onClick={save} disabled={busy}>Save member app</Button>
         {saved && !busy && <span className="bq-ops-app-config-org-app-config-form-saved">Saved.</span>}
       </div>
     </div>

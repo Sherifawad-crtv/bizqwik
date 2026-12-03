@@ -81,8 +81,8 @@ export function RecordPaymentSheet({ open, onClose, row, month }: { open: boolea
           {/* Why Record payment is off, said as soon as the amount or date is wrong. */}
           {!checked.ok && amount.trim() !== "" && <div className="bq-error bq-error--spaced bq-rise">{checked.error}</div>}
           {error && <div className="bq-error bq-error--spaced bq-rise">{error}</div>}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy || !checked.ok} onClick={submit}>
-            {busy ? "Working…" : `Record payment · ${Number.isFinite(amt) && amt > 0 ? fmt(amt) : "0"} EGP`}
+          <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy || !checked.ok} onClick={submit}>
+            {`Record payment · ${Number.isFinite(amt) && amt > 0 ? fmt(amt) : "0"} EGP`}
           </Button>
           <Button className="bq-mt-2" variant="quiet" fullWidth onClick={onClose} disabled={busy}>Cancel</Button>
         </>

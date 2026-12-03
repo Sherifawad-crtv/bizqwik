@@ -72,8 +72,8 @@ export function ForgotPassword() {
               </div>
             )}
 
-            <Button className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
-              {busy ? "Sending…" : "Send reset link"}
+            <Button loading={busy} className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
+              Send reset link
             </Button>
             <Link className="bq-auth-forgot-password-back-link"
               to="/login"

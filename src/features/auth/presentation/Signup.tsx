@@ -62,8 +62,8 @@ export function Signup() {
             </div>
           )}
 
-          <Button className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
-            {busy ? "Creating account…" : "Create account"}
+          <Button loading={busy} className="bq-mt-1" type="submit" fullWidth size="lg" disabled={busy}>
+            Create account
           </Button>
           <Link className="bq-auth-signup-signin-link" to="/login">
             Already have an account? <span className="bq-auth-signup-signin-emphasis">Sign in</span>

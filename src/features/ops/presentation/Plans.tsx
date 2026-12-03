@@ -56,8 +56,8 @@ function PlanSheet({ open, onClose, plan, onDone }: { open: boolean; onClose: ()
         <TextField label="TEAM LIMIT (BLANK = UNLIMITED)" type="number" inputMode="numeric" value={team} onChange={(e) => setTeam(e.target.value)} placeholder="Unlimited" />
         <TextField label="CLIENT LIMIT (BLANK = UNLIMITED)" type="number" inputMode="numeric" value={client} onChange={(e) => setClient(e.target.value)} placeholder="Unlimited" />
         {error && <ErrorBanner text={error} />}
-        <Button className="bq-mt-1" fullWidth size="lg" disabled={busy} onClick={submit}>
-          {busy ? "Saving…" : plan ? "Save changes" : "Create plan"}
+        <Button loading={busy} className="bq-mt-1" fullWidth size="lg" disabled={busy} onClick={submit}>
+          {plan ? "Save changes" : "Create plan"}
         </Button>
       </div>
     </Sheet>

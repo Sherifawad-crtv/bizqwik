@@ -64,6 +64,9 @@
   branch names or anything pushed.
 - Backend functions are deployed only from a commit on `main`, after merging,
   never from a feature branch.
+- A button that saves, sends or checks in shows a spinner while it works: pass `loading` to `Button`.
+  It keeps its label and size; never swap the label for "Saving…" or "…", and never hand-build a spinner
+  button. The behaviour lives in the one `Button` component, so every CTA gets it.
 - A primary button that needs input stays disabled until the form is valid (see
   DESIGN_SYSTEM.md, Screen patterns). Only where input is needed; never on
   buttons that need none.

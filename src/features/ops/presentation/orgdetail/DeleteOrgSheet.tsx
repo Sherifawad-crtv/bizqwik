@@ -54,8 +54,8 @@ export function DeleteOrgSheet({
         spellCheck={false}
       />
       {error && <div className="bq-mt-2"><ErrorBanner text={error} /></div>}
-      <Button className="bq-mt-4" variant="danger" fullWidth size="lg" disabled={!matches || busy} onClick={confirm}>
-        {busy ? "Deleting…" : "Delete permanently"}
+      <Button loading={busy} className="bq-mt-4" variant="danger" fullWidth size="lg" disabled={!matches || busy} onClick={confirm}>
+        Delete permanently
       </Button>
       <Button className="bq-mt-2" variant="secondary" fullWidth disabled={busy} onClick={close}>
         Cancel

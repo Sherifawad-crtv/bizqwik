@@ -70,12 +70,12 @@ export function CoachWallet() {
       {((editable && !isMobile) || isHead(profile.role)) && (
         <div className="bq-flex bq-gap-2 bq-mb-4 bq-wrap">
           {isHead(profile.role) && row.state === "logging" && row.count > 0 && (
-            <Button variant="secondary" disabled={busyAction} onClick={settle}>
+            <Button variant="secondary" loading={busyAction} onClick={settle}>
               Settle my month
             </Button>
           )}
           {isHead(profile.role) && row.state === "settled" && (
-            <Button variant="danger" disabled={busyAction} onClick={reopen}>
+            <Button variant="danger" loading={busyAction} onClick={reopen}>
               Reopen
             </Button>
           )}
@@ -83,7 +83,7 @@ export function CoachWallet() {
             <Button onClick={() => setAddOpen(true)}>+ Add session</Button>
           )}
           {editable && !isMobile && (
-            <ScanFlow trigger={(open, busy) => <Button variant={isHead(profile.role) ? "secondary" : "primary"} disabled={busy} onClick={open}>Log a session</Button>} />
+            <ScanFlow trigger={(open, busy) => <Button variant={isHead(profile.role) ? "secondary" : "primary"} loading={busy} onClick={open}>Log a session</Button>} />
           )}
         </div>
       )}

@@ -96,7 +96,7 @@ export function SoloOffer() {
             ))}
             {rows.length < 6 && <Button variant="quiet" onClick={() => setRows([...rows, { label: "", price: "" }])}>+ Another drop-in</Button>}
             <div className="bq-flex bq-gap-2">
-              <Button className="bq-flex-1" disabled={busy} onClick={saveList}>{busy ? "Saving…" : "Save"}</Button>
+              <Button loading={busy} className="bq-flex-1" disabled={busy} onClick={saveList}>Save</Button>
               <Button variant="quiet" disabled={busy} onClick={() => setEditing(false)}>Cancel</Button>
             </div>
           </div>
@@ -105,7 +105,7 @@ export function SoloOffer() {
           <div className="bq-mt-3 bq-flex bq-col bq-gap-2">
             <TextField label="DROP-IN PRICE · EGP" type="number" min={0} inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />
             <div className="bq-flex bq-gap-2">
-              <Button className="bq-flex-1" disabled={busy} onClick={savePrice}>{busy ? "Saving…" : "Save"}</Button>
+              <Button loading={busy} className="bq-flex-1" disabled={busy} onClick={savePrice}>Save</Button>
               <Button variant="quiet" disabled={busy} onClick={() => setEditing(false)}>Cancel</Button>
             </div>
           </div>
@@ -141,7 +141,7 @@ export function SoloOffer() {
           <div className="bq-mt-3 bq-flex bq-col bq-gap-2">
             <TextField label="INSTAPAY ADDRESS" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="name@instapay" autoCapitalize="none" autoCorrect="off" />
             <div className="bq-flex bq-gap-2">
-              <Button className="bq-flex-1" disabled={busy} onClick={saveAddress}>{busy ? "Saving…" : "Save"}</Button>
+              <Button loading={busy} className="bq-flex-1" disabled={busy} onClick={saveAddress}>Save</Button>
               <Button variant="quiet" disabled={busy} onClick={() => setAddress(null)}>Cancel</Button>
             </div>
           </div>
@@ -192,7 +192,7 @@ export function LocationsCard() {
         <div className="bq-title bq-rise">{editing?.id ? "Rename" : "Add a location"}</div>
         <TextField label="NAME" value={editing?.name ?? ""} onChange={(e) => setEditing((x) => (x ? { ...x, name: e.target.value } : x))} placeholder="e.g. Zamalek studio" />
         {error && <div  className="bq-error bq-error--spaced">{error}</div>}
-        <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>{busy ? "Saving…" : "Save"}</Button>
+        <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>Save</Button>
         <Button className="bq-mt-2" variant="secondary" fullWidth disabled={busy} onClick={() => setEditing(null)}>Cancel</Button>
       </Sheet>
     </div>

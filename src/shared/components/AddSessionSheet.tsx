@@ -118,8 +118,8 @@ export function AddSessionSheet({ open, onClose, coachId, coachName, month: mont
             </div>
           )}
 
-          <Button className="bq-mt-4" fullWidth size="lg" onClick={confirm} disabled={saving}>
-            {saving ? "Saving…" : `Add ${qty} ${qty === 1 ? "session" : "sessions"} · ${egp(qty * rate)}`}
+          <Button loading={saving} className="bq-mt-4" fullWidth size="lg" onClick={confirm} disabled={saving}>
+            {`Add ${qty} ${qty === 1 ? "session" : "sessions"} · ${egp(qty * rate)}`}
           </Button>
           <Button className="bq-mt-2" fullWidth variant="secondary" onClick={onClose} disabled={saving}>
             {savedCount !== null && savedCount > 0 ? "Close" : "Cancel"}

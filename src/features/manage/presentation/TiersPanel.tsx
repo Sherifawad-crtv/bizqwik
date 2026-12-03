@@ -156,8 +156,8 @@ export function TierSheet({ open, tier: tierProp, onClose }: { open: boolean; ti
               {error}
             </div>
           )}
-          <Button className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
-            {busy ? "Saving…" : tier ? "Save changes" : "Create tier"}
+          <Button loading={busy} className="bq-mt-4" fullWidth size="lg" disabled={busy} onClick={save}>
+            {tier ? "Save changes" : "Create tier"}
           </Button>
           <Button className="bq-mt-2" variant="secondary" fullWidth onClick={onClose} disabled={busy}>
             Cancel

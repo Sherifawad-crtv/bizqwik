@@ -52,8 +52,8 @@ export function ConfirmSheet({ open, onClose, kicker, title, sub, confirmLabel, 
               {error}
             </div>
           )}
-          <Button variant={danger ? "danger" : "primary"} fullWidth size="lg" disabled={busy} onClick={go}>
-            {busy ? "Working…" : confirmLabel}
+          <Button loading={busy} variant={danger ? "danger" : "primary"} fullWidth size="lg" disabled={busy} onClick={go}>
+            {confirmLabel}
           </Button>
           <Button className="bq-mt-2" variant="quiet" fullWidth onClick={handleClose} disabled={busy}>
             Cancel

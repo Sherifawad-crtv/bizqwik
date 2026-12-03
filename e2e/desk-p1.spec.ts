@@ -122,3 +122,21 @@ test("desk home on a phone: a result's plan name never runs under its button, an
   await expect(ahmed.getByText("Checked in")).toBeVisible();
   await expect(ahmed.getByText(/null/)).toHaveCount(0); // no "null of null left"
 });
+
+test("a button that is working keeps its label and size and shows a spinner (Check in on the home search)", async ({ page }) => {
+  await boot(page);
+  await page.route(/check-ins/, (route) => (route.request().method() === "OPTIONS" ? route.fulfill({ status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" } }) : undefined)); // the check-in never answers: it stays busy
+  await page.goto("/");
+  await page.getByPlaceholder("Find a client or scan").fill("hana");
+  const row = page.getByTestId("home-result").filter({ hasText: "Hana Mostafa" });
+  const btn = row.getByRole("button", { name: "Check in" });
+  const before = await btn.boundingBox();
+  await btn.click();
+  await expect(btn).toHaveAttribute("aria-busy", "true");
+  await expect(btn).toBeDisabled();
+  await expect(btn.locator(".bq-btn-spinner")).toBeVisible();
+  await expect(btn).toHaveText("Check in"); // the label is still there, just hidden under the spinner
+  const during = await btn.boundingBox();
+  expect(Math.round(during!.width)).toBe(Math.round(before!.width)); // no shrinking
+  expect(Math.round(during!.height)).toBe(Math.round(before!.height));
+});
