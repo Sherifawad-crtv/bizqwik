@@ -36,7 +36,9 @@ export function usedUpMessage(clientName: string, plans: PlanRow[], now: number)
 
 /** Sessions left after a check-in that used one, or null when none was used. */
 export const sessionsLeft = (res: { deducted?: boolean; plan?: { creditsRemaining?: number | null; creditsTotal?: number | null } | null }) =>
-  res.deducted && res.plan ? { left: res.plan.creditsRemaining, total: res.plan.creditsTotal } : null;
+  res.deducted && res.plan && typeof res.plan.creditsRemaining === "number" && typeof res.plan.creditsTotal === "number"
+    ? { left: res.plan.creditsRemaining, total: res.plan.creditsTotal }
+    : null;
 
 // ---- The desk's home ------------------------------------------------------------
 

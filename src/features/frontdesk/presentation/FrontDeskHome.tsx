@@ -121,8 +121,10 @@ export function FrontDeskHome() {
                   <button type="button" className="bq-plain bq-frontdesk-front-desk-home-result-open" onClick={() => setPicked(c)}>
                     <span className="bq-frontdesk-front-desk-home-result-name">{c.name}</span>
                     <span className="bq-frontdesk-front-desk-home-result-plan">
-                      <PlanPill client={c} /> {plan.title}
+                      <PlanPill client={c} />
+                      <span className="bq-frontdesk-front-desk-home-result-plan-title">{plan.title}</span>
                     </span>
+                    {q?.state === "done" && <span className="bq-frontdesk-front-desk-home-result-note">{q.note}</span>}
                   </button>
                   {q?.state === "done" ? (
                     <span className="bq-frontdesk-front-desk-home-result-done">
@@ -138,7 +140,6 @@ export function FrontDeskHome() {
                     </Button>
                   )}
                 </div>
-                {q?.state === "done" && <div className="bq-frontdesk-front-desk-home-result-note">{q.note}</div>}
                 {q?.state === "error" && (
                   <ErrorBanner text={q.text} />
                 )}
@@ -162,13 +163,13 @@ export function FrontDeskHome() {
   const kpis = (
     <section className="bq-frontdesk-front-desk-home-kpis">
       <Link className="bq-frontdesk-front-desk-home-kpi" to="/activity?show=checkins">
-        <KpiTile label="Checked in today" value={data.todayCheckIns} icon="check" />
+        <KpiTile label="Checked in" value={data.todayCheckIns} icon="check" />
       </Link>
       <Link className="bq-frontdesk-front-desk-home-kpi" to="/activity?show=dropins">
         <KpiTile label="Drop-ins" value={data.todayDropIns} icon="ticket" />
       </Link>
       <Link className="bq-frontdesk-front-desk-home-kpi" to="/activity?show=now">
-        <KpiTile label="In the last 2h" value={data.activeNow} icon="members" />
+        <KpiTile label="Last 2 hours" value={data.activeNow} icon="members" />
       </Link>
     </section>
   );

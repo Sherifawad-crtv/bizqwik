@@ -50,10 +50,12 @@
   white-space: nowrap;
 }
 
+/* The status pill, then the plan name. On a narrow phone the name drops under the pill instead of running under the button. */
 .bq-frontdesk-front-desk-home-result-plan {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1) var(--space-2);
   margin-top: var(--space-1);
   font: 400 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
@@ -69,8 +71,13 @@
   font: 800 var(--text-subheadline-size) var(--font-family-body);
 }
 
+.bq-frontdesk-front-desk-home-result-plan-title {
+  min-width: 0;
+}
+
 .bq-frontdesk-front-desk-home-result-note {
-  padding: 0 var(--space-4) var(--space-2);
+  display: block;
+  margin-top: var(--space-1);
   font: 600 var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-status-paid-default);
 }

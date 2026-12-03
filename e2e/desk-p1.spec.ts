@@ -106,3 +106,19 @@ test("desk: once today's classes are over, home and Bookings show the next day",
   await expect(page.getByTestId("next-day")).toContainText("Nothing left today");
   await expect(page.getByTestId("next-day").getByText("Saturday Spin")).toBeVisible();
 });
+
+test("desk home on a phone: a result's plan name never runs under its button, and the check-in note stays in its row", async ({ page }) => {
+  await boot(page, { "check-ins": () => ({ body: { checkIn: { id: "ci1" }, deducted: true, plan: { name: "x", kind: "bundle", creditsRemaining: null, creditsTotal: null } } }) });
+  await page.goto("/");
+  await page.getByPlaceholder("Find a client or scan").fill("a");
+  for (const name of ["Yara Essam", "Laila Hassan", "Omar Fathy"]) {
+    const row = page.getByTestId("home-result").filter({ hasText: name });
+    const plan = await row.locator(".bq-frontdesk-front-desk-home-result-plan").boundingBox();
+    const btn = await row.getByRole("button", { name: /Check in|Options/ }).last().boundingBox();
+    expect(plan && btn && plan.x + plan.width <= btn.x + 1).toBe(true);
+  }
+  const ahmed = page.getByTestId("home-result").filter({ hasText: "Ahmed Samy" });
+  await ahmed.getByRole("button", { name: "Check in" }).click();
+  await expect(ahmed.getByText("Checked in")).toBeVisible();
+  await expect(ahmed.getByText(/null/)).toHaveCount(0); // no "null of null left"
+});
