@@ -6,7 +6,7 @@ import { ClientList } from "./List";
 
 export function Clients() {
   const { profile } = useAuth();
-  const { isManager, loading, clients, coachName } = useClients(profile);
+  const { isManager, loading, clients, coachName, bundleTypes } = useClients(profile);
 
   useSetHeader({ kicker: isManager ? "MEMBERS" : "PRIVATE TRAINING", title: "Clients" }, [isManager]);
 
@@ -19,6 +19,7 @@ export function Clients() {
       role={profile.role}
       myId={profile.id}
       coachName={coachName}
+      bundleTypes={bundleTypes}
       showAssignedCoach={isManager}
       canManage={isManager}
     />

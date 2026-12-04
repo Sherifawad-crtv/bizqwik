@@ -50,6 +50,9 @@ export interface ClientWithPackage extends Client {
   groupPlan?: GroupPlan | null;
   // When there's no active plan: the one that ended most recently (last 90 days).
   lastGroupPlan?: GroupPlan | null;
+  /** What the client has actually paid: every plan, package and drop-in sold to them, minus refunds (EGP).
+   * Set by the staff client list; absent from older servers. */
+  paidTotal?: number;
 }
 
 export const PACKAGE_STATUS_LABELS: Record<PackageStatus, string> = {

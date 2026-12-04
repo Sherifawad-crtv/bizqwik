@@ -9,7 +9,8 @@ import { TextField } from "../../../design-system/components/FormField";
 import { PackageStatusPill } from "../../../shared/components/PackageStatusPill";
 import { SheetSuccessIcon } from "../../../design-system/components/SheetSuccessIcon";
 import { useSheetSuccess } from "../../../design-system/components/useSheetSuccess";
-import { daysLeft, groupPlanLine } from "../domain/clientText";
+import { daysLeft } from "../domain/clientText";
+import { clientPlans, planDetail } from "../../../shared/domain/clientPlans";
 import { canLogSession } from "../domain/roster";
 import { useCompensateClient, useEditClient } from "./hooks/useClientActions";
 import "./Sheets.css";
@@ -48,6 +49,8 @@ export function ClientDetailSheet({
   }, [open, client.id]);
 
   const pkg = client.currentPackage;
+  // The group plan as the roster words it (running, ended or all used), from the shared selector.
+  const heldGroup = clientPlans(client).group;
   const canDeliver = canLogSession(client, role, myId);
 
   const compensate = async () => {
@@ -88,15 +91,15 @@ export function ClientDetailSheet({
               {role === "dept_head" && (
                 <div className="bq-clients-detail-field">
                   <div className="bq-label">GROUP PLAN</div>
-                  {client.groupPlan ? (
+                  {heldGroup ? (
                     <>
-                      <div className="bq-clients-detail-field-value">{client.groupPlan.name}</div>
+                      <div className="bq-clients-detail-field-value">{heldGroup.name}</div>
                       <div className="bq-clients-detail-price-line">
-                        {groupPlanLine(client.groupPlan)} · {egp(client.groupPlan.priceAtSale)}
+                        {planDetail(heldGroup)} · {egp(heldGroup.group!.priceAtSale)}
                       </div>
                     </>
                   ) : (
-                    <div className="bq-clients-detail-no-plan">No active plan</div>
+                    <div className="bq-clients-detail-no-plan">No plan</div>
                   )}
                 </div>
               )}

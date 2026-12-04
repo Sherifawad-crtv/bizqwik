@@ -10,11 +10,15 @@ export function useClients(profile: Profile | null) {
   // Only managers see the assigned coach, so only they need the coach names.
   const { data: monthData } = useAsync(() => (isManager ? clientsRepository.coachesThisMonth() : Promise.resolve(null)), [isManager]);
 
+  // Names only: if the catalogue can't be read the package falls back to "PT package".
+  const { data: bundles } = useAsync(() => clientsRepository.bundleTypes().catch(() => ({ bundleTypes: [] })), []);
+
   const coaches: CoachOption[] = (monthData?.rows ?? []).map((r) => ({ id: r.coachId, name: r.name }));
   return {
     isManager,
     loading: !data,
     clients: data && profile ? visibleClients(data.clients, profile.role, profile.id) : [],
     coachName: coachNameLookup(coaches),
+    bundleTypes: bundles?.bundleTypes ?? [],
   };
 }

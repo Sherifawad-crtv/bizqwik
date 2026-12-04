@@ -2,13 +2,16 @@ import { EmptyState } from "../../../design-system/components/EmptyState";
 import { RowMenu } from "../../../design-system/components/RowMenu";
 import { useState, type ReactNode } from "react";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
-import { dateLabel, egp } from "../../../shared/format";
+import { egp } from "../../../shared/format";
 import type { ClientWithPackage } from "../../../shared/types";
 import { Icon } from "../../../design-system/components/Icon";
 import { Avatar } from "../../../design-system/components/Avatar";
 import { PlanPill } from "../../../shared/components/PlanPill";
 import { PackageStatusPill } from "../../../shared/components/PackageStatusPill";
-import { countdownText, groupPlanLine, packageMetaText } from "../domain/clientText";
+import { countdownText, packageMetaText } from "../domain/clientText";
+import { valueColumn } from "../domain/roster";
+import { clientPlans, planLine } from "../../../shared/domain/clientPlans";
+import type { BundleType } from "../../../shared/types";
 import { QUICK_MS, tr } from "../../../design-system/motion/motion";
 import "./Roster.css";
 
@@ -47,11 +50,13 @@ export function ClientRoster({
   showAssignedCoach,
   canManage,
   coachName,
+  bundleTypes = [],
   onSelect,
   onEdit,
   onDelete,
   onOpenActions,
 }: {
+  bundleTypes?: BundleType[];
   clients: ClientWithPackage[];
   filtered?: boolean;
   showAssignedCoach: boolean;
@@ -64,19 +69,19 @@ export function ClientRoster({
 }) {
   const isMobile = useIsMobile();
   const metaFor = (c: ClientWithPackage) => (showAssignedCoach ? (coachName(c.assignedCoachId) ?? "Unassigned") : packageMetaText(c));
-  const subFor = (c: ClientWithPackage) =>
-    showAssignedCoach
-      ? c.groupPlan
-        ? `${c.groupPlan.name} · ${groupPlanLine(c.groupPlan)}`
-        : c.lastGroupPlan
-          ? `${c.lastGroupPlan.name} · ended ${dateLabel(c.lastGroupPlan.expiresAt.slice(0, 10))}`
-          : countdownText(c)
-      : null;
+  // The founder sees the same plans, worded the same way, as the front desk: one shared selector (clientPlans).
+  const subFor = (c: ClientWithPackage) => (showAssignedCoach ? (c.groupPlan || c.lastGroupPlan || c.currentPackage ? planLine(clientPlans(c, bundleTypes)) : null) : countdownText(c));
   // The founder sees the same one-word status as the front desk; a coach sees their PT package's state.
   const pillFor = (c: ClientWithPackage) => (showAssignedCoach ? <PlanPill client={c} /> : c.currentPackage ? <PackageStatusPill status={c.currentPackage.status} /> : null);
   // The founder sees what was paid; a coach sees what they act on: sessions left (the price is in the client's sheet).
-  const pkgOf = (c: ClientWithPackage) => c.currentPackage;
-  const valueFor = (c: ClientWithPackage) => (showAssignedCoach ? (pkgOf(c) ? egp(pkgOf(c)!.priceAtSale) : "—") : pkgOf(c)?.status === "active" ? String(pkgOf(c)!.sessionsRemaining) : "—");
+  const money = valueColumn(clients);
+  const valueFor = (c: ClientWithPackage) => {
+    if (showAssignedCoach) {
+      const v = money.of(c);
+      return v === null ? "—" : egp(v);
+    }
+    return c.currentPackage?.status === "active" ? String(c.currentPackage.sessionsRemaining) : "—";
+  };
   const valueUnit = showAssignedCoach ? "EGP" : "LEFT";
 
   if (clients.length === 0 && filtered) {
@@ -108,7 +113,7 @@ export function ClientRoster({
                 {subFor(c) && <span className="bq-note">{subFor(c)}</span>}
               </div>
             </div>
-            {c.currentPackage && (
+            {(showAssignedCoach ? valueFor(c) !== "—" : !!c.currentPackage) && (
               <div className="bq-text-right bq-flex-none">
                 <div className="tabular bq-stat-sm" >{valueFor(c).split(" ")[0]}</div>
                 <div className="bq-label">{valueUnit}</div>
@@ -133,7 +138,7 @@ export function ClientRoster({
         <span>CLIENT</span>
         <span>{showAssignedCoach ? "COACH" : "PACKAGE"}</span>
         <span>STATUS</span>
-        <span className="bq-text-right">{showAssignedCoach ? "VALUE" : "LEFT"}</span>
+        <span className="bq-text-right">{showAssignedCoach ? money.title : "LEFT"}</span>
         <span />
       </div>
       {clients.map((c) => (

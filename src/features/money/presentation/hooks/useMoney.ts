@@ -1,6 +1,6 @@
 import { useAsync } from "../../../../shared/api/useAsync";
 import type { ClientWithPackage, RevenueReport } from "../../../../shared/types";
-import { netOfRefunds, refundsByMonth, refundWindowEnds } from "../../../../shared/domain/refunds";
+import { applyPnl, pnlByMonth, refundWindowEnds } from "../../../../shared/domain/refunds";
 import { moneyRepository as repo } from "../../data/moneyRepository";
 import { needsYou } from "../../domain/needsYou";
 import { atLocation, moneyEntries, ofKind, revenueView, toTransactions, totalOfKind, type MoneyKind } from "../../domain/money";
@@ -8,14 +8,14 @@ import { atLocation, moneyEntries, ofKind, revenueView, toTransactions, totalOfK
 /** How many activity entries the money screens load. */
 export const ACTIVITY_LIMIT = 300;
 
-/** The report with refunds taken off each month, which is the revenue the P&L shows. If the P&L can't be read
+/** The report restated on the P&L's definitions (net revenue, settled payouts, expenses, profit). If the P&L can't be read
  * (a role without access, a failed call) the report comes back as it was, flagged `net: false`, and the screens
  * say "before refunds" instead of "net of refunds". */
 async function withRefunds(report: RevenueReport): Promise<{ report: RevenueReport; net: boolean }> {
   try {
     const rows = report.history ?? report.months;
     const windows = await Promise.all(refundWindowEnds(repo.currentMonth, rows.length).map((m) => repo.pnlRefunds(m)));
-    return { report: netOfRefunds(report, refundsByMonth(windows)), net: true };
+    return { report: applyPnl(report, pnlByMonth(windows)), net: true };
   } catch {
     return { report, net: false };
   }

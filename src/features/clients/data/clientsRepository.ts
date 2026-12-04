@@ -7,6 +7,8 @@ import type { Client } from "../../../shared/types";
 // presentation/hooks, which use this.
 export const clientsRepository = {
   list: () => api.clients(),
+  /** PT bundle names, so a client's package reads the same here as at the front desk. */
+  bundleTypes: () => api.bundleTypes(),
   /** This month's coach rollup — the clients feature only uses it for coach names. */
   coachesThisMonth: () => api.month(MOCK.CURRENT_MONTH),
   update: (id: string, name: string, age: number | null, conditions: string | null) =>

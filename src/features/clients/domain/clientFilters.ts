@@ -1,4 +1,5 @@
 import type { ClientWithPackage } from "../../../shared/types";
+import { cairoDate, clientPlans, type HeldPlan } from "../../../shared/domain/clientPlans";
 
 // Filtering and sorting for the founder's client roster. Everything here is a
 // pure function of the client list, so what a filter means is in one place.
@@ -28,11 +29,7 @@ export function isFiltering(f: ClientFilters): boolean {
 }
 
 const DAY = 86400000;
-const cairo = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" });
-/** yyyy-mm-dd on the Cairo calendar. */
-export function cairoDate(ms: number): string {
-  return cairo.format(new Date(ms));
-}
+export { cairoDate };
 const dayNumber = (iso: string) => Math.round(Date.parse(`${iso}T00:00:00Z`) / DAY);
 
 export interface PlanFacts {
@@ -46,43 +43,22 @@ export interface PlanFacts {
   left: number | null;
 }
 
+/** The roster's view of a client's plans, from the same selector the front desk uses (`clientPlans`):
+ * active when anything runs (a group plan and/or PT), ended when something was held and none runs. */
 export function planFacts(c: ClientWithPackage, nowMs: number): PlanFacts {
   const today = dayNumber(cairoDate(nowMs));
-  const g = c.groupPlan ?? null;
-  const pkg = c.currentPackage ?? null;
-  const pkgActive = pkg && pkg.status === "active" ? pkg : null;
-
-  const ends: string[] = [];
-  const lefts: number[] = [];
-  const names: string[] = [];
-  if (g) {
-    names.push(g.name);
-    ends.push(cairoDate(Date.parse(g.expiresAt)));
-    if (g.kind === "bundle") lefts.push(g.creditsRemaining ?? 0);
+  const plans = clientPlans(c, [], nowMs);
+  const held = [plans.group, plans.pt].filter((h): h is HeldPlan => !!h);
+  const nameOf = (h: HeldPlan) => (h.kind === "pt" ? PT_PACKAGE : h.name);
+  const running = held.filter((h) => h.state === "active");
+  if (running.length > 0) {
+    const soonest = running.map((h) => h.endsOn).reduce((a, b) => (a < b ? a : b));
+    const lefts = running.filter((h) => h.left !== null).map((h) => h.left as number);
+    return { state: "active", planNames: running.map(nameOf), endsOn: soonest, daysLeft: dayNumber(soonest) - today, left: lefts.length ? Math.min(...lefts) : null };
   }
-  if (pkgActive) {
-    names.push(PT_PACKAGE);
-    ends.push(pkgActive.expiryDate.slice(0, 10));
-    lefts.push(pkgActive.sessionsRemaining);
-  }
-  if (ends.length > 0) {
-    const soonest = ends.reduce((a, b) => (a < b ? a : b));
-    return { state: "active", planNames: names, endsOn: soonest, daysLeft: dayNumber(soonest) - today, left: lefts.length ? Math.min(...lefts) : null };
-  }
-
-  const last = c.lastGroupPlan ?? null;
-  const endedEnds: string[] = [];
-  if (last) {
-    names.push(last.name);
-    endedEnds.push(cairoDate(Date.parse(last.expiresAt)));
-  }
-  if (pkg) {
-    names.push(PT_PACKAGE);
-    endedEnds.push(pkg.expiryDate.slice(0, 10));
-  }
-  if (endedEnds.length > 0) {
-    const latest = endedEnds.reduce((a, b) => (a > b ? a : b));
-    return { state: "ended", planNames: names, endsOn: latest, daysLeft: dayNumber(latest) - today, left: null };
+  if (held.length > 0) {
+    const latest = held.map((h) => h.endsOn).reduce((a, b) => (a > b ? a : b));
+    return { state: "ended", planNames: held.map(nameOf), endsOn: latest, daysLeft: dayNumber(latest) - today, left: null };
   }
   return { state: "none", planNames: [], endsOn: null, daysLeft: null, left: null };
 }

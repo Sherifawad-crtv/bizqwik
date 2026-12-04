@@ -59,6 +59,10 @@ export function Oversight() {
     compare ? (cur > 0 ? <Delta pct={pctChange(cur, prev ?? 0)} tone={tone} /> : null) : firstMonths ? <FirstMonth /> : null;
   // The period a change is measured against is said once, under the number (not inside the pill).
   const versus = compare ? `vs ${prevLabel}` : undefined;
+  // Payouts are the settled ones (what the P&L books); what is earned but not yet settled is said beside them.
+  const stillUnsettled = report ? Math.max(0, (report.totals.owedPayouts ?? report.totals.payouts) - report.totals.payouts) : 0;
+  const payoutsSub = [data?.net ? "Settled" : "Owed", stillUnsettled > 0 ? `${fmt(stillUnsettled)} not yet settled` : undefined, report && report.totals.payouts > 0 ? versus : undefined].filter(Boolean).join(" · ");
+  const profitSub = data?.net ? "Revenue − all expenses" : "Revenue − coach payouts";
 
   return (
     <div>
@@ -96,10 +100,10 @@ export function Oversight() {
           {founder ? (
             // The founder's overview: four equal tiles, no big revenue card.
             <div className="bq-money-oversight-kpis">
-              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub={["After coach payouts", report.totals.profit > 0 ? versus : undefined].filter(Boolean).join(" · ")} delta={change(report.totals.profit, compare?.profit, "good")} />
+              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub={[profitSub, report.totals.profit > 0 ? versus : undefined].filter(Boolean).join(" · ")} delta={change(report.totals.profit, compare?.profit, "good")} />
               <KpiTile label="REVENUE" icon="wallet" value={<Num value={report.totals.revenue} />} sub={[revenueDefinition(data.net), report.totals.revenue > 0 ? versus : undefined].filter(Boolean).join(" · ")} delta={change(report.totals.revenue, compare?.revenue, "good")} />
               <KpiTile label="ACTIVE SUBSCRIBERS" icon="coaches" value={<Num value={subs?.total ?? 0} />} />
-              <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} sub={report.totals.payouts > 0 ? versus : undefined} delta={change(report.totals.payouts, compare?.payouts, "neutral")} />
+              <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} sub={payoutsSub} delta={change(report.totals.payouts, compare?.payouts, "neutral")} />
             </div>
           ) : (
             <>
@@ -111,8 +115,8 @@ export function Oversight() {
             />
 
             <div className="bq-money-oversight-kpis">
-              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub="Revenue − coach payouts" delta={change(report.totals.profit, compare?.profit, "good")} />
-              <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} sub="Owed to coaches" delta={change(report.totals.payouts, compare?.payouts, "neutral")} />
+              <KpiTile label="PROFIT" icon="insights" value={<Num value={report.totals.profit} />} sub={profitSub} delta={change(report.totals.profit, compare?.profit, "good")} />
+              <KpiTile label="COACH PAYOUTS" icon="topay" value={<Num value={report.totals.payouts} />} sub={payoutsSub} delta={change(report.totals.payouts, compare?.payouts, "neutral")} />
               <KpiTile label="ACTIVE SUBSCRIBERS" icon="coaches" value={<Num value={subs?.total ?? 0} />} sub={`${subs?.groupPlans ?? 0} group plan · ${subs?.ptPackages ?? 0} PT`} />
               <KpiTile label="WALLET CREDIT" icon="wallet" value={<Num value={report.walletLiability} />} sub="Unspent, owed to members" />
             </div>
@@ -145,7 +149,7 @@ export function Oversight() {
                 <div className="bq-money-oversight-coach-headers">
                   <span>COACH</span>
                   <span className="bq-text-right">PT SOLD</span>
-                  <span className="bq-text-right">PAID OUT</span>
+                  <span className="bq-text-right">EARNED</span>
                 </div>
                 {report.byCoach.map((c) => (
                   <div className="bq-money-oversight-coach-row" key={c.coachId}>

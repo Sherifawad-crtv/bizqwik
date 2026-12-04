@@ -73,3 +73,15 @@ export function checkClientEdit(name: string, ageText: string, conditions: strin
   if (!name.trim()) return { ok: false, error: "Enter a name." };
   return { ok: true, value: { name: name.trim(), age: ageText.trim() ? Number(ageText) : null, conditions: conditions.trim() || null } };
 }
+
+/** The founder's roster "Value" column. It is what each client actually PAID (sales minus refunds, as the
+ * server totals it). Until the server sends that, it falls back to the price of what they hold now and says
+ * so in the column title, so a list price is never passed off as money received. */
+export function valueColumn(clients: ClientWithPackage[]): { title: "PAID" | "PLAN PRICE"; of: (c: ClientWithPackage) => number | null } {
+  const paid = clients.every((c) => c.paidTotal !== undefined);
+  const listed = (c: ClientWithPackage) => {
+    const prices = [(c.groupPlan ?? c.lastGroupPlan)?.priceAtSale, c.currentPackage?.priceAtSale].filter((n): n is number => typeof n === "number");
+    return prices.length ? prices.reduce((a, b) => a + b, 0) : null;
+  };
+  return { title: paid ? "PAID" : "PLAN PRICE", of: (c) => (paid ? (c.paidTotal as number) : listed(c)) };
+}

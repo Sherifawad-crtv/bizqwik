@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useLatch } from "../../../shared/hooks/useLatch";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
-import type { ClientWithPackage, Role } from "../../../shared/types";
+import type { BundleType, ClientWithPackage, Role } from "../../../shared/types";
 import { ConfirmSheet } from "../../../design-system/components/ConfirmSheet";
 import { NO_FILTERS, filterClients, isFiltering, type ClientFilters } from "../domain/clientFilters";
 import { coachChoices as coachesIn } from "../domain/roster";
@@ -18,9 +18,11 @@ export function ClientList({
   role,
   myId,
   coachName,
+  bundleTypes,
   showAssignedCoach,
   canManage,
 }: {
+  bundleTypes?: BundleType[];
   clients: ClientWithPackage[];
   role: Role;
   myId: string;
@@ -78,6 +80,7 @@ export function ClientList({
         showAssignedCoach={showAssignedCoach}
         canManage={canManage}
         coachName={coachName}
+        bundleTypes={bundleTypes}
         onSelect={setSelected}
         onEdit={setEditing}
         onDelete={setDeleting}

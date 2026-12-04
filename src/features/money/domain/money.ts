@@ -86,10 +86,10 @@ export interface RevenueView {
 /** Turns a report (fetched with a long history tail) into the overview for a range of `n` months. */
 export function revenueView(report: RevenueReport, n: number, net = false): RevenueView {
   const rows = report.history ?? report.months;
-  const first = rows.findIndex((m) => m.revenue > 0 || m.payouts > 0);
+  const first = rows.findIndex((m) => m.revenue > 0 || m.payouts > 0 || (m.otherExpenses ?? 0) > 0);
   const before = rows.slice(Math.max(0, rows.length - 2 * n), rows.length - n);
-  const sum = (k: "revenue" | "payouts") => before.reduce((a, m) => a + m[k], 0);
-  const previous = { revenue: sum("revenue"), payouts: sum("payouts"), profit: sum("revenue") - sum("payouts") };
+  const sum = (k: "revenue" | "payouts" | "profit") => before.reduce((a, m) => a + m[k], 0);
+  const previous = { revenue: sum("revenue"), payouts: sum("payouts"), profit: sum("profit") };
   const trend = first < 0 ? rows.slice(-1) : rows.slice(Math.max(first, rows.length - 12));
   return { report, previous, trend, monthsOfData: first < 0 ? 0 : rows.length - first, net };
 }

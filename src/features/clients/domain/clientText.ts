@@ -1,6 +1,5 @@
 import { dateLabel } from "../../../shared/format";
-import type { ClientWithPackage, GroupPlan } from "../../../shared/types";
-import { GROUP_PLAN_KIND_LABELS } from "../../../shared/types";
+import type { ClientWithPackage } from "../../../shared/types";
 
 // How a client's plan and package read in the roster and sheets. Pure text,
 // no React.
@@ -29,12 +28,6 @@ export function packageMetaText(client: ClientWithPackage): string {
 }
 
 export const EXPIRING_SOON_DAYS = 7;
-
-export function groupPlanLine(p: GroupPlan): string {
-  const until = `until ${dateLabel(p.expiresAt.slice(0, 10))}`;
-  if (p.kind === "bundle") return `${p.creditsRemaining} of ${p.creditsTotal} classes left · ${until}`;
-  return `${GROUP_PLAN_KIND_LABELS[p.kind]} · ${until}`;
-}
 
 export function plusDays(iso: string, days: number): string {
   const d = new Date(`${iso}T00:00:00Z`);

@@ -13,11 +13,15 @@ export interface RevenueSlice {
   label: string;
   amount: number;
 }
+/** One month of the revenue report. As served, `payouts` is what coaches OWE for the month (every session logged)
+ * and `profit` is revenue − owed payouts. `applyPnl` (shared/domain/refunds.ts) restates a row on the P&L's
+ * definitions, filling `owedPayouts` and `otherExpenses`. */
+export interface RevenueMonth { month: string; revenue: number; payouts: number; profit: number; owedPayouts?: number; otherExpenses?: number }
 export interface RevenueReport {
-  months: { month: string; revenue: number; payouts: number; profit: number }[];
+  months: RevenueMonth[];
   /** The month-by-month series for the longer window asked for with `history` (oldest first). */
-  history?: { month: string; revenue: number; payouts: number; profit: number }[];
-  totals: { revenue: number; payouts: number; profit: number };
+  history?: RevenueMonth[];
+  totals: { revenue: number; payouts: number; profit: number; owedPayouts?: number; otherExpenses?: number };
   byService: RevenueSlice[];
   byType: RevenueSlice[];
   byCoach: { coachId: string; name: string; revenue: number; payouts: number }[];
