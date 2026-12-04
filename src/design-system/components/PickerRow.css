@@ -1,0 +1,21 @@
+/* Styles for PickerRow.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+.bq-picker-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--size-who);
+  padding: var(--space-3) var(--space-3-5);
+  border: 0;
+  border-radius: var(--radius-row);
+  background: var(--color-bg-surface-primary-default);
+  text-align: start;
+  color: var(--color-text-primary-default);
+  cursor: pointer;
+}
+.bq-picker-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bq-picker-row-label { font: var(--text-fine-weight) var(--text-fine-size) var(--font-family-body); color: var(--color-text-secondary-default); }
+.bq-picker-row-value { font: 700 var(--text-headline-size) var(--font-family-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bq-picker-row-value[data-empty] { color: var(--color-text-tertiary-default); font-weight: 600; }
+.bq-picker-row-change { flex: none; display: inline-flex; align-items: center; gap: var(--space-0-5); font: 700 var(--text-detail-size) var(--font-family-body); color: var(--color-text-accent-default); }
+[dir="rtl"] .bq-picker-row-change svg { transform: scaleX(-1); }

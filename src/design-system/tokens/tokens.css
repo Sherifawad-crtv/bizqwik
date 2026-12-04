@@ -8,17 +8,20 @@
   --primitive-color-neutral-100: #f3f2ee;
   --primitive-color-neutral-150: #ecebe5;
   --primitive-color-neutral-200: #e3e1da;
-  --primitive-color-neutral-500: #9a96a6;
+  --primitive-color-neutral-500: #8e8a99;
   --primitive-color-neutral-600: #6c687a;
   --primitive-color-neutral-900: #1a1726;
   --primitive-color-neutral-950: #111111;
   --primitive-color-neutral-1000: #000000;
+  --primitive-color-brand-50: #f3f1ff;
+  --primitive-color-brand-100: #e7e3ff;
+  --primitive-color-brand-200: #cfc7ff;
   --primitive-color-brand-300: #a193ff;
   --primitive-color-brand-400: #7b5cff;
   --primitive-color-brand-500: #5a41ff;
-  --primitive-color-brand-600: #4832d6;
+  --primitive-color-brand-600: #4a31e6;
   --primitive-color-brand-700: #4a2fe0;
-  --primitive-color-brand-800: #2e1f99;
+  --primitive-color-brand-800: #3b25bf;
   --primitive-color-brand-alpha-10: rgba(90, 65, 255, 0.1);
   --primitive-color-brand-alpha-12: rgba(90, 65, 255, 0.12);
   --primitive-color-brand-alpha-16: rgba(90, 65, 255, 0.16);
@@ -30,12 +33,13 @@
   --primitive-color-amber-100: #f6e7c4;
   --primitive-color-amber-500: #d99a0b;
   --primitive-color-amber-700: #946200;
-  --primitive-color-red-100: #f6dedc;
-  --primitive-color-red-700: #b23a3a;
+  --primitive-color-red-100: #f8dedb;
+  --primitive-color-red-700: #b42f28;
   --primitive-color-teal-100: #d8edf3;
   --primitive-color-teal-700: #1f6a85;
   --primitive-color-ink-alpha-10: rgba(26, 23, 38, 0.1);
   --primitive-color-ink-alpha-18: rgba(26, 23, 38, 0.18);
+  --primitive-color-ink-alpha-30: rgba(26, 23, 38, 0.3);
   --primitive-color-ink-alpha-34: rgba(26, 23, 38, 0.34);
   --primitive-color-canvas-alpha-0: rgba(243, 242, 238, 0);
   --primitive-color-canvas-alpha-82: rgba(243, 242, 238, 0.82);
@@ -68,7 +72,14 @@
   --space-24: 96px;
   --space-px: 1px; /** hairline: a 1px gap that shows a grid line */
   --space-0-5: 2px;
+  --space-0-75: 3px;
+  --space-1-25: 5px;
   --space-1-5: 6px;
+  --space-2-5: 10px;
+  --space-2-75: 11px;
+  --space-3-5: 14px;
+  --space-4-5: 18px;
+  --space-8-5: 34px;
   --radius-card: 20px; /** every surface on a page: cards, tiles, charts, hero, list cards (22px on desktop panels: radius-panel) */
   --radius-sheet: 32px; /** top corners of bottom sheets */
   --radius-item: 16px; /** fields, payment tiles, notices, inner tiles inside a sheet */
@@ -78,6 +89,12 @@
   --radius-float: 32px; /** floating action container (button 24 + padding 8) */
   --radius-full: 999px; /** pills, circles, avatars, switches, the tab bar */
   --radius-panel: 22px; /** desktop cards, tables and side panels */
+  --radius-tile: 12px;
+  --radius-tile-sm: 10px;
+  --radius-row: 18px;
+  --radius-banner: 14px;
+  --radius-skeleton: 8px;
+  --radius-segment: 3px;
   --size-column: 420px; /** max width of one-column content: sheets, the QR scanner, phone sign-in cards, the floating bookings bar */
   --size-nav: 220px; /** width of the section nav beside a builder page (Basic details, Pricing, Settings) */
   --size-page: 1440px; /** widest a desktop page's content gets; beyond it the page stays this wide and is centred (set once, in the shell) */
@@ -98,6 +115,19 @@
   --size-button-tall: 60px; /** two-line primary button (action + consequence) */
   --size-sheet-mid: 560px; /** centred sheet on a tablet (768–1023px) */
   --size-sheet-side: 440px; /** side sheet on a desktop (every sheet opens from the inline-end edge) */
+  --size-tile: 36px;
+  --size-tile-sm: 30px;
+  --size-tile-lg: 48px;
+  --size-close: 32px;
+  --size-check: 34px;
+  --size-success: 76px;
+  --size-radio: 24px;
+  --size-row: 56px;
+  --size-row-option: 60px;
+  --size-who: 64px;
+  --size-meter: 8px;
+  --size-chip: 36px;
+  --size-search: 46px;
   --font-family-body: Urbanist, system-ui, sans-serif;
   --font-family-mono: 'Space Mono', ui-monospace, monospace;
   --font-family-arabic: 'Readex Pro', Urbanist, system-ui, sans-serif;
@@ -107,6 +137,7 @@
   --font-size-14: 14px;
   --font-size-15: 15px;
   --font-size-16: 16px;
+  --font-size-17: 17px;
   --font-size-18: 18px;
   --font-size-20: 20px;
   --font-size-24: 24px;
@@ -117,6 +148,10 @@
   --font-size-84: 84px;
   --font-size-120: 120px;
   --font-size-10-5: 10.5px;
+  --font-size-12-5: 12.5px;
+  --font-size-13-5: 13.5px;
+  --font-size-14-5: 14.5px;
+  --font-size-15-5: 15.5px;
   --text-large-title-weight: 800;
   --text-title-1-weight: 800;
   --text-title-2-weight: 700;
@@ -138,6 +173,11 @@
   --text-stat-display-weight: 300;
   --text-stat-display-lg-weight: 300;
   --text-section-label-weight: 400;
+  --text-detail-weight: 500;
+  --text-fine-weight: 500;
+  --text-row-lead-weight: 700;
+  --text-rec-title-weight: 700;
+  --text-nudge-title-weight: 700;
   --duration-quick: 0.15s; /** fades, colour changes, presses, tooltips, titles */
   --duration-standard: 0.25s; /** things appearing: banners, rows, content */
   --duration-control: 0.3s; /** controls that travel: switches, sliding pills, reveals */
@@ -152,25 +192,31 @@
   --color-bg-canvas-translucent-strong: var(--primitive-color-canvas-alpha-94); /** sticky header that needs more cover */
   --color-bg-canvas-fade-start: var(--primitive-color-canvas-alpha-0); /** gradient fade into the page: transparent end */
   --color-bg-canvas-fade-middle: var(--primitive-color-canvas-alpha-92); /** gradient fade into the page: middle stop */
-  --color-bg-surface-primary-default: var(--primitive-color-neutral-50); /** cards, sheets, floating containers */
+  --color-bg-surface-primary-default: var(--primitive-color-neutral-0); /** cards, groups and fields: white */
   --color-bg-surface-secondary-default: var(--primitive-color-neutral-150); /** inner fills: segmented tracks, search fields, neutral tags */
   --color-bg-surface-glass-default: var(--primitive-color-surface-alpha-55); /** frosted tab bar */
+  --color-bg-surface-sidebar-default: var(--primitive-color-neutral-50); /** the desktop sidebar */
   --color-bg-fill-primary-default: var(--primitive-color-brand-500); /** primary button, active control, chart bars */
   --color-bg-fill-primary-active: var(--primitive-color-brand-600); /** primary fill while pressed */
+  --color-bg-fill-primary-disabled: var(--primitive-color-brand-200); /** a primary button that is not ready */
   --color-bg-fill-accent-default: var(--primitive-color-brand-alpha-10); /** soft brand background */
   --color-bg-fill-accent-selected: var(--primitive-color-brand-alpha-12); /** selected item behind a control (tab circle, chosen roster row) */
   --color-bg-fill-accent-active: var(--primitive-color-brand-alpha-16); /** highlighted band (time wheel) */
   --color-bg-fill-accent-strong: var(--primitive-color-brand-300); /** decorative light brand fill (never on buttons or status) */
+  --color-bg-fill-accent-tile: var(--primitive-color-brand-50); /** icon tiles, soft buttons, info banners */
+  --color-bg-fill-accent-tag: var(--primitive-color-brand-100); /** class tag Next, recommended tag, avatars */
   --color-bg-fill-success-default: var(--primitive-color-green-100);
   --color-bg-fill-warning-default: var(--primitive-color-amber-100);
   --color-bg-fill-warning-strong: var(--primitive-color-amber-500); /** the ending-soon ring arc and bar fill */
   --color-bg-fill-danger-default: var(--primitive-color-red-100);
+  --color-bg-fill-danger-strong: var(--primitive-color-red-700); /** a destructive button (refund): solid red */
   --color-bg-fill-info-default: var(--primitive-color-teal-100);
   --color-bg-fill-on-media-default: var(--primitive-color-white-alpha-14); /** button on the camera screen */
   --color-bg-fill-on-media-secondary: var(--primitive-color-white-alpha-12); /** control group on the camera screen */
   --color-bg-fill-on-media-selected: var(--primitive-color-neutral-0); /** chosen option on the camera screen */
   --color-bg-fill-chart-neutral: var(--primitive-color-neutral-600); /** the second series of a chart (the first is the brand colour) */
   --color-bg-fill-on-sky-default: var(--primitive-color-neutral-0); /** the solid white button on the sky */
+  --color-bg-fill-inverse-default: var(--primitive-color-neutral-900); /** a selected filter chip: ink with white text */
   --color-bg-avatar-start: var(--primitive-color-brand-400);
   --color-bg-avatar-end: var(--primitive-color-brand-700);
   --color-bg-overlay-default: var(--primitive-color-ink-alpha-34); /** scrim behind sheets and dialogs */
@@ -230,6 +276,11 @@
   --text-stat-display-size: var(--font-size-84);
   --text-stat-display-lg-size: var(--font-size-120);
   --text-section-label-size: var(--font-size-10-5);
+  --text-detail-size: var(--font-size-13-5);
+  --text-fine-size: var(--font-size-12-5);
+  --text-row-lead-size: var(--font-size-15-5);
+  --text-rec-title-size: var(--font-size-17);
+  --text-nudge-title-size: var(--font-size-14-5);
   --shadow-float: 0px 14px 34px 0px var(--primitive-color-ink-alpha-18); /** things floating over the page */
   --shadow-push: -8px 0px 24px 0px var(--primitive-color-black-alpha-12); /** left edge of a screen sliding in */
   --shadow-raised: 0px 4px 14px 0px var(--primitive-color-black-alpha-12); /** small floating control (pull-to-refresh spinner) */
@@ -238,15 +289,17 @@
   --shadow-fab: 0px 12px 30px 0px var(--primitive-color-brand-alpha-40); /** glow under the floating action button */
   --shadow-cta: 0px 10px 24px -10px var(--primitive-color-brand-alpha-60); /** the primary button */
   --shadow-glass: 0px 8px 24px 0px var(--primitive-color-ink-alpha-10); /** what lifts a frosted glass surface (no stroke, no highlight line) */
+  --shadow-sheet: 0px -10px 40px -10px var(--primitive-color-ink-alpha-30);
+  --shadow-segment: 0px 1px 3px 0px var(--primitive-color-ink-alpha-10);
   --color-bg-fill-status-paid-default: var(--color-bg-fill-success-default);
   --color-bg-fill-status-logging-default: var(--color-bg-fill-warning-default);
   --color-bg-fill-status-settled-default: var(--color-bg-fill-accent-selected);
-  --color-bg-fill-status-frozen-default: var(--color-bg-fill-info-default);
+  --color-bg-fill-status-frozen-default: var(--color-bg-surface-secondary-default);
   --color-bg-fill-status-danger-default: var(--color-bg-fill-danger-default);
   --color-text-status-paid-default: var(--color-text-success-default);
   --color-text-status-logging-default: var(--color-text-warning-default);
   --color-text-status-settled-default: var(--color-text-accent-default);
-  --color-text-status-frozen-default: var(--color-text-info-default);
+  --color-text-status-frozen-default: var(--color-text-primary-default);
   --color-text-status-danger-default: var(--color-text-danger-default);
   --color-icon-primary-default: var(--color-text-primary-default);
   --color-icon-secondary-default: var(--color-text-secondary-default);

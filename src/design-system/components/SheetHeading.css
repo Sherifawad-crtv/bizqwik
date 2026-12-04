@@ -1,0 +1,46 @@
+/* Styles for SheetHeading.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-sheet-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-0-5) var(--space-1) 0;
+}
+
+.bq-sheet-heading-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-0-5);
+}
+
+.bq-sheet-heading-kicker { padding: 0; }
+
+.bq-sheet-heading-title {
+  font: 800 var(--text-title-2-size)/1.2 var(--font-family-body);
+  color: var(--color-text-primary-default);
+}
+
+.bq-sheet-heading-sub {
+  font: var(--text-detail-weight) var(--text-detail-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+.bq-sheet-heading-round {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: var(--size-close);
+  height: var(--size-close);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface-secondary-default);
+  color: var(--color-text-secondary-default);
+  cursor: pointer;
+}
+.bq-sheet-heading-back { align-self: center; color: var(--color-text-primary-default); }
+[dir="rtl"] .bq-sheet-heading-back svg { transform: scaleX(-1); }

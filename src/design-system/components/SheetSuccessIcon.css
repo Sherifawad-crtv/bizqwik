@@ -4,21 +4,28 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--space-6) var(--space-1) var(--space-2);
+  padding: var(--space-8-5) var(--space-2-5) var(--space-5);
+  text-align: center;
 }
 
 .bq-sheet-success-icon-circle {
-  width: 84px;
-  height: 84px;
+  width: var(--size-success);
+  height: var(--size-success);
   border-radius: var(--radius-full);
-  background: var(--color-bg-fill-accent-default);
+  background: var(--color-bg-fill-status-paid-default);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .bq-sheet-success-icon-title {
-  margin-top: var(--space-4);
-  font: 700 var(--text-callout-size) var(--font-family-body);
+  margin-top: var(--space-3-5);
+  font: 800 var(--text-title-2-size)/1.25 var(--font-family-body);
   color: var(--color-text-primary-default);
+}
+
+.bq-sheet-success-icon-sub {
+  margin-top: var(--space-1);
+  font: var(--text-subheadline-weight) var(--text-subheadline-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
 }

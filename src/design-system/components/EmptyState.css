@@ -11,11 +11,11 @@
 }
 
 .bq-empty-state-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-chip);
-  background: var(--color-bg-fill-accent-default);
-  color: var(--color-bg-fill-primary-active);
+  width: var(--size-tile-lg);
+  height: var(--size-tile-lg);
+  border-radius: var(--radius-item);
+  background: var(--color-bg-fill-accent-tile);
+  color: var(--color-text-accent-default);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -23,14 +23,14 @@
 }
 
 .bq-empty-state-title {
-  font: 700 var(--text-callout-size)/1.3 var(--font-family-body);
+  font: 700 var(--text-headline-size)/1.3 var(--font-family-body);
   color: var(--color-text-primary-default);
 }
 
 .bq-empty-state-body {
-  font: 500 var(--text-footnote-size)/1.5 var(--font-family-body);
+  font: var(--text-detail-weight) var(--text-detail-size)/1.4 var(--font-family-body);
   color: var(--color-text-secondary-default);
-  max-width: 340px;
+  max-width: 290px;
 }
 
 /* compact: a section's empty state, one short line and one primary button. */

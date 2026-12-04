@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { useIsMobile } from "../hooks/useIsMobile";
+import { useIsPhone } from "../hooks/useIsMobile";
 import { Button } from "./Button";
 import { EASE, QUICK_MS, SHEET_IN_MS, SHEET_OUT_MS, SPRING, STANDARD_MS } from "../motion/motion";
 import { useReducedMotion } from "../motion/useReducedMotion";
@@ -10,6 +10,7 @@ interface SheetProps {
   open: boolean;
   onClose: () => void;
   children: ReactNode;
+  /** Only to override the dialog width on a tablet or desktop; the default is the sheet width token. */
   width?: number;
   /** On desktop: a centred dialog (default) or a panel docked to the right edge,
    * for something you look at beside the page (a client's details). A phone always gets the bottom sheet. */
@@ -29,9 +30,9 @@ const openStack: symbol[] = [];
 /** The sheet's own ways to leave — backdrop tap, swipe down, Escape — all come
  * through here. If something has been typed and not saved, it asks first
  * (the Cancel / Save buttons inside a sheet call onClose directly and never ask). */
-export function Sheet({ open, onClose, children, width = 460, placement = "center" }: SheetProps) {
+export function Sheet({ open, onClose, children, width, placement = "center" }: SheetProps) {
   const reduced = useReducedMotion();
-  const isMobile = useIsMobile();
+  const isMobile = useIsPhone();
   const [visible, setVisible] = useState(open);
   const [phase, setPhase] = useState<Phase>(open ? "opening" : "closing");
   const [dragY, setDragY] = useState(0);
@@ -233,7 +234,7 @@ export function Sheet({ open, onClose, children, width = 460, placement = "cente
         e.stopPropagation();
         setAsking(false);
       }}
-      style={{ alignItems: isMobile ? "flex-end" : "center", padding: isMobile ? "0 8px calc(8px + var(--safe-bottom))" : 0, animation: `bqFade ${QUICK_MS}ms ${EASE}` }}
+      style={{ alignItems: isMobile ? "flex-end" : "center", padding: isMobile ? "0 var(--space-2) calc(var(--space-2) + var(--safe-bottom))" : 0, animation: `bqFade ${QUICK_MS}ms ${EASE}` }}
     >
       <div role="alertdialog" aria-modal="true" aria-label="Discard changes?" onClick={stop} className="bq-card bq-card--md bq-sheet-discard-card" style={{ animation: `bqRise ${STANDARD_MS}ms ${EASE}` }}>
         <div className="bq-stat-sm">Discard changes?</div>
@@ -305,7 +306,7 @@ export function Sheet({ open, onClose, children, width = 460, placement = "cente
     >
       <div
         onClick={stop}
-        className={side ? "bq-card bq-sheet-dialog-panel bq-sheet-dialog-panel--side" : "bq-card bq-sheet-dialog-panel"} style={{ width: `min(${width}px, 90vw)`, animation: reduced ? `bqFade ${STANDARD_MS}ms ${EASE}` : `${side ? "bqDrawer" : "bqPop"} ${STANDARD_MS}ms ${side ? EASE : SPRING}` }}
+        className={side ? "bq-sheet-dialog-panel bq-sheet-dialog-panel--side" : "bq-sheet-dialog-panel"} style={{ ...(width ? { width: `min(${width}px, 90vw)` } : null), animation: reduced ? `bqFade ${STANDARD_MS}ms ${EASE}` : `${side ? "bqDrawer" : "bqPop"} ${STANDARD_MS}ms ${side ? EASE : SPRING}` }}
       >
         <SheetSavedContext.Provider value={markSaved.current}>{children}</SheetSavedContext.Provider>
       </div>

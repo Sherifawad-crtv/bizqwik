@@ -2,8 +2,8 @@
 
 .bq-avatar-circle {
   border-radius: var(--radius-full);
-  background: linear-gradient(135deg, var(--color-bg-avatar-start), var(--color-bg-avatar-end));
-  color: var(--color-bg-surface-primary-default);
+  background: var(--color-bg-fill-accent-tag);
+  color: var(--color-text-accent-strong);
   display: flex;
   align-items: center;
   justify-content: center;

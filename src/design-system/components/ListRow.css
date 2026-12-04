@@ -1,4 +1,4 @@
-/* ListRow: one row of a list that sits inside a Card (pad none). */
-.bq-listrow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
-.bq-listrow--compact { padding: var(--space-3) var(--space-4); }
+/* ListRow: one row of a list that sits inside a Card (pad none): padding 12 14, gap 12, at least 56 tall. */
+.bq-listrow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3-5); min-height: var(--size-row); }
+.bq-listrow--compact { padding: var(--space-3) var(--space-3-5); min-height: 0; }
 .bq-listrow--divider { border-bottom: var(--border-divider); }

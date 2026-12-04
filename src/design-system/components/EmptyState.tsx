@@ -44,7 +44,7 @@ export function EmptyState({
     <div className="bq-empty-state-root"
 
       data-testid={testId ?? "empty-state"}
-      style={{ background: bare ? "transparent" : "var(--color-bg-surface-primary-default)", padding: bare ? "18px 8px" : "28px 20px" }}
+      style={{ background: bare ? "transparent" : "var(--color-bg-surface-primary-default)", padding: bare ? "var(--space-4) var(--space-2)" : "var(--space-6) var(--space-5) var(--space-5)" }}
     >
       <span className="bq-empty-state-icon">
         <Icon name={icon} size={22} />
@@ -52,7 +52,7 @@ export function EmptyState({
       <div className="bq-empty-state-title">{title}</div>
       {body && <div className="bq-empty-state-body">{body}</div>}
       {action && (
-        <Button className="bq-mt-2" variant="secondary" onClick={action.onClick}>
+        <Button className="bq-mt-2" variant="soft" size="sm" onClick={action.onClick}>
           {action.label}
         </Button>
       )}

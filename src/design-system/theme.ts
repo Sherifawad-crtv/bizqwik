@@ -8,7 +8,7 @@
 // Not wired to data yet: the staff app doesn't receive the gym's brand colour
 // from the server today.
 
-const VARS = ["300", "400", "500", "600", "700", "800", "alpha-10", "alpha-12", "alpha-16", "alpha-28", "alpha-40"].map((s) => `--primitive-color-brand-${s}`);
+const VARS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "alpha-10", "alpha-12", "alpha-16", "alpha-28", "alpha-40"].map((s) => `--primitive-color-brand-${s}`);
 
 type RGB = [number, number, number];
 
@@ -30,6 +30,9 @@ export function brandScale(hex: string): Record<string, string> | null {
   if (!base) return null;
   const rgba = (a: number) => `rgba(${base[0]}, ${base[1]}, ${base[2]}, ${a})`;
   return {
+    "--primitive-color-brand-50": toHex(mix(base, WHITE, 0.93)),
+    "--primitive-color-brand-100": toHex(mix(base, WHITE, 0.86)),
+    "--primitive-color-brand-200": toHex(mix(base, WHITE, 0.7)),
     "--primitive-color-brand-300": toHex(mix(base, WHITE, 0.45)),
     "--primitive-color-brand-400": toHex(mix(base, WHITE, 0.15)),
     "--primitive-color-brand-500": toHex(base),

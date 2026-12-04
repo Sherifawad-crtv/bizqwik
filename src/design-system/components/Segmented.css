@@ -4,11 +4,11 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  gap: var(--space-1-5);
+  gap: var(--space-0-5);
   background: var(--color-bg-surface-secondary-default);
   border-radius: var(--radius-full);
-  padding: var(--space-1);
-  width: fit-content;
+  padding: var(--space-0-75);
+  width: 100%;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -25,12 +25,11 @@
 .bq-segmented-option {
   border: 0;
   cursor: pointer;
-  flex: none;
+  flex: 1 0 auto;
   position: relative;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-1-5);
   border-radius: var(--radius-full);
   background: transparent;
-  font: 700 var(--text-caption-1-size) var(--font-family-mono);
-  letter-spacing: .06em;
+  font: 600 var(--text-detail-size) var(--font-family-body);
   white-space: nowrap;
 }

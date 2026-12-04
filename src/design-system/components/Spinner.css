@@ -17,7 +17,8 @@
 }
 
 .bq-spinner-block-shape {
-  background: var(--color-border-primary-default);
+  background: var(--color-bg-surface-secondary-default);
+  border-radius: var(--radius-skeleton);
 }
 
 .bq-spinner-skeleton {
