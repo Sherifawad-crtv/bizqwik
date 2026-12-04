@@ -112,3 +112,12 @@ export function useCoachProfile(coachId: string, month: string) {
     return { year, sessions: sessions.sessions, packages: packages.packages, prevPackages: prevPackages.packages, tiers: tiers.tiers, clients: clients.clients };
   }, [coachId, month]);
 }
+
+/** The founder's Activity: the staff feed, and the clients (so an entry can open its client). */
+export function useFounderActivity() {
+  const { data } = useAsync(async () => {
+    const [activity, clients] = await Promise.all([repo.activity(), repo.clients()]);
+    return { entries: activity.activity, clients: clients.clients };
+  }, []);
+  return data ?? null;
+}

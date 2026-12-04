@@ -12,8 +12,7 @@ import { RollupTable, type ListRow } from "./RollupTable";
 import { DayList } from "./DayList";
 import { LockedBanner } from "./LockedBanner";
 import { Spinner } from "../../../design-system/components/Spinner";
-import { Segmented } from "../../../design-system/components/Segmented";
-import { ActivityPanel } from "../../../shared/components/ActivityPanel";
+import { FounderHistory } from "./FounderHistory";
 import { isHead } from "../../../shared/types";
 import type { Rollup, Session } from "../../../shared/types";
 import { Num } from "../../../design-system/components/Num";
@@ -108,27 +107,8 @@ export function History() {
   const { profile } = useAuth();
   // The dept_head's History holds both ledgers: coach payouts and the member
   // activity feed (moved here from the home screen).
-  const [view, setView] = useSticky<"payouts" | "activity">("view", "payouts", { url: true, valid: (v) => v === "payouts" || v === "activity" });
   useSetHeader({ kicker: "LEDGER", title: "History" }, []);
-  if (profile?.role === "dept_head") {
-    return (
-      <div>
-        <div className="bq-flex bq-justify-center bq-mb-4">
-          <Segmented
-            value={view}
-            onChange={setView}
-            options={[
-              { value: "payouts", label: "PAYOUTS" },
-              { value: "activity", label: "ACTIVITY" },
-            ]}
-          />
-        </div>
-        <div key={view} className="bq-rise">
-          {view === "payouts" ? <LedgerHistory /> : <ActivityPanel />}
-        </div>
-      </div>
-    );
-  }
+  if (profile?.role === "dept_head") return <FounderHistory />;
   return <LedgerHistory />;
 }
 

@@ -41,6 +41,8 @@ export const coachesRepository = {
   tiers: () => api.tiers() as Promise<{ tiers: Tier[] }>,
   /** Every client with their package: a coach's private clients come from here. */
   clients: () => api.clients() as Promise<{ clients: ClientWithPackage[] }>,
+  /** The staff activity feed that History's Activity tab reads. */
+  activity: () => api.activity(300),
 
   /** Every private package a coach sold in a month, with client/bundle names attached. */
   packagesByCoach: (coachId: string, month: string) => callFn<{ packages: PackageWithNames[] }>(`packages/by-coach/${coachId}/${month}`),
