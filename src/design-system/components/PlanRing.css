@@ -30,11 +30,11 @@
   stroke-linecap: round;
 }
 
-.bq-plan-ring[data-tone="warning"] .bq-plan-ring-bar { stroke: var(--color-text-status-logging-default); }
+.bq-plan-ring[data-tone="warning"] .bq-plan-ring-bar { stroke: var(--color-bg-fill-warning-strong); }
 .bq-plan-ring[data-tone="danger"] .bq-plan-ring-bar { stroke: var(--color-text-status-danger-default); }
 
 .bq-plan-ring-text {
-  font: 700 var(--text-caption-2-size) var(--font-family-body);
+  font: 700 var(--text-caption-1-size) var(--font-family-body);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-primary-default);
 }

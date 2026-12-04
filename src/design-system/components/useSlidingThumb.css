@@ -2,11 +2,12 @@
 
 .bq-use-sliding-thumb-layer {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
+  top: var(--space-0-75);
+  bottom: var(--space-0-75);
   left: 0;
   border-radius: var(--radius-full);
   background: var(--color-bg-surface-primary-default);
+  box-shadow: var(--shadow-segment);
   z-index: -1;
   pointer-events: none;
 }

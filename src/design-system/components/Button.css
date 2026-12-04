@@ -5,20 +5,31 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  height: var(--size-control);
-  padding: 0 var(--space-6);
+  height: var(--size-button);
+  padding: 0 var(--space-5);
   border: 0;
   border-radius: var(--radius-button);
-  font: 700 var(--text-callout-size) var(--font-family-body);
+  font: 700 var(--text-headline-size) var(--font-family-body);
+  white-space: nowrap;
   cursor: pointer;
   transition: opacity var(--duration-standard) var(--ease-standard), transform var(--duration-quick) var(--ease-standard), filter var(--duration-quick) var(--ease-standard);
 }
-.bq-btn--lg { height: 56px; }
 .bq-btn--full { width: 100%; }
-.bq-btn--primary { background: var(--color-bg-fill-primary-default); --btn-fg: var(--color-bg-surface-primary-default); color: var(--btn-fg); }
-.bq-btn--secondary { background: var(--color-bg-fill-accent-default); --btn-fg: var(--color-bg-fill-primary-active); color: var(--btn-fg); }
-.bq-btn--quiet { background: var(--color-bg-canvas-default); --btn-fg: var(--color-text-secondary-default); color: var(--btn-fg); border: var(--border-divider); }
-.bq-btn--danger { background: var(--color-bg-fill-status-danger-default); --btn-fg: var(--color-text-status-danger-default); color: var(--btn-fg); }
+.bq-btn--tall { height: var(--size-button-tall); }
+.bq-btn--sm { height: var(--size-control-sm); padding: 0 var(--space-4); font-size: var(--text-subheadline-size); }
+/* A two-line label: the action, then what it does. */
+.bq-btn-stack { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; }
+.bq-btn-sub { font: 600 var(--text-caption-1-size) var(--font-family-body); opacity: 0.85; }
+.bq-btn--primary { background: var(--color-bg-fill-primary-default); --btn-fg: var(--color-text-on-fill-default); color: var(--btn-fg); box-shadow: var(--shadow-cta); }
+.bq-btn--primary.bq-btn--sm { box-shadow: none; }
+/* A primary button that isn't ready: pale violet, no shadow, full strength (the reason sits under it). */
+.bq-btn--primary:disabled:not([data-loading]) { background: var(--color-bg-fill-primary-disabled); box-shadow: none; opacity: 1; }
+.bq-btn--secondary { background: var(--color-bg-surface-primary-default); --btn-fg: var(--color-text-primary-default); color: var(--btn-fg); height: var(--size-button-secondary); font-size: var(--text-body-size); }
+.bq-btn--tonal { background: var(--color-bg-surface-secondary-default); --btn-fg: var(--color-text-primary-default); color: var(--btn-fg); height: var(--size-button-secondary); font-size: var(--text-body-size); }
+.bq-btn--soft { background: var(--color-bg-fill-accent-tile); --btn-fg: var(--color-text-accent-default); color: var(--btn-fg); }
+.bq-btn--quiet { background: transparent; --btn-fg: var(--color-text-accent-default); color: var(--btn-fg); height: var(--size-touch); font-size: var(--text-body-size); }
+.bq-btn--danger { background: var(--color-bg-fill-danger-strong); --btn-fg: var(--color-text-on-fill-default); color: var(--btn-fg); }
+.bq-btn--secondary.bq-btn--sm, .bq-btn--tonal.bq-btn--sm, .bq-btn--quiet.bq-btn--sm { height: var(--size-control-sm); font-size: var(--text-subheadline-size); }
 .bq-btn--onSky { background: var(--color-bg-fill-on-sky-default); --btn-fg: var(--color-text-accent-default); color: var(--btn-fg); }
 .bq-btn--glass { background: var(--color-bg-glass-on-sky); --btn-fg: var(--color-text-on-sky-default); color: var(--btn-fg); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
 .bq-btn--frost { background: var(--color-bg-glass-tile); --btn-fg: var(--color-text-accent-default); color: var(--btn-fg); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow-glass); }

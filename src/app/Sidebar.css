@@ -17,7 +17,7 @@
 .bq-sidebar-panel {
   width: 250px;
   flex: none;
-  background: var(--color-bg-surface-primary-default);
+  background: var(--color-bg-surface-sidebar-default);
   border-inline-end: var(--border-divider);
   display: flex;
   flex-direction: column;

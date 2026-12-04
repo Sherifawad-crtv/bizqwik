@@ -1,0 +1,18 @@
+/* Styles for IconTile.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+.bq-icon-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size-tile);
+  height: var(--size-tile);
+  border-radius: var(--radius-tile);
+  background: var(--color-bg-fill-accent-tile);
+  color: var(--color-text-accent-default);
+}
+.bq-icon-tile--sm { width: var(--size-tile-sm); height: var(--size-tile-sm); border-radius: var(--radius-tile-sm); }
+.bq-icon-tile--lg { width: var(--size-tile-lg); height: var(--size-tile-lg); border-radius: var(--radius-item); }
+.bq-icon-tile--ok { background: var(--color-bg-fill-status-paid-default); color: var(--color-text-status-paid-default); }
+.bq-icon-tile--bad { background: var(--color-bg-fill-status-danger-default); color: var(--color-text-status-danger-default); }
+.bq-icon-tile--warn { background: var(--color-bg-fill-status-logging-default); color: var(--color-text-status-logging-default); }
+.bq-icon-tile--class { background: var(--color-bg-fill-accent-tag); color: var(--color-text-accent-strong); }
+.bq-icon-tile--neutral { background: var(--color-bg-surface-secondary-default); color: var(--color-text-primary-default); }

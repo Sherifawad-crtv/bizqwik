@@ -1,0 +1,23 @@
+/* Styles for RecommendedOption.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+.bq-recommended-option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--color-bg-surface-primary-default);
+  border-radius: var(--radius-panel);
+  padding: var(--space-4);
+}
+.bq-recommended-option-top { display: flex; align-items: flex-start; gap: var(--space-2-5); }
+.bq-recommended-option-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.bq-recommended-option-tag {
+  display: inline-flex;
+  margin-bottom: var(--space-1-5);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-fill-accent-tag);
+  color: var(--color-text-accent-strong);
+  font: 700 var(--text-caption-2-size)/1 var(--font-family-body);
+}
+.bq-recommended-option-title { font: var(--text-rec-title-weight) var(--text-rec-title-size)/1.25 var(--font-family-body); color: var(--color-text-primary-default); }
+.bq-recommended-option-detail { font: var(--text-detail-weight) var(--text-detail-size) var(--font-family-body); color: var(--color-text-secondary-default); }
+.bq-recommended-option-price { flex: none; white-space: nowrap; font: 700 var(--text-title-2-size) var(--font-family-body); font-variant-numeric: tabular-nums; }

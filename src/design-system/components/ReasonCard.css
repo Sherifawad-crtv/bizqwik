@@ -1,0 +1,12 @@
+/* Styles for ReasonCard.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+.bq-reason-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  background: var(--color-bg-surface-primary-default);
+  border-radius: var(--radius-card);
+  padding: var(--space-3-5) var(--space-4);
+}
+.bq-reason-card-text { flex: 1; min-width: 0; }
+.bq-reason-card-title { font: var(--text-row-lead-weight) var(--text-row-lead-size)/1.3 var(--font-family-body); color: var(--color-text-primary-default); }
+.bq-reason-card-detail { margin-top: var(--space-0-5); font: var(--text-detail-weight) var(--text-detail-size)/1.4 var(--font-family-body); color: var(--color-text-secondary-default); }

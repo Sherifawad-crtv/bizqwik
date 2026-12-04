@@ -46,12 +46,12 @@ export function SelectField({ label, value, options, onChange, placeholder, disa
         style={{ cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.6 : 1 }}
       >
         <span className="bq-label">{label}</span>
-        <div className="bq-flex bq-items-center bq-gap-2">
+        <div className="bq-form-field-select-field-box">
           <span className="bq-form-field-select-field-value" style={{ color: selected ? "var(--color-text-primary-default)" : "var(--color-text-tertiary-default)" }}>
             {selected?.label ?? (options.length === 0 ? (empty?.title ?? "Nothing to choose yet") : (placeholder ?? "Select…"))}
           </span>
           <span className="bq-ml-auto bq-fg-tertiary bq-flex">
-            <Icon name="chevron-down" size={15} />
+            <Icon name="chevron-down" size={18} />
           </span>
         </div>
       </button>
@@ -61,7 +61,7 @@ export function SelectField({ label, value, options, onChange, placeholder, disa
         {options.length === 0 ? (
           <>
             <EmptyState bare icon="inbox" title={empty?.title ?? "Nothing to choose yet"} body={empty?.body ?? "There are no options here yet."} />
-            <Button className="bq-mt-2" variant="secondary" fullWidth onClick={() => setOpen(false)}>
+            <Button className="bq-mt-2" variant="tonal" fullWidth onClick={() => setOpen(false)}>
               OK
             </Button>
           </>
@@ -79,7 +79,7 @@ export function SelectField({ label, value, options, onChange, placeholder, disa
                   onChange(o.value);
                   setOpen(false);
                 }}
-                style={{ background: on ? "var(--color-bg-fill-accent-default)" : "var(--color-bg-surface-secondary-default)", color: on ? "var(--color-bg-fill-primary-active)" : "var(--color-text-primary-default)" }}
+                style={{ background: on ? "var(--color-bg-fill-accent-tile)" : "var(--color-bg-surface-primary-default)", color: on ? "var(--color-text-accent-default)" : "var(--color-text-primary-default)" }}
               >
                 {o.label}
                 {on && (

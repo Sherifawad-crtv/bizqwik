@@ -1,0 +1,5 @@
+/* Styles for UsageMeter.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+.bq-usage-meter { display: flex; gap: var(--space-0-75); }
+.bq-usage-meter-segment { flex: 1; height: var(--size-meter); border-radius: var(--radius-segment); background: var(--color-bg-fill-primary-default); }
+.bq-usage-meter-segment[data-state="using"] { background: var(--color-bg-fill-primary-disabled); }
+.bq-usage-meter-segment[data-state="used"] { background: var(--color-bg-surface-secondary-default); }
