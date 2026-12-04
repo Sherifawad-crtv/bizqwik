@@ -32,3 +32,21 @@
 .bq-search-field--glass .bq-search-field-input { color: var(--color-text-on-sky-default); }
 .bq-search-field--glass .bq-search-field-input::placeholder { color: var(--color-text-on-sky-secondary); opacity: 1; }
 .bq-search-field--glass { height: var(--size-button-secondary); }
+
+.bq-search-field:has(.bq-search-field-clear) { padding-inline-end: var(--space-1-5); }
+.bq-search-field-clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface-secondary-default);
+  color: var(--color-text-primary-default);
+  cursor: pointer;
+}
+/* On the sky, holding text: solid white with dark text. */
+.bq-search-field--filled { background: var(--color-bg-fill-on-sky-default); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bq-search-field--filled .bq-search-field-input, .bq-search-field--filled .bq-search-field-icon { color: var(--color-text-primary-default); }

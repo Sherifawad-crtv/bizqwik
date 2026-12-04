@@ -261,6 +261,7 @@ Cards don't have shadows.
 | A sub-page's main buttons | `useFloatingActions(<Button…/>)` | `shared/screen/`; they float in the tab bar's place |
 | A collapsible section | `Reveal` | |
 | Loading: whole screen / part of one | `Spinner` (skeleton) / `InlineSpinner` | content fades in automatically |
+| Loading: the rows of a list in a card (the rest of the screen is already there) | `SkeletonRows` (`count`) | never a full-screen spinner |
 | Nothing to show yet | `EmptyState` | `compact` for a section inside a page: one short line and one primary button, no tall box; leave it off when the empty state is the page's only content |
 | A form or action error / an info or success note | `ErrorBanner` (`tone` error / info / success) or class `bq-error` | radius 14, 18 px icon |
 
