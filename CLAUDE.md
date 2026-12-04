@@ -89,7 +89,13 @@
 - Never change edge functions, Supabase/Vercel settings, secrets, or anything that
   sends to or charges real people without the owner's explicit confirmation.
 - Test saves on the dev preview only in the Demo Fitness Club org.
-- Tests: `npm run test:e2e` (Playwright, mocked backend). `e2e/visual.spec.ts`
+- **Do not run the e2e tests, specs, screenshot scripts or the visual tests (Playwright) unless the owner
+  asks for that specific run.** Nothing in CI, a hook or `npm run check` runs them (tests are being moved to a
+  separate method), so there is no reason to run them "to be safe" after a change. Verify with
+  `npm run check` and `npm run build` only. If a change looks like it needs a visual or e2e check, say so and
+  wait for a yes. A failing or stale spec or snapshot is reported to the owner, never fixed or refreshed on
+  your own initiative. Unasked runs cost time and have been objected to repeatedly.
+- Tests (run only when asked): `npm run test:e2e` (Playwright, mocked backend). `e2e/visual.spec.ts`
   compares every main screen's computed styles with `e2e/visual-baseline/`;
   refresh it (`UPDATE_VISUAL=1`) only when a change is meant to look different. Use `npm run build`
   (runs `tsc -b`), not `tsc --noEmit`.
