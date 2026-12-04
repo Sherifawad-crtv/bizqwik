@@ -87,3 +87,7 @@
 .bq-frontdesk-client-sheet-more-action[data-danger] {
   color: var(--color-text-status-danger-default);
 }
+
+.bq-frontdesk-client-sheet-view-profile {
+  margin-bottom: var(--space-3);
+}

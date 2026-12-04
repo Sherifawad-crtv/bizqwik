@@ -14,7 +14,8 @@ export function ClientTable({
   clients,
   bundleTypes,
   coaches,
-  showCoach,
+  showCoach: coachColumn,
+  compact,
   locationScoped,
   selectedId,
   onOpen,
@@ -25,6 +26,8 @@ export function ClientTable({
   coaches: CoachOption[];
   /** A team gym with coaches shows who each client's coach is. */
   showCoach: boolean;
+  /** A profile is open beside the table: only who, plan, status and when it ends. */
+  compact?: boolean;
   /** The gym has several locations, so a client with none is flagged. */
   locationScoped: boolean;
   selectedId: string | null;
@@ -32,11 +35,12 @@ export function ClientTable({
   /** Checks the client in without opening them (shown when the row is hovered or focused). */
   onCheckIn: (c: ClientWithPackage) => void;
 }) {
+  const showCoach = coachColumn && !compact;
   return (
-    <table className="bq-frontdesk-client-table">
+    <table className="bq-frontdesk-client-table" data-compact={compact || undefined}>
       <thead>
         <tr>
-          {["Client", "Phone", "Plan", "Status", "Ends / left", ...(showCoach ? ["Coach"] : []), ""].map((h) => (
+          {["Client", ...(compact ? [] : ["Phone"]), "Plan", "Status", "Ends / left", ...(showCoach ? ["Coach"] : []), ...(compact ? [] : [""])].map((h) => (
             <th key={h || "action"} scope="col" className={cx("bq-label", "bq-frontdesk-client-table-head", h === "Coach" && "bq-frontdesk-client-table-coach")}>
               {h}
             </th>
@@ -55,7 +59,7 @@ export function ClientTable({
                 </button>
                 {locationScoped && !c.homeLocationId && <span className="bq-frontdesk-client-table-no-location">No location</span>}
               </td>
-              <td className="bq-frontdesk-client-table-cell bq-frontdesk-client-table-phone">{c.phone || "—"}</td>
+              {!compact && <td className="bq-frontdesk-client-table-cell bq-frontdesk-client-table-phone">{c.phone || "—"}</td>}
               <td className="bq-frontdesk-client-table-cell">{plan.title}</td>
               <td className="bq-frontdesk-client-table-cell">
                 <PlanPill client={c} />
@@ -66,11 +70,13 @@ export function ClientTable({
                 {plan.left !== undefined && <CapacityBar className="bq-frontdesk-client-table-bar" value={plan.left} tone={soon ? "warning" : "primary"} label="Plan left" />}
               </td>
               {showCoach && <td className={cx("bq-frontdesk-client-table-cell", "bq-frontdesk-client-table-coach")}>{coaches.find((k) => k.id === c.assignedCoachId)?.name ?? "—"}</td>}
+              {!compact && (
               <td className="bq-frontdesk-client-table-cell bq-frontdesk-client-table-action">
                 <Button variant="secondary" size="md" aria-label={`Check in ${c.name}`} onClick={(e) => { e.stopPropagation(); onCheckIn(c); }}>
                   Check in
                 </Button>
               </td>
+              )}
             </tr>
           );
         })}

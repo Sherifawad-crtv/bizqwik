@@ -8,7 +8,7 @@
 .bq-frontdesk-client-table-head {
   padding: var(--space-3) var(--space-4);
   border-bottom: var(--border-divider);
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
 }
 
@@ -47,7 +47,7 @@
   text-overflow: ellipsis;
   font: 700 var(--text-callout-size) var(--font-family-body);
   color: var(--color-text-primary-default);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -93,7 +93,7 @@
 
 /* The row's own action appears on hover or when a key reaches it. */
 .bq-frontdesk-client-table-action {
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
 }
 
@@ -104,4 +104,10 @@
 .bq-frontdesk-client-table-row:hover .bq-frontdesk-client-table-action .bq-btn,
 .bq-frontdesk-client-table-row:focus-within .bq-frontdesk-client-table-action .bq-btn {
   opacity: 1;
+}
+
+/* With a profile open beside it the table is narrow: the name takes what it needs instead of what's left. */
+.bq-frontdesk-client-table[data-compact] .bq-frontdesk-client-table-who {
+  width: auto;
+  max-width: none;
 }

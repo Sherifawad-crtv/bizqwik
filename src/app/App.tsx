@@ -38,6 +38,7 @@ function lazyNamed<T extends Record<string, unknown>>(load: () => Promise<T>, na
 const Welcome = lazyNamed(() => import("../features/auth/routes/Welcome"), "Welcome");
 const ForgotPassword = lazyNamed(() => import("../features/auth/routes/ForgotPassword"), "ForgotPassword");
 const ResetPassword = lazyNamed(() => import("../features/auth/routes/ResetPassword"), "ResetPassword");
+const ClientProfile = lazyNamed(() => import("../features/frontdesk/routes/ClientProfile"), "ClientProfile");
 const CoachDetail = lazyNamed(() => import("../features/coaches/routes/CoachDetail"), "CoachDetail");
 const Manage = lazyNamed(() => import("../features/manage/routes/Manage"), "Manage");
 const PayeeDetail = lazyNamed(() => import("../features/coaches/routes/PayeeDetail"), "PayeeDetail");
@@ -118,6 +119,7 @@ export default function App() {
 
                   <Route element={<RequireDesk />}>
                     <Route path="/members" element={<Members />} />
+                    <Route path="/members/:id" element={<ClientProfile />} />
                     <Route path="/checkin" element={<CheckIn />} />
                     <Route path="/drop-in" element={<DropIn />} />
                     <Route path="/invitations" element={<Invitations />} />

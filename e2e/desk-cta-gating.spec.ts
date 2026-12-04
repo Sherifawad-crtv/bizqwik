@@ -29,6 +29,7 @@ async function boot(page: Page) {
 async function openClient(page: Page) {
   await page.goto("/members");
   await page.getByText("Mona Salah").first().click();
+  await page.getByRole("button", { name: "More", exact: true }).click(); // desktop: the row opens the profile panel; its ••• opens the client sheet
 }
 
 test("drop-in: the charge button waits for a member and a class", async ({ page }) => {
@@ -89,5 +90,5 @@ test("buttons that need no input are never gated", async ({ page }) => {
     await expect(page.getByRole("button", { name, exact: true })).toBeEnabled();
   }
   await openClient(page);
-  await expect(page.getByRole("button", { name: "Check in", exact: true })).toBeEnabled();
+  await expect(page.getByRole("dialog").getByRole("button", { name: "Check in", exact: true })).toBeEnabled();
 });

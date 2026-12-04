@@ -42,11 +42,16 @@ export type HeaderMode = "home" | "account" | "plain";
 /** A screen opened from a tab (a coach's page, a payee, Accounting, Account…)
  * rather than one of the tabs themselves. Sub-pages have no tab bar. */
 export function isSubPage(pathname: string, tabs: NavItem[]): boolean {
+  if (isClientProfile(pathname)) return false; // a client's profile keeps the tab bar and brings its own back chevron
   return !(pathname === "/" || tabs.some((t) => t.path === pathname));
 }
 
+/** /members/:id: the profile has its own sky header, so the screen has no title bar. */
+export const isClientProfile = (pathname: string) => /^\/members\/[^/]+$/.test(pathname);
+
 export function headerMode(pathname: string, role: Role, mode: OrgMode = "team"): HeaderMode {
   if (ACCOUNT_ROUTES.has(pathname)) return "account";
+  if (isClientProfile(pathname)) return "home";
   if (pathname === homePathForRole(role, mode)) return "home";
   return "plain";
 }

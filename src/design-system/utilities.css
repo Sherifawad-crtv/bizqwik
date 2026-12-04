@@ -51,3 +51,6 @@
 .bq-text-right { text-align: right; }
 .bq-w-full { width: 100%; }
 .bq-wrap { flex-wrap: wrap; }
+
+/* A direction arrow (chevron) that points the way the language reads. */
+[dir="rtl"] .bq-flip-rtl { transform: scaleX(-1); }

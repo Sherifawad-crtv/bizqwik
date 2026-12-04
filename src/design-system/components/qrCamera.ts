@@ -1,4 +1,3 @@
-import jsQR from "jsqr";
 
 // Opens the rear camera into `video` and calls `onCode` with the first QR code
 // it reads. Uses the browser's native BarcodeDetector when it supports QR
@@ -117,6 +116,8 @@ export async function startQrCamera(
   ]);
 
   const detector = await nativeDetector();
+  // The decoder is ~50 kB: fetched only when the browser has no built-in one (keeps the first download small).
+  const jsQR = detector ? null : (await import("jsqr")).default;
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
@@ -128,7 +129,7 @@ export async function startQrCamera(
         if (detector) {
           const found = await detector.detect(video);
           text = found[0]?.rawValue ?? null;
-        } else if (ctx) {
+        } else if (ctx && jsQR) {
           // Decode a downscaled frame: plenty of detail for a code filling part
           // of the view, and fast enough to run several times a second.
           const scale = Math.min(

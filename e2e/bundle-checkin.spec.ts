@@ -60,7 +60,8 @@ test("front desk: the client sheet shows one status, one main action, and tucks 
   await page.goto("/members");
   await page.getByPlaceholder("Search by name or phone").fill("Mona");
   await page.getByRole("button", { name: "Mona Samir", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Check in", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "More", exact: true }).click(); // desktop: the row opens the profile panel; its ••• opens the client sheet
+  await expect(page.getByRole("dialog").getByRole("button", { name: "Check in", exact: true })).toBeVisible();
   await expect(page.getByText("Issue a refund")).toBeHidden();
   await expect(page.getByText("Assign a coach")).toBeHidden();
   await page.getByRole("button", { name: "More options" }).click();

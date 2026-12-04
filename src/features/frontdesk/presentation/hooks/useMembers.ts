@@ -200,3 +200,13 @@ export function useCreateClient(onCreated: () => void) {
 
   return { busy, error, setError, created: !!createdId, reset, submit };
 }
+
+// ---- Client profile ---------------------------------------------------------------
+
+/** The staff log (its latest 300 events) and the class list: what a client's History and
+ * Bookings tabs are made from. There is no per-client history call yet. */
+export function useProfileLog(clientId: string | undefined) {
+  const log = useAsync(() => repo.activity(300), [clientId]);
+  const classes = useAsync(() => repo.classes(new Date(Date.now() - 90 * 86400000).toISOString()), [clientId]);
+  return { log: log.data?.activity ?? null, classes: classes.data?.classes ?? [], loading: !log.data && !log.error, failed: !!log.error, retry: log.refetch };
+}

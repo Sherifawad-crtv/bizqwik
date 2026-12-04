@@ -19,6 +19,9 @@
 .bq-btn--secondary { background: var(--color-bg-fill-accent-default); --btn-fg: var(--color-bg-fill-primary-active); color: var(--btn-fg); }
 .bq-btn--quiet { background: var(--color-bg-canvas-default); --btn-fg: var(--color-text-secondary-default); color: var(--btn-fg); border: var(--border-divider); }
 .bq-btn--danger { background: var(--color-bg-fill-status-danger-default); --btn-fg: var(--color-text-status-danger-default); color: var(--btn-fg); }
+.bq-btn--onSky { background: var(--color-bg-fill-on-sky-default); --btn-fg: var(--color-text-accent-default); color: var(--btn-fg); }
+.bq-btn--glass { background: var(--color-bg-glass-on-sky); --btn-fg: var(--color-text-on-sky-default); color: var(--btn-fg); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
+.bq-btn--frost { background: var(--color-bg-glass-tile); --btn-fg: var(--color-text-accent-default); color: var(--btn-fg); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow-glass); }
 .bq-btn:disabled { opacity: 0.45; cursor: default; }
 /* Loading: the label stays (so the button keeps its width and height) but turns invisible, and a spinner
    in the button's own text colour sits over it. Full strength, not dimmed like a disabled button. */

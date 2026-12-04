@@ -43,8 +43,9 @@ export function BottomNav({ items }: { items: NavItem[] }) {
         background: "var(--color-bg-surface-glass-default)",
         backdropFilter: "blur(28px) saturate(180%)",
         WebkitBackdropFilter: "blur(28px) saturate(180%)",
-        border: "1px solid var(--color-border-glass-default)",
-        boxShadow: "var(--shadow-float), var(--shadow-glass-highlight)",
+        // Frosted glass has no stroke and no highlight line: fill, blur and shadow only. (The border stays as an invisible 1px so the pill keeps its size.)
+        border: "1px solid transparent",
+        boxShadow: "var(--shadow-float)",
         display: "flex",
         alignItems: "center",
         gap: GAP,

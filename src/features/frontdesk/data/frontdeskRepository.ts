@@ -9,6 +9,7 @@ import type { CoachOption, FrontDeskSummary, PaymentRequest } from "../domain/ty
 // are wrapped from shared/api.
 export const frontdeskRepository = {
   // ---- Shared with other features (wrapped) ----
+  activity: (...a: Parameters<typeof api.activity>) => api.activity(...a),
   bundleTypes: (...a: Parameters<typeof api.bundleTypes>) => api.bundleTypes(...a),
   cancelClass: (...a: Parameters<typeof api.cancelClass>) => api.cancelClass(...a),
   classSeries: (...a: Parameters<typeof api.classSeries>) => api.classSeries(...a),

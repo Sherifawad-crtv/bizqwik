@@ -7,6 +7,7 @@ import App from './app/App.tsx'
 import { startAutoUpdate } from './app/autoUpdate'
 import { installNativeFeel } from './shared/platform/native'
 import { startAnalytics } from './shared/platform/analytics'
+import { initLang } from './shared/i18n/lang'
 
 // The camera (coach QR scanning) only works on a secure, top-level page. If the
 // app is ever reached over plain http, or framed by another site (e.g. a domain
@@ -30,6 +31,7 @@ function ensureSecureTopLevel(): boolean {
 }
 
 if (ensureSecureTopLevel()) {
+  initLang()
   installNativeFeel()
   startAutoUpdate()
   startAnalytics()
