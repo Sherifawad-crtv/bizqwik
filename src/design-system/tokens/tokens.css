@@ -24,9 +24,11 @@
   --primitive-color-brand-alpha-16: rgba(90, 65, 255, 0.16);
   --primitive-color-brand-alpha-28: rgba(90, 65, 255, 0.28);
   --primitive-color-brand-alpha-40: rgba(90, 65, 255, 0.4);
+  --primitive-color-brand-alpha-60: rgba(90, 65, 255, 0.6);
   --primitive-color-green-100: #d8efe0;
   --primitive-color-green-700: #177a4b;
   --primitive-color-amber-100: #f6e7c4;
+  --primitive-color-amber-500: #d99a0b;
   --primitive-color-amber-700: #946200;
   --primitive-color-red-100: #f6dedc;
   --primitive-color-red-700: #b23a3a;
@@ -67,14 +69,15 @@
   --space-px: 1px; /** hairline: a 1px gap that shows a grid line */
   --space-0-5: 2px;
   --space-1-5: 6px;
-  --radius-card: 28px; /** every surface on a page: cards, tiles, charts, hero, list cards */
-  --radius-sheet: 40px; /** bottom sheets (20 padding inside) */
-  --radius-item: 20px; /** fields, notices, thumbnails inside a sheet (40 - 20) */
-  --radius-chip: 8px; /** small tags, icon boxes in cards, calendar blocks (28 - 20) */
-  --radius-bar: 4px; /** the rounded end of a bar in a bar chart */
-  --radius-button: 24px; /** buttons (a 48px button is a full pill) */
+  --radius-card: 20px; /** every surface on a page: cards, tiles, charts, hero, list cards (22px on desktop panels: radius-panel) */
+  --radius-sheet: 32px; /** top corners of bottom sheets */
+  --radius-item: 16px; /** fields, payment tiles, notices, inner tiles inside a sheet */
+  --radius-chip: 999px; /** chips, badges and tags are pills */
+  --radius-bar: 999px; /** progress bars and the rounded end of a bar */
+  --radius-button: 999px; /** buttons are pills */
   --radius-float: 32px; /** floating action container (button 24 + padding 8) */
   --radius-full: 999px; /** pills, circles, avatars, switches, the tab bar */
+  --radius-panel: 22px; /** desktop cards, tables and side panels */
   --size-column: 420px; /** max width of one-column content: sheets, the QR scanner, phone sign-in cards, the floating bookings bar */
   --size-nav: 220px; /** width of the section nav beside a builder page (Basic details, Pricing, Settings) */
   --size-page: 1440px; /** widest a desktop page's content gets; beyond it the page stays this wide and is centred (set once, in the shell) */
@@ -84,12 +87,17 @@
   --size-kpi-min: 150px; /** narrowest a KPI tile gets before the row wraps */
   --size-logo-auth-min: 34px; /** the sign-in screens' logo height on the narrowest phones */
   --size-logo-auth-max: 42px; /** the sign-in screens' logo height on wide screens (it scales with the width in between) */
-  --size-control: 48px; /** height of a standard button, and of controls that sit beside one */
+  --size-control: 52px; /** height of text fields and selects, and of controls that sit beside one */
   --size-control-lg: 56px; /** height of a prominent action on a desktop page (the desk's quick-action tiles) */
   --size-control-md: 40px; /** height of the action button in a panel header, and of what sits in a row with it */
-  --size-control-sm: 36px; /** height of compact controls: chips, icon buttons, small pill buttons */
+  --size-control-sm: 38px; /** height of compact controls: small buttons, icon buttons */
   --size-touch: 44px; /** smallest size of anything tappable (Apple's minimum tap target) */
   --size-panel: 430px; /** width of the client profile panel beside the clients table */
+  --size-button: 54px; /** primary button height; secondary is size-button-secondary, two-line is size-button-tall */
+  --size-button-secondary: 50px; /** secondary button height */
+  --size-button-tall: 60px; /** two-line primary button (action + consequence) */
+  --size-sheet-mid: 560px; /** centred sheet on a tablet (768–1023px) */
+  --size-sheet-side: 440px; /** side sheet on a desktop (every sheet opens from the inline-end edge) */
   --font-family-body: Urbanist, system-ui, sans-serif;
   --font-family-mono: 'Space Mono', ui-monospace, monospace;
   --font-family-arabic: 'Readex Pro', Urbanist, system-ui, sans-serif;
@@ -108,6 +116,7 @@
   --font-size-56: 56px;
   --font-size-84: 84px;
   --font-size-120: 120px;
+  --font-size-10-5: 10.5px;
   --text-large-title-weight: 800;
   --text-title-1-weight: 800;
   --text-title-2-weight: 700;
@@ -119,8 +128,8 @@
   --text-footnote-weight: 500;
   --text-caption-1-weight: 500;
   --text-caption-2-weight: 500;
-  --text-label-weight: 700;
-  --text-meta-weight: 400;
+  --text-label-weight: 600;
+  --text-meta-weight: 500;
   --text-stat-xl-weight: 800;
   --text-stat-hero-weight: 800;
   --text-stat-lg-weight: 800;
@@ -128,6 +137,7 @@
   --text-stat-sm-weight: 800;
   --text-stat-display-weight: 300;
   --text-stat-display-lg-weight: 300;
+  --text-section-label-weight: 400;
   --duration-quick: 0.15s; /** fades, colour changes, presses, tooltips, titles */
   --duration-standard: 0.25s; /** things appearing: banners, rows, content */
   --duration-control: 0.3s; /** controls that travel: switches, sliding pills, reveals */
@@ -153,6 +163,7 @@
   --color-bg-fill-accent-strong: var(--primitive-color-brand-300); /** decorative light brand fill (never on buttons or status) */
   --color-bg-fill-success-default: var(--primitive-color-green-100);
   --color-bg-fill-warning-default: var(--primitive-color-amber-100);
+  --color-bg-fill-warning-strong: var(--primitive-color-amber-500); /** the ending-soon ring arc and bar fill */
   --color-bg-fill-danger-default: var(--primitive-color-red-100);
   --color-bg-fill-info-default: var(--primitive-color-teal-100);
   --color-bg-fill-on-media-default: var(--primitive-color-white-alpha-14); /** button on the camera screen */
@@ -209,7 +220,7 @@
   --text-footnote-size: var(--font-size-13);
   --text-caption-1-size: var(--font-size-12);
   --text-caption-2-size: var(--font-size-11);
-  --text-label-size: var(--font-size-11);
+  --text-label-size: var(--font-size-13);
   --text-meta-size: var(--font-size-13);
   --text-stat-xl-size: var(--font-size-56);
   --text-stat-hero-size: var(--font-size-48);
@@ -218,13 +229,14 @@
   --text-stat-sm-size: var(--font-size-20);
   --text-stat-display-size: var(--font-size-84);
   --text-stat-display-lg-size: var(--font-size-120);
+  --text-section-label-size: var(--font-size-10-5);
   --shadow-float: 0px 14px 34px 0px var(--primitive-color-ink-alpha-18); /** things floating over the page */
   --shadow-push: -8px 0px 24px 0px var(--primitive-color-black-alpha-12); /** left edge of a screen sliding in */
   --shadow-raised: 0px 4px 14px 0px var(--primitive-color-black-alpha-12); /** small floating control (pull-to-refresh spinner) */
   --shadow-lifted: 0px 12px 30px 0px var(--primitive-color-black-alpha-14); /** a card picked up / floating while scrolling */
   --shadow-thumb: 0px 1px 3px 0px var(--primitive-color-black-alpha-25); /** switch knob */
   --shadow-fab: 0px 12px 30px 0px var(--primitive-color-brand-alpha-40); /** glow under the floating action button */
-  --shadow-cta: 0px 12px 30px 0px var(--primitive-color-brand-alpha-28); /** glow under a big primary call to action */
+  --shadow-cta: 0px 10px 24px -10px var(--primitive-color-brand-alpha-60); /** the primary button */
   --shadow-glass: 0px 8px 24px 0px var(--primitive-color-ink-alpha-10); /** what lifts a frosted glass surface (no stroke, no highlight line) */
   --color-bg-fill-status-paid-default: var(--color-bg-fill-success-default);
   --color-bg-fill-status-logging-default: var(--color-bg-fill-warning-default);
