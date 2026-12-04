@@ -13,6 +13,7 @@ import { Sheet } from "../../../design-system/components/Sheet";
 import { Spinner } from "../../../design-system/components/Spinner";
 import { numberLocale } from "../../../design-system/format";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
+import { useNow } from "../../../shared/hooks/useNow";
 import { useLatch } from "../../../shared/hooks/useLatch";
 import { metaStr } from "../../../shared/domain/activityText";
 import { dateLabel, fmt, monthLabel } from "../../../shared/format";
@@ -109,6 +110,7 @@ function Activity() {
   const navigate = useNavigate();
   const desktop = !useIsMobile();
   const data = useFounderActivity();
+  const now = useNow();
   const [chip, setChip] = useState<ActivityChip>("all");
   const [picked, setPicked] = useState<Event | null>(null);
   const shown = useLatch(picked);
@@ -118,7 +120,7 @@ function Activity() {
   const timeOf = (iso: string) => new Date(iso).toLocaleTimeString(numberLocale(), { hour: "numeric", minute: "2-digit" });
   const dayName = (day: string) => {
     const today = new Date().toISOString().slice(0, 10);
-    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const yesterday = new Date(now - 86400000).toISOString().slice(0, 10);
     return day === today ? t("common.today") : day === yesterday ? t("common.yesterday") : dateLabel(day);
   };
 

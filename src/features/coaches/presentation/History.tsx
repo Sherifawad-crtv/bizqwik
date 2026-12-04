@@ -1,3 +1,4 @@
+import { Suspense, lazy } from "react";
 import { EmptyState } from "../../../design-system/components/EmptyState";
 import { useSticky } from "../../../design-system/hooks/useSticky";
 import { useNavigate } from "react-router-dom";
@@ -12,7 +13,7 @@ import { RollupTable, type ListRow } from "./RollupTable";
 import { DayList } from "./DayList";
 import { LockedBanner } from "./LockedBanner";
 import { Spinner } from "../../../design-system/components/Spinner";
-import { FounderHistory } from "./FounderHistory";
+const FounderHistory = lazy(() => import("./FounderHistory").then((m) => ({ default: m.FounderHistory })));
 import { isHead } from "../../../shared/types";
 import type { Rollup, Session } from "../../../shared/types";
 import { Num } from "../../../design-system/components/Num";
@@ -108,7 +109,7 @@ export function History() {
   // The dept_head's History holds both ledgers: coach payouts and the member
   // activity feed (moved here from the home screen).
   useSetHeader({ kicker: "LEDGER", title: "History" }, []);
-  if (profile?.role === "dept_head") return <FounderHistory />;
+  if (profile?.role === "dept_head") return <Suspense fallback={<Spinner />}><FounderHistory /></Suspense>;
   return <LedgerHistory />;
 }
 

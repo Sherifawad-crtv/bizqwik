@@ -10,13 +10,10 @@ import { Shell } from "./Shell";
 import { Login, Signup } from "../features/auth";
 import { Home } from "./Home";
 import { Account } from "../features/account";
-import { Activity, FounderOverview, Money, Oversight, Transactions } from "../features/money";
-import { Catalog } from "../features/catalog";
+import { Activity, Money, Oversight, Transactions } from "../features/money";
 import { Accounting } from "../features/accounting";
-import { CoachesOverview, History, Pay } from "../features/coaches";
+import { History, Pay } from "../features/coaches";
 import { Bookings, CheckIn, DropIn, Invitations, Members } from "../features/frontdesk";
-import { Clients } from "../features/clients";
-import { ClassesManage } from "../features/classes";
 import { isChunkLoadError, reloadForUpdate } from "./chunkReload";
 
 import { LaunchGate } from "./Splash";
@@ -36,6 +33,11 @@ function lazyNamed<T extends Record<string, unknown>>(load: () => Promise<T>, na
     }
   });
 }
+const Catalog = lazyNamed(() => import("../features/catalog/routes/Catalog"), "Catalog");
+const Clients = lazyNamed(() => import("../features/clients/routes/Clients"), "Clients");
+const CoachesOverview = lazyNamed(() => import("../features/coaches/routes/CoachesOverview"), "CoachesOverview");
+const FounderOverview = lazyNamed(() => import("../features/money/routes/FounderOverview"), "FounderOverview");
+const ClassesManage = lazyNamed(() => import("../features/classes/routes/ClassesManage"), "ClassesManage");
 const Welcome = lazyNamed(() => import("../features/auth/routes/Welcome"), "Welcome");
 const ForgotPassword = lazyNamed(() => import("../features/auth/routes/ForgotPassword"), "ForgotPassword");
 const ResetPassword = lazyNamed(() => import("../features/auth/routes/ResetPassword"), "ResetPassword");
