@@ -47,6 +47,31 @@ function latestPerClient(rows: any[]): Map<string, any> {
   return m;
 }
 
+// What each client has actually paid us: every group plan, PT package, drop-in and paid drop-in booking sold
+// to them, minus refunds (desk refunds and refunds to the wallet). The same arithmetic as `refundableFor` in
+// make-server-980e1cbf/context.ts (its `paid − refunded`), done for the whole org in a fixed number of queries.
+// Wallet credit from compensation or points isn't money they paid, so it counts neither way.
+export async function paidByClient(admin: any, orgId: string): Promise<Map<string, number>> {
+  const [plans, pkgs, drops, seats, wallet, desk] = await Promise.all([
+    fetchAll(() => admin.from("group_plans").select("client_id, price_at_sale").eq("org_id", orgId).order("id")),
+    fetchAll(() => admin.from("package_instances").select("client_id, price_at_sale").eq("org_id", orgId).order("id")),
+    fetchAll(() => admin.from("drop_ins").select("client_id, price").eq("org_id", orgId).order("id")),
+    fetchAll(() => admin.from("class_bookings").select("client_id, price_egp").eq("org_id", orgId).eq("coverage", "drop_in").is("drop_in_id", null).in("pay_status", ["paid", "refunded"]).order("id")),
+    fetchAll(() => admin.from("wallet_transactions").select("client_id, amount").eq("org_id", orgId).eq("type", "credit").eq("category", "refund").order("id")),
+    fetchAll(() => admin.from("activity_log").select("subject_client_id, amount").eq("org_id", orgId).eq("type", "refund_desk").order("id")),
+  ]);
+  const out = new Map<string, number>();
+  const add = (id: string | null, n: unknown) => { if (id) out.set(id, (out.get(id) ?? 0) + Number(n ?? 0)); };
+  for (const r of plans) add(r.client_id, r.price_at_sale);
+  for (const r of pkgs) add(r.client_id, r.price_at_sale);
+  for (const r of drops) add(r.client_id, r.price);
+  for (const r of seats) add(r.client_id, r.price_egp);
+  for (const r of wallet) add(r.client_id, -Number(r.amount ?? 0));
+  for (const r of desk) add(r.subject_client_id, -Number(r.amount ?? 0));
+  for (const [id, v] of out) out.set(id, Math.max(0, Math.round(v * 100) / 100));
+  return out;
+}
+
 export async function loadClients(admin: any, me: { id: string; org_id: string; role: string }) {
   const fullRoster = me.role === "dept_head" || me.role === "front_desk";
   const canSeeConditions = me.role !== "front_desk";
@@ -63,12 +88,13 @@ export async function loadClients(admin: any, me: { id: string; org_id: string; 
   const mine = new Set(clients.map((c: any) => c.id));
   // Plans that ended in the last 90 days, so "who needs to renew" can be answered.
   const recentCutoff = new Date(Date.now() - 90 * 86400000).toISOString();
-  const [pkgRows, memRows, planRows, endedRows, noteRows] = await Promise.all([
+  const [pkgRows, memRows, planRows, endedRows, noteRows, paid] = await Promise.all([
     fetchAll(() => admin.from("package_instances").select("*").eq("org_id", org).order("purchased_at", { ascending: false }).order("id")),
     fetchAll(() => admin.from("membership_instances").select("*").eq("org_id", org).order("starts_at", { ascending: false }).order("id")),
     fetchAll(() => admin.from("group_plans").select("*").eq("org_id", org).eq("status", "active").order("id")),
     fetchAll(() => admin.from("group_plans").select("*").eq("org_id", org).eq("status", "finished").gte("expires_at", recentCutoff).order("expires_at", { ascending: false }).order("id")),
     canSeeConditions ? fetchAll(() => admin.from("client_notes").select("client_id, conditions").eq("org_id", org).order("client_id")) : Promise.resolve([]),
+    paidByClient(admin, org),
   ]);
 
   const latestPkg = latestPerClient(pkgRows.filter((r) => mine.has(r.client_id)));
@@ -91,6 +117,7 @@ export async function loadClients(admin: any, me: { id: string; org_id: string; 
         ...toClient(cl, canSeeConditions ? (notes.get(cl.id) ?? null) : null, pkg ? toPackageInstance(pkg) : null, membership ? toMembershipInstance(membership) : null),
         groupPlan: plan ? toGroupPlan(plan) : null,
         lastGroupPlan: !plan && endedByClient.has(cl.id) ? toGroupPlan(endedByClient.get(cl.id)) : null,
+        paidTotal: paid.get(cl.id) ?? 0,
       };
     }),
   );
