@@ -159,6 +159,7 @@ import type {
   Sale
 } from "../context.ts";
 import { clientInOrg, rowInOrg } from "../../_shared/org.ts";
+import { paidByClient } from "../../_shared/clientsCore.ts";
 import {
   BookingCollectBody,
   CheckInBody,
@@ -210,6 +211,7 @@ export function register(app: Hono) {
       .gte("expires_at", new Date(Date.now() - 90 * 86400000).toISOString()).order("expires_at", { ascending: false });
     const endedByClient = new Map<string, any>();
     for (const p of ended ?? []) if (!endedByClient.has(p.client_id)) endedByClient.set(p.client_id, p);
+    const paid = await paidByClient(admin(), me.org_id);
     const rows = await Promise.all(
       (clients ?? []).map(async (cl) => {
         const [pkg, membership, conditions] = await Promise.all([
@@ -218,7 +220,7 @@ export function register(app: Hono) {
           canSeeConditions ? conditionsOf(cl.id) : Promise.resolve(null),
         ]);
         const plan = planByClient.get(cl.id);
-        return { ...toClient(cl, conditions, pkg ? toPackageInstance(pkg) : null, membership ? toMembershipInstance(membership) : null), groupPlan: plan ? toGroupPlan(plan) : null, lastGroupPlan: !plan && endedByClient.has(cl.id) ? toGroupPlan(endedByClient.get(cl.id)) : null };
+        return { ...toClient(cl, conditions, pkg ? toPackageInstance(pkg) : null, membership ? toMembershipInstance(membership) : null), groupPlan: plan ? toGroupPlan(plan) : null, lastGroupPlan: !plan && endedByClient.has(cl.id) ? toGroupPlan(endedByClient.get(cl.id)) : null, paidTotal: paid.get(cl.id) ?? 0 };
       }),
     );
     return c.json({ clients: rows });
