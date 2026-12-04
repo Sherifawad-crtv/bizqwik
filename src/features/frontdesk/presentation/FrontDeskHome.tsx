@@ -15,12 +15,13 @@ import { Card } from "../../../design-system/components/Card";
 import { EmptyState } from "../../../design-system/components/EmptyState";
 import { ErrorBanner } from "../../../design-system/components/ErrorBanner";
 import { Icon, type IconName } from "../../../design-system/components/Icon";
+import { IconTile } from "../../../design-system/components/IconTile";
 import { SkyHeader } from "../../../design-system/components/SkyHeader";
 import { listRowClass } from "../../../design-system/components/ListRow";
 import { SectionHeader } from "../../../design-system/components/SectionHeader";
 import { Sheet } from "../../../design-system/components/Sheet";
 import { SheetHeading } from "../../../design-system/components/SheetHeading";
-import { Spinner } from "../../../design-system/components/Spinner";
+import { SkeletonRows } from "../../../design-system/components/Spinner";
 import { Tag, type Tone } from "../../../design-system/components/Tag";
 import { useIsMobile } from "../../../design-system/hooks/useIsMobile";
 import { SectionLink } from "./shared";
@@ -43,18 +44,18 @@ import "./FrontDeskHome.css";
 
 type Modal = "new" | "dropin" | "invite" | "renew";
 
-// Same weight, same size: the three jobs the desk does besides checking in
-// (checking in is the search field above).
+// One row of four jobs besides checking in (checking in is the search field above). Drop-in is white: the most used.
 const ACTIONS: { key: Modal; label: string; icon: IconName }[] = [
-  { key: "dropin", label: "Drop-in pass", icon: "ticket" },
-  { key: "invite", label: "Guest invitation", icon: "gift" },
-  { key: "renew", label: "Renew plan", icon: "tag" },
+  { key: "dropin", label: "Drop-in", icon: "walk-in" },
+  { key: "new", label: "New client", icon: "user-plus" },
+  { key: "invite", label: "Guest pass", icon: "gift" },
+  { key: "renew", label: "Renew", icon: "tag" },
 ];
 
 const CLASS_TAG: Record<Exclude<ClassState, null>, { label: string; tone: Tone }> = {
-  now: { label: "NOW", tone: "paid" },
-  next: { label: "NEXT", tone: "primary" },
-  done: { label: "DONE", tone: "neutral" },
+  now: { label: "Now", tone: "paid" },
+  next: { label: "Next", tone: "next" },
+  done: { label: "Done", tone: "neutral" },
 };
 
 export function FrontDeskHome() {
@@ -96,7 +97,6 @@ export function FrontDeskHome() {
   useSetHeader({ kicker: "FRONT DESK", title: "Today" }, []);
 
   if (!profile) return null;
-  if (!data) return <Spinner />;
 
   // ---- The pieces. A phone stacks them in this order; a desktop puts them in two columns. ----
 
@@ -127,11 +127,11 @@ export function FrontDeskHome() {
                       <Icon name="check" size={18} /> {t("Done")}
                     </span>
                   ) : canEnter ? (
-                    <Button size="md" loading={q?.state === "busy"} onClick={() => quickCheckIn(c)}>
+                    <Button size="sm" loading={q?.state === "busy"} onClick={() => quickCheckIn(c)}>
                       {t("Check in")}
                     </Button>
                   ) : (
-                    <Button variant="secondary" size="md" onClick={() => setPicked(c)}>
+                    <Button variant="soft" size="sm" onClick={() => setPicked(c)}>
                       {t("Options")}
                     </Button>
                   )}
@@ -153,16 +153,16 @@ export function FrontDeskHome() {
   // The day's number, big and light, with the two counts that belong to it. Each is a link to the activity it counts.
   const metric = (
     <div className="bq-frontdesk-front-desk-home-metric">
-      <Link className="bq-frontdesk-front-desk-home-number" to="/activity?show=checkins" aria-label={`${data.todayCheckIns} ${t("checked in today")}`}>
-        <span className="bq-frontdesk-front-desk-home-number-figure tabular">{fmtNum(data.todayCheckIns)}</span>
+      <Link className="bq-frontdesk-front-desk-home-number" to="/activity?show=checkins" aria-label={`${data?.todayCheckIns ?? "–"} ${t("checked in today")}`}>
+        <span className="bq-frontdesk-front-desk-home-number-figure tabular">{data ? fmtNum(data.todayCheckIns) : "–"}</span>
         <span className="bq-frontdesk-front-desk-home-number-label">{t("checked in today")}</span>
       </Link>
       <div className="bq-frontdesk-front-desk-home-chips">
         <Link className="bq-glass-chip bq-hit" to="/activity?show=dropins">
-          <b>{fmtNum(data.todayDropIns)}</b> {t("drop-ins")}
+          <b>{data ? fmtNum(data.todayDropIns) : "–"}</b> {t("drop-ins")}
         </Link>
         <Link className="bq-glass-chip bq-hit" to="/activity?show=now">
-          <b>{fmtNum(data.activeNow)}</b> {t("in the last 2 hours")}
+          <b>{data ? fmtNum(data.activeNow) : "–"}</b> {t("in the last 2 hours")}
         </Link>
       </div>
     </div>
@@ -172,7 +172,7 @@ export function FrontDeskHome() {
   const actions = (
     <div className="bq-frontdesk-front-desk-home-actions">
       {ACTIONS.map((a) => (
-        <Button key={a.key} variant="frost" className="bq-glass-tile bq-scale" onClick={() => (a.key === "dropin" ? openDropIn(false) : setModal(a.key))}>
+        <Button key={a.key} variant={a.key === "dropin" ? "onSky" : "frost"} className="bq-glass-tile bq-scale" onClick={() => (a.key === "dropin" ? openDropIn(false) : setModal(a.key))}>
           <Icon name={a.icon} size={24} />
           {t(a.label)}
         </Button>
@@ -195,16 +195,6 @@ export function FrontDeskHome() {
       </div>
       <div className="bq-frontdesk-front-desk-home-find">
         <div className="bq-frontdesk-front-desk-home-search">{search}</div>
-        <div className="bq-frontdesk-front-desk-home-buttons">
-          <Button variant="onSky" onClick={() => openDropIn(true)}>
-            <Icon name="walk-in" size={18} />
-            {t("Walk-in")}
-          </Button>
-          <Button variant="glass" onClick={() => setModal("new")}>
-            <Icon name="user-plus" size={18} />
-            {t("New client")}
-          </Button>
-        </div>
       </div>
       <div className="bq-frontdesk-front-desk-home-sky-bottom">
         {metric}
@@ -225,9 +215,7 @@ export function FrontDeskHome() {
         <Card className="bq-overflow-hidden" pad="none">
           {attentionRows.map((r, i) => (
             <button key={r.to} type="button" className={cx("bq-plain", listRowClass(i < attentionRows.length - 1, "compact", "bq-frontdesk-front-desk-home-attention-row"))} onClick={() => navigate(r.to)}>
-              <span className="bq-frontdesk-front-desk-home-attention-icon" data-tone={r.icon === "bell" ? "danger" : "warning"}>
-                <Icon name={r.icon} size={18} />
-              </span>
+              <IconTile icon={r.icon} tone={r.icon === "bell" ? "bad" : "warn"} />
               <span className="bq-grow">
                 <span className="bq-frontdesk-front-desk-home-attention-count">{fmtNum(r.n)}</span> {t(r.text)}
               </span>
@@ -242,7 +230,8 @@ export function FrontDeskHome() {
     <section>
       <SectionHeader right={<SectionLink onClick={() => navigate("/bookings")}>{t("All bookings")}</SectionLink>}>{t("Today's classes")}</SectionHeader>
       <Card className="bq-overflow-hidden" pad="none">
-        {today.map(({ cls, state }, i) => (
+        {!classes.data && <SkeletonRows />}
+        {classes.data && today.map(({ cls, state }, i) => (
           <button key={cls.id} type="button" className={cx("bq-plain", listRowClass(i < today.length - 1, "compact", "bq-frontdesk-front-desk-home-class-row"))} onClick={() => setRoster(cls)} data-state={state ?? undefined}>
             <span className="bq-frontdesk-front-desk-home-class-time tabular">{fmtTime(cls.startsAt)}</span>
             <span className="bq-grow">
@@ -253,16 +242,17 @@ export function FrontDeskHome() {
             <Icon className="bq-flip-rtl" name="chevron-right" size={16} />
           </button>
         ))}
-        {today.length === 0 && <EmptyState bare icon="calendar" title={t("No classes today")} body={t("Classes show up here as they're scheduled.")} action={{ label: t("Open full calendar"), onClick: () => navigate("/bookings") }} />}
+        {classes.data && today.length === 0 && <EmptyState bare icon="calendar" title={t("No classes today")} body={t("Classes show up here as they're scheduled.")} action={{ label: t("Open full calendar"), onClick: () => navigate("/bookings") }} />}
       </Card>
     </section>
   );
 
   const recentBlock = (
     <section>
-      <SectionHeader right={<SectionLink onClick={() => navigate("/activity")}>{t("Full activity & logs")}</SectionLink>}>{t("Recent activity")}</SectionHeader>
+      <SectionHeader right={<SectionLink onClick={() => navigate("/activity")}>{t("See all")}</SectionLink>}>{t("Recent activity")}</SectionHeader>
       <Card className="bq-overflow-hidden" pad="none">
-        {data.recent.slice(0, 5).map((r, i, all) => (
+        {!data && <SkeletonRows />}
+        {data?.recent.slice(0, 5).map((r, i, all) => (
           <div key={r.id} className={listRowClass(i < all.length - 1, "compact")}>
             <Avatar name={r.name} size={36} />
             <div className="bq-grow">
@@ -272,7 +262,7 @@ export function FrontDeskHome() {
             <span className="bq-frontdesk-front-desk-home-recent-time">{t(timeAgo(r.at, now))}</span>
           </div>
         ))}
-        {data.recent.length === 0 && (
+        {data && data.recent.length === 0 && (
           <EmptyState bare icon="inbox" title={t("Nothing yet today")} body={t("Check-ins and drop-ins show up here as they happen.")} action={{ label: t("Find a client"), onClick: () => searchRef.current?.focus() }} />
         )}
       </Card>

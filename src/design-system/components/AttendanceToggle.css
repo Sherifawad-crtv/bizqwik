@@ -1,0 +1,19 @@
+/* Styles for AttendanceToggle.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+.bq-attendance {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size-check);
+  height: var(--size-check);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--color-border-primary-default);
+  color: transparent;
+  cursor: pointer;
+  transition: background var(--duration-quick) var(--ease-standard);
+}
+.bq-attendance[data-state="here"] { background: var(--color-text-status-paid-default); box-shadow: none; color: var(--color-text-on-fill-default); }
+.bq-attendance[data-state="no-show"] { background: var(--color-bg-fill-status-danger-default); box-shadow: none; color: var(--color-text-status-danger-default); }
+.bq-attendance:disabled { opacity: 0.45; cursor: default; }

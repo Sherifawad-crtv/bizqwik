@@ -48,3 +48,21 @@ export function Spinner() {
     </div>
   );
 }
+
+/** Placeholder rows for a list inside a card while its data loads: a leading block and two lines each, with a divider between.
+ * Never a full-screen spinner: the rest of the screen paints at once. */
+export function SkeletonRows({ count = 3 }: { count?: number }) {
+  return (
+    <div role="status" aria-busy="true" aria-label="Loading" data-testid="skeleton-rows">
+      {Array.from({ length: count }, (_, i) => (
+        <div key={i} className={i < count - 1 ? "bq-listrow bq-listrow--divider" : "bq-listrow"}>
+          {block(62, 28)}
+          <div className="bq-flex-1 bq-flex bq-col bq-gap-2">
+            {block(i % 2 ? "48%" : "62%", 14)}
+            {block("34%", 10)}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

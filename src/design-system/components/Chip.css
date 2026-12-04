@@ -1,22 +1,39 @@
-/* Chip: a selectable filter or choice. */
+/* Chip: a selectable filter or choice. White pill; selected is ink with white text. */
 .bq-chip {
   flex: none;
-  height: var(--size-control-sm);
-  padding: 0 var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-25);
+  height: var(--size-chip);
+  padding: 0 var(--space-3-5);
   border-radius: var(--radius-full);
   border: 0;
   background: var(--color-bg-surface-primary-default);
   color: var(--color-text-primary-default);
-  font: 700 var(--text-subheadline-size) var(--font-family-body);
+  font: 600 var(--text-detail-size) var(--font-family-body);
   white-space: nowrap;
   cursor: pointer;
-  transition: background var(--duration-quick) var(--ease-standard), color var(--duration-quick) var(--ease-standard), border-color var(--duration-quick) var(--ease-standard);
+  transition: background var(--duration-quick) var(--ease-standard), color var(--duration-quick) var(--ease-standard);
 }
-.bq-chip[aria-pressed="true"] { background: var(--color-bg-fill-accent-default); color: var(--color-bg-fill-primary-active); }
-.bq-chip--sm { height: 32px; font-size: var(--text-caption-1-size); }
+.bq-chip-count { color: var(--color-text-secondary-default); font-variant-numeric: tabular-nums; }
+.bq-chip[aria-pressed="true"], .bq-chip--removable { background: var(--color-bg-fill-inverse-default); color: var(--color-text-on-fill-default); }
+.bq-chip[aria-pressed="true"] .bq-chip-count { color: var(--color-text-on-sky-secondary); }
+.bq-chip--removable { gap: var(--space-2); }
+.bq-chip--sm { height: var(--size-control-md); font-size: var(--text-caption-1-size); }
 
 .bq-chip-group-list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-1-5);
 }
+
+/* One row that scrolls sideways and bleeds to the screen edges (the page pads 16 each side). */
+.bq-chip-group-list--scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin-inline: calc(-1 * var(--space-4));
+  padding-inline: var(--space-4);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.bq-chip-group-list--scroll::-webkit-scrollbar { display: none; }

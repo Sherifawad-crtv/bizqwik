@@ -14,7 +14,8 @@
 
 /* Tones: a status colour pair, set once and read by Tag / StatusBadge. */
 .bq-tone-neutral { --tone-fg: var(--color-text-secondary-default); --tone-bg: var(--color-bg-surface-secondary-default); }
-.bq-tone-primary { --tone-fg: var(--color-bg-fill-primary-active); --tone-bg: var(--color-bg-fill-accent-default); }
+.bq-tone-primary { --tone-fg: var(--color-text-accent-default); --tone-bg: var(--color-bg-fill-accent-tile); }
+.bq-tone-next { --tone-fg: var(--color-text-accent-strong); --tone-bg: var(--color-bg-fill-accent-tag); }
 .bq-tone-logging { --tone-fg: var(--color-text-status-logging-default); --tone-bg: var(--color-bg-fill-status-logging-default); }
 .bq-tone-settled { --tone-fg: var(--color-text-status-settled-default); --tone-bg: var(--color-bg-fill-status-settled-default); }
 .bq-tone-paid { --tone-fg: var(--color-text-status-paid-default); --tone-bg: var(--color-bg-fill-status-paid-default); }

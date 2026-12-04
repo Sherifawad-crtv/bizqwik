@@ -15,7 +15,7 @@
 }
 
 .bq-sheet-meta {
-  font: 400 var(--text-footnote-size) var(--font-family-mono);
+  font: var(--text-footnote-weight) var(--text-footnote-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   margin: var(--space-1) 0 var(--space-4);
 }
@@ -34,12 +34,12 @@
   touch-action: none;
 }
 
+/* The phone sheet sits on the bottom edge, hugs its content and stops 56px under the top of the screen. */
 .bq-sheet-panel {
   position: absolute;
-  left: calc(8px + var(--safe-left));
-  right: calc(8px + var(--safe-right));
-  bottom: 8px;
-  max-height: calc(88svh - 16px);
+  inset-inline: 0;
+  bottom: 0;
+  max-height: calc(100svh - 56px);
   display: flex;
   flex-direction: column;
   touch-action: none;
@@ -48,34 +48,40 @@
 .bq-sheet-panel-inner {
   display: flex;
   flex-direction: column;
+  gap: var(--space-3-5);
   min-height: 0;
-  background: var(--color-bg-surface-primary-default);
-  border-radius: var(--radius-sheet);
-  border: var(--border-outline);
-  box-shadow: var(--shadow-float);
-  padding: var(--space-2) var(--space-5) var(--space-5);
+  background: var(--color-bg-canvas-default);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  box-shadow: var(--shadow-sheet);
+  padding: var(--space-2-5) var(--space-4) max(var(--space-8-5), calc(var(--space-4) + var(--safe-bottom)));
 }
 
 .bq-sheet-grabber {
-  padding: var(--space-2) 0 var(--space-4);
+  padding: 0 0 var(--space-0-5);
   cursor: grab;
   touch-action: none;
   flex: none;
 }
 
 .bq-sheet-grabber-bar {
-  width: 44px;
+  width: 40px;
   height: 5px;
   border-radius: var(--radius-full);
   background: var(--color-border-primary-default);
   margin: 0 auto;
 }
 
+/* What is inside a sheet is stacked with the same gap as the panel itself. */
 .bq-sheet-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+.bq-sheet-scroll > *, .bq-sheet-dialog-panel > * { min-width: 0; flex: none; }
 
+/* Tablet and desktop: a centred dialog, 560 wide. */
 .bq-sheet-dialog-root {
   position: fixed;
   inset: 0;
@@ -88,18 +94,27 @@
 }
 
 .bq-sheet-dialog-panel {
+  width: min(var(--size-sheet-mid), 90vw);
   max-height: 88vh;
   overflow-y: auto;
-  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
+  padding: var(--space-5) var(--space-4) var(--space-6);
+  background: var(--color-bg-canvas-default);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-sheet);
 }
 
-/* placement="side": docked to the right edge, full height, floating a little off it. */
+/* placement="side": docked to the inline-end edge, full height, 440 wide, no gap around it. */
 .bq-sheet-dialog-root--side {
   justify-content: flex-end;
   align-items: stretch;
 }
 
 .bq-sheet-dialog-panel--side {
+  width: min(var(--size-sheet-side), 100vw);
   max-height: none;
-  margin: var(--space-3);
+  border-radius: var(--radius-sheet) 0 0 var(--radius-sheet);
 }
+[dir="rtl"] .bq-sheet-dialog-panel--side { border-radius: 0 var(--radius-sheet) var(--radius-sheet) 0; }

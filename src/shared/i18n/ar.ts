@@ -6,7 +6,7 @@ export const AR: Record<string, string> = {
   // Desk
   "Find a client or scan": "ابحث عن عميل أو امسح الكود", "Walk-in": "زيارة بدون حجز", "New client": "عميل جديد", "+ New client": "+ عميل جديد",
   "checked in today": "حضور اليوم", "drop-ins": "زيارات فردية", "in the last 2 hours": "في آخر ساعتين",
-  "Drop-in pass": "زيارة فردية", "Guest invitation": "دعوة ضيف", "Renew plan": "تجديد اشتراك",
+  "Drop-in pass": "زيارة فردية", "Guest pass": "دعوة ضيف", "See all": "عرض الكل", "Now": "الآن", "Next": "التالية", "Clear": "مسح", "Guest invitation": "دعوة ضيف", "Renew plan": "تجديد اشتراك",
   "Today's classes": "حصص اليوم", "All bookings": "كل الحجوزات", "No classes today": "لا توجد حصص اليوم", "Classes show up here as they're scheduled.": "تظهر الحصص هنا فور جدولتها.", "Open full calendar": "افتح التقويم كاملاً",
   "Needs attention": "يحتاج متابعة", "Recent activity": "آخر النشاط", "Full activity & logs": "كل النشاط والسجلات", "Nothing yet today": "لا شيء حتى الآن اليوم", "Find a client": "ابحث عن عميل",
   "Check-ins and drop-ins show up here as they happen.": "يظهر الحضور والزيارات الفردية هنا فور حدوثها.",

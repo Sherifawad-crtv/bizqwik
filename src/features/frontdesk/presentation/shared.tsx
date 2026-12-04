@@ -1,6 +1,5 @@
 import { Button } from "../../../design-system/components/Button";
 import type { ReactNode } from "react";
-import { Icon } from "../../../design-system/components/Icon";
 import "./shared.css";
 
 
@@ -9,8 +8,8 @@ import "./shared.css";
  * `right` of SectionHeader), never stranded under its list. */
 export function SectionLink({ children, onClick }: { children: ReactNode; onClick: () => void }) {
   return (
-    <Button variant="quiet" size="md" onClick={onClick}>
-      {children} <Icon name="chevron-right" size={16} />
+    <Button variant="quiet" size="sm" className="bq-frontdesk-shared-section-link" onClick={onClick}>
+      {children}
     </Button>
   );
 }

@@ -9,3 +9,9 @@
   text-align: left;
 }
 
+
+/* The link opposite a section title: 13.5/700 violet text, no pill, no chevron. */
+.bq-frontdesk-shared-section-link {
+  padding: 0;
+  font: 700 var(--text-detail-size) var(--font-family-body);
+}

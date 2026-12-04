@@ -37,3 +37,19 @@ export function useIsNarrowPhone(): boolean {
 
   return narrow;
 }
+
+// Below this a sheet is a bottom sheet; from here up (tablet) it is a centred dialog, and on desktop it can dock as a side sheet.
+const PHONE_BREAKPOINT = 768;
+
+export function useIsPhone(): boolean {
+  const [phone, setPhone] = useState(() => (typeof window === "undefined" ? false : window.innerWidth < PHONE_BREAKPOINT));
+
+  useEffect(() => {
+    const onResize = () => setPhone(window.innerWidth < PHONE_BREAKPOINT);
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  return phone;
+}

@@ -1,11 +1,9 @@
-/* Tag: a small square label (Kids, a location, OFF SALE). */
+/* Tag: a small pill label (Kids, a location, Next, Off sale). Sentence case, UI font, no dot. */
 .bq-tag {
   display: inline-flex;
   align-items: center;
   flex: none;
-  font: 700 var(--text-label-size) var(--font-family-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 700 var(--text-caption-2-size)/1 var(--font-family-body);
   white-space: nowrap;
   border-radius: var(--radius-chip);
   padding: var(--space-1) var(--space-2);
@@ -13,16 +11,15 @@
   background: var(--tone-bg, var(--color-bg-surface-secondary-default));
 }
 
-/* StatusBadge: a pill with a dot that says what state something is in. */
+/* StatusBadge: a pill with a dot that says what state something is in (Active, Ending soon, Expired…). */
 .bq-badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1-5);
+  gap: var(--space-1-25);
   flex: none;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-full);
-  font: 700 var(--text-caption-2-size) var(--font-family-mono);
-  letter-spacing: 0.08em;
+  font: 700 var(--text-caption-2-size)/1 var(--font-family-body);
   white-space: nowrap;
   color: var(--tone-fg);
   background: var(--tone-bg);

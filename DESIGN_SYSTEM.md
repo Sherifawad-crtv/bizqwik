@@ -78,7 +78,8 @@ The state is always written, even when it's `default`.
 |---|---|
 | `--color-bg-canvas-default` | page background |
 | `--color-bg-canvas-translucent` / `-translucent-strong` | title bar / sticky header over scrolling content |
-| `--color-bg-surface-primary-default` | cards, sheets, floating containers |
+| `--color-bg-surface-primary-default` | cards, groups, fields and chips: white |
+| `--color-bg-surface-sidebar-default` | the desktop sidebar |
 | `--color-bg-surface-secondary-default` | inner fills: segmented tracks, search fields, neutral tags |
 | `--color-bg-surface-glass-default` | frosted tab bar |
 | `--color-bg-sky-top` / `-middle` / `-low` / `-glow` (+ `-muted-*`) | the violet sky of a `SkyHeader` (grey for a plan that has ended) |
@@ -86,7 +87,12 @@ The state is always written, even when it's `default`.
 | `--color-bg-fill-on-sky-default` | the solid white button on the sky |
 | `--color-text-on-sky-default` / `-secondary` | text on the sky |
 | `--color-bg-fill-primary-default` / `-active` | primary button, active control, chart bars / pressed |
+| `--color-bg-fill-warning-strong` | amber fill for the ending-soon ring arc and bar |
 | `--color-bg-fill-accent-default` / `-selected` / `-active` / `-strong` | soft brand tints / selected item / highlighted band / decorative light brand |
+| `--color-bg-fill-accent-tile` / `-tag` | icon tiles, soft buttons and info banners (#F3F1FF) / the Next tag, recommended tag and avatars (#E7E3FF) |
+| `--color-bg-fill-primary-disabled` | a primary button that is not ready (pale violet) |
+| `--color-bg-fill-danger-strong` | a destructive button: solid red |
+| `--color-bg-fill-inverse-default` | a selected filter chip: ink with white text |
 | `--color-bg-overlay-default` / `-dim` / `-photo` | sheet scrim / screen underneath a push / fade over a photo |
 | `--color-text-primary-default` / `secondary` / `tertiary` | text: primary, secondary, tertiary (icons: `--color-icon-*`) |
 | `--color-text-on-fill-default` | text on a primary fill |
@@ -100,7 +106,7 @@ accent, `status-danger` → danger). Use the business name where the screen mean
 that business state.
 
 **Tones** (`bq-tone-<name>` sets `--tone-fg` / `--tone-bg`): `neutral`, `primary`,
-`logging`, `settled`, `paid`, `danger`, `frozen`. Tag and StatusBadge take a tone.
+`logging`, `settled`, `paid`, `danger`, `frozen`, and `next` (the Next class tag). Tag and StatusBadge take a tone. `frozen` and `neutral` are both grey: No plan and Frozen.
 
 **Brand theme:** every brand colour points at `--primitive-color-brand-*`.
 `setBrandColor("#hex")` (`design-system/theme.ts`) recolours the whole app;
@@ -123,15 +129,18 @@ Screens pick a role, never a pixel size. Each role has `--text-<role>-size` and
 | Subheadline | 14 / 500 | `bq-text-subheadline` | secondary lines |
 | Footnote | 13 / 500 | `bq-text-footnote` | small print |
 | Caption 1 / 2 | 12 / 11, 500 | `bq-text-caption-1` / `-2` | captions |
-| Label | 11 / 700 mono, uppercase | `bq-label` | MONTH TOTAL · EGP |
-| Meta | 13 / 400 mono | `bq-meta` | mono, for labels and numbers only |
+| Label | 13 / 600 Urbanist, sentence case | `bq-label` | field labels and card labels |
+| Section label | 10.5 / 400 Space Mono, uppercase, .08em | `bq-section-label` | day headers, sheet eyebrows and table headers **only**. Arabic: Readex Pro 600, no tracking |
+| Meta | 13 / 500 Urbanist, tabular figures | `bq-meta` | meta lines and numbers |
 | Note | 13 / 400 body | `bq-note` | a sentence or meta line under a title (sans) |
 | Stat XL / Hero / LG / MD / SM | 56 / 48 / 30 / 24 / 20, 800 | `bq-stat-xl / lg / md / sm`, `--text-stat-hero-*` | big numbers (Hero: a screen's main money figure) |
 | Stat Display / Display LG | 84 / 120, 300 (light) | `--text-stat-display-*`, `--text-stat-display-lg-*` | the one big light number on a sky (checked in today) |
 
-Fonts: `--font-family-body` (Urbanist) for words, `--font-family-mono` (Space
-Mono) for labels, meta and figures. `tabular` for figures that must not change
-width.
+Fonts: `--font-family-body` (Urbanist) for all UI text, Readex Pro for Arabic,
+`--font-family-mono` (Space Mono) **only** for the section label (day headers,
+sheet eyebrows, table headers). Monospace appears nowhere else: no tabs, segmented
+controls, badges, tags, times, chips or field labels. `tabular` for figures that
+must not change width.
 
 ### Spacing
 
@@ -140,7 +149,8 @@ A 4px grid. Every gap, padding and margin uses one of these:
 | Step | px | For |
 |---|---|---|
 | `--space-px` | 1 | hairline: a 1px gap that shows a grid line |
-| `--space-0-5` / `--space-1-5` | 2 / 6 | half-steps for tight gaps inside small parts (pills, labels) |
+| `--space-0-5` / `-0-75` / `-1-25` / `-1-5` | 2 / 3 / 5 / 6 | half-steps for tight gaps inside small parts (pills, segmented track, labels) |
+| `--space-2-5` / `-2-75` / `-3-5` / `-4-5` / `-8-5` | 10 / 11 / 14 / 18 / 34 | the handover's own steps: sheet top padding and gap, banner padding, card and row padding, sheet bottom padding |
 | `--space-1` · `-2` · `-3` · `-4` · `-5` · `-6` · `-8` | 4 · 8 · 12 · 16 · 20 · 24 · 32 | everyday spacing |
 | `--space-10` · `-12` · `-16` · `-24` | 40 · 48 · 64 · 96 | page-level layout (desktop margins, big hero padding) |
 
@@ -151,12 +161,17 @@ A value between two steps goes to the nearest one; a tie goes to the multiple of
 
 | Token | px | Kind |
 |---|---|---|
-| `--radius-card` | 28 | every surface on a page: cards, tiles, charts, hero, list cards |
-| `--radius-sheet` | 40 | bottom sheets (20 padding inside) |
-| `--radius-item` | 20 | fields, notices, thumbnails inside a sheet or standing alone (40 − 20) |
-| `--radius-chip` | 8 | small tags, icon boxes inside cards, calendar blocks (28 − 20) |
-| `--radius-bar` | 4 | the rounded end of a bar in a bar chart |
-| `--radius-button` | 24 | buttons (a 48px button is a full pill) |
+| `--radius-card` | 20 | every surface on a page: cards, tiles, charts, hero, list cards |
+| `--radius-panel` | 22 | desktop cards, tables and side panels |
+| `--radius-sheet` | 32 | top corners of bottom sheets |
+| `--radius-item` | 16 | fields, payment tiles, inner tiles |
+| `--radius-row` | 18 | picker rows, nudges, mini stats |
+| `--radius-banner` | 14 | error, info and success banners |
+| `--radius-tile` / `-tile-sm` | 12 / 10 | icon tiles (36 and 30) |
+| `--radius-skeleton` / `-segment` | 8 / 3 | loading skeletons / usage meter segments |
+| `--radius-chip` | 999 | chips, badges and tags are pills |
+| `--radius-bar` | 999 | progress bars |
+| `--radius-button` | 999 | all buttons are pills |
 | `--radius-float` | 32 | floating action container (button 24 + padding 8) |
 | `--radius-full` | 999 | pills, circles, avatars, switches, the tab bar |
 
@@ -164,10 +179,17 @@ A value between two steps goes to the nearest one; a tie goes to the multiple of
 
 | Token | px | Use |
 |---|---|---|
-| `--size-control` | 48 | height of a standard button, and of controls that sit beside one |
+| `--size-button` / `-secondary` / `-tall` | 54 / 50 / 60 | primary button / secondary button / two-line primary (action + consequence) |
+| `--size-control` | 52 | height of text fields and selects |
 | `--size-control-md` | 40 | the action button in a panel header, and what sits in a row with it |
-| `--size-control-sm` | 36 | compact controls: chips, icon buttons, small pill buttons |
+| `--size-control-sm` | 38 | compact controls: small buttons, icon buttons |
+| `--size-sheet-mid` | 560 | centred sheet on a tablet (768–1023px) |
+| `--size-sheet-side` | 440 | side sheet on a desktop: every sheet opens from the inline-end edge |
 | `--size-touch` | 44 | smallest size of anything tappable |
+| `--size-chip` / `--size-search` | 36 / 46 | filter chip height / search field height (50 on the sky) |
+| `--size-tile` / `-tile-sm` / `-tile-lg` | 36 / 30 / 48 | icon tiles: rows, history rows, empty states |
+| `--size-close` / `--size-check` / `--size-radio` / `--size-success` | 32 / 34 / 24 / 76 | sheet ✕ and back circle / attendance circle / radio ring / success circle |
+| `--size-row` / `-row-option` / `-who` / `-meter` | 56 / 60 / 64 / 8 | list row, option row and picker row minimum heights / usage meter segment height |
 | `--size-control-lg` | 56 | height of a prominent action on a desktop page (the desk's quick-action tiles) |
 | `--size-page` | 1440 | widest a desktop page's content gets; beyond it the page stays this wide and is centred (set once, in the shell) |
 | `--size-panel` | 430 | width of the client profile panel beside the clients table |
@@ -213,6 +235,8 @@ fade (`useReducedMotion`), never nothing.
 | `--shadow-raised` | small floating control (pull-to-refresh) |
 | `--shadow-lifted` | a card picked up / floating while scrolling |
 | `--shadow-thumb` | switch knob |
+| `--shadow-sheet` | the bottom sheet and side sheet |
+| `--shadow-segment` | the selected option of a segmented control |
 | `--shadow-fab` / `--shadow-cta` | brand glow under the FAB / a big call to action |
 | `--shadow-glass-highlight` | inner top highlight of the frosted tab bar (not used: frosted surfaces carry no highlight line) |
 | `--shadow-glass` | what lifts a frosted glass surface (chips, glass buttons, quick-pass tiles) |
@@ -227,7 +251,7 @@ Cards don't have shadows.
 
 | I need | Use | Notes |
 |---|---|---|
-| A card / any surface on a page | `Card` (`pad="sm"/"md"/"lg"/"none"`, `clip`) or `cardClass()` for a non-div | no stroke, radius 28 |
+| A card / any surface on a page | `Card` (`pad="sm"/"md"/"lg"/"none"`, `clip`) or `cardClass()` for a non-div | no stroke, radius 20 (22 on desktop panels) |
 | A card with a small label and sub-line on top | `SectionCard` | Overview / Accounting sections |
 | A list of rows | `<Card pad="none" clip>` + `ListRow` (`divider`, `density="compact"`) or `listRowClass()` | last row: `divider={false}` |
 | A list whose rows are added / removed | wrap rows in `MotionList` | rows grow in and fold away |
@@ -237,18 +261,20 @@ Cards don't have shadows.
 | A sub-page's main buttons | `useFloatingActions(<Button…/>)` | `shared/screen/`; they float in the tab bar's place |
 | A collapsible section | `Reveal` | |
 | Loading: whole screen / part of one | `Spinner` (skeleton) / `InlineSpinner` | content fades in automatically |
+| Loading: the rows of a list in a card (the rest of the screen is already there) | `SkeletonRows` (`count`) | never a full-screen spinner |
 | Nothing to show yet | `EmptyState` | `compact` for a section inside a page: one short line and one primary button, no tall box; leave it off when the empty state is the page's only content |
-| A form or action error | `ErrorBanner` (or class `bq-error`) | |
+| A form or action error / an info or success note | `ErrorBanner` (`tone` error / info / success) or class `bq-error` | radius 14, 18 px icon |
 
 ### Controls
 
 | I need | Use | Notes |
 |---|---|---|
-| A button | `Button` (`variant` primary / secondary / quiet / danger; on a `SkyHeader`: `onSky` solid white, `glass` light frosted, `frost` strong frosted; `size`, `fullWidth`, `loading`) | never style a `<button>` by hand. A button that is working (saving, sending, checking in) gets `loading`: it keeps its label and size, shows a spinner over it and can't be pressed again. Never swap its label for "Saving…" or "…" |
+| A button | `Button` (`variant` primary / secondary (white, on the canvas) / tonal (grey, on white) / soft (violet tint) / quiet (violet text) / danger (solid red); on a `SkyHeader`: `onSky` solid white, `glass` light frosted, `frost` strong frosted; `size` sm 38 / md / tall 60; `sub` adds the second line ("Uses 1 class"); `fullWidth`, `loading`) | never style a `<button>` by hand. A button that is working (saving, sending, checking in) gets `loading`: it keeps its label and size, shows a spinner over it and can't be pressed again. Never swap its label for "Saving…" or "…" |
 | An icon-only round button | `IconButton` (`icon`, `label`, `tone`; `tone="glass"` on a `SkyHeader`) | `label` is required |
 | An editor with several fields (a plan, a PT bundle) | `BuilderPage` (`sections`, `onSave`, success props) | a bottom sheet on a phone; on desktop a full page with Close and Save on top and a section nav on the left |
 | Everything you can do to a list row (edit, duplicate, delete) | `RowMenu` | the "⋯" at the end of the row; `items` with `danger` last and red; pair delete with `ConfirmSheet`; never an inline trash icon |
-| A selectable filter / choice | `Chip` (+ `ChipGroup`) | `size="sm"` for dense rows |
+| A selectable filter / choice | `Chip` (`count` after the label) + `ChipGroup` (`scroll`: one row that scrolls sideways) | `size="sm"` for dense rows |
+| A filter that is already applied (Ending soon ✕) | `RemovableChip` | dark; the ✕ takes it away |
 | How much of a plan is left, on a client card (ring with a short text inside) | `PlanRing` (`value` 0–1, `text`, `tone`) | follows the reading direction |
 | A small frosted pill on the sky (a count with a label) | class `bq-glass-chip`; quick-pass tile: `Button variant="frost"` + class `bq-glass-tile` | fill + blur + soft shadow, no stroke |
 | How much of a plan or a pack is left (thin progress bar) | `CapacityBar` | `value` 0–1, `tone="warning"` when nearly out |
@@ -268,7 +294,17 @@ Cards don't have shadows.
 |---|---|---|
 | A bottom sheet (dialog on desktop) | `Sheet` | drag to dismiss, "Discard changes?" built in; `placement="side"` docks it to the right on desktop (a client's details); `useSheetSaved()` for a form that stays open after saving, so closing it doesn't ask to discard |
 | "Are you sure?" | `ConfirmSheet` | `recap` (label/value rows) shows what will happen before the button; `cancelLabel` for translated screens |
-| A sheet's heading (title, optional kicker over it) | `SheetHeading` | |
+| A sheet's heading (avatar or back arrow, title, sub line or badge, ✕) | `SheetHeading` (`lead`, `sub`, `badge`, `onBack`, `onClose`, `kicker`) | the ✕ replaces every Cancel button; pass translated `closeLabel` / `backLabel` |
+| Why something can't be done (calm, never red) | `ReasonCard` (`icon`, `title`, `detail`) | "Her 10-Class Bundle is used up" |
+| The one thing we recommend, with its button | `RecommendedOption` (`tag`, `title`, `detail`, `price`, `cta`, `ctaSub`) | the button states the price: "Renew · 600 EGP" |
+| Other ways in / a list of choices | `OptionList` + `OptionRow` (`icon`, `title`, `detail`; `selected` makes it a radio row with `price`) | a way in has a chevron; a choice has a ring |
+| "Who's it for?" / any choose-one line in a sheet | `PickerRow` (`lead`, `label`, `value`, `placeholder`, `changeLabel`) | |
+| An icon in a small rounded square | `IconTile` (`tone`, `size`) | the start of a row or card |
+| How many classes or sessions are left | `UsageMeter` (`total`, `left`, `using`) | one segment each: left, this visit, used |
+| A gentle amber prompt with one button | `Nudge` (`title`, `sub`, `action`) | "Ends in 3 days · Renew" |
+| Three small facts side by side | `MiniStats` (`items`) | show only numbers the backend returns |
+| The circle that marks someone here | `AttendanceToggle` (`state`, `onToggle`, `label`) | empty, here (green), no-show (red) |
+| Someone waiting for a seat | `WaitlistRow` (`position`, `name`, `detail`, `bookLabel`, `onBook`) | in joining order |
 | A done tick at the end of a save | `SheetSuccessIcon` + `useSheetSuccess` (`quiet` for routine edits) | |
 
 ### Data display
@@ -284,7 +320,7 @@ Cards don't have shadows.
 | Horizontal bars with a label, a value and a share | `BarList` (`items`) | "Where the money came from" |
 | The violet block that opens a founder screen | `GradientHeader` + `HeaderChip` | text on it is white; one big number and chips |
 | Previous / next month with the month between | `MonthSwitcher` (`label`, `onPrev`, `onNext`, `canNext`) | Team, a coach's profile |
-| A small square label | `Tag` (`tone`) | Kids, location, OFF SALE |
+| A small pill label | `Tag` (`tone`) | Kids, location, Off sale, Next |
 | A state with a dot | `StatusBadge` (`tone`) | ready-made ones in shared (below) |
 | A person | `Avatar` | |
 | An icon | `Icon` | Solar icons, `name` from `IconName` |
@@ -336,7 +372,7 @@ stay in their feature until a second feature needs them.
 
 `bq-card(--sm/md/lg/clip)`, `bq-listrow(--compact/--divider)`, `bq-plain`,
 `bq-tag`, `bq-badge`, `bq-tone-*`, `bq-iconbtn(--danger/neutral/plain)`,
-`bq-chip`, `bq-stat-xl/lg/md/sm`, `bq-text-*`, `bq-label`, `bq-meta`, `bq-note`, `bq-title`,
+`bq-chip`, `bq-stat-xl/lg/md/sm`, `bq-text-*`, `bq-label`, `bq-section-label`, `bq-meta`, `bq-note`, `bq-title`,
 `bq-h2`, `bq-h3`, `bq-grow`, `bq-stack`, `bq-panel`, `bq-error`, `bq-btn*`,
 press: `bq-scale`, `bq-still`, `bq-hit`, `bq-row`.
 
@@ -371,21 +407,29 @@ height, a width that animates, a colour from data).
   tab) have no tab bar: a sticky **Back** on the title's line, and their main
   actions float at the bottom (`useFloatingActions`).
 - Tabs switch with a fade; going deeper slides in; Back slides out.
-- One primary action per screen; destructive actions go through `ConfirmSheet`.
+- One primary action per screen and per sheet; destructive actions go through `ConfirmSheet`.
+- **Sheets:** a bottom sheet on a phone, a centred 560px sheet on a tablet, a 440px side sheet on a desktop, for every sheet. The heading has a ✕ (and a back arrow on inner steps). **No Cancel buttons** under actions: close with ✕, swipe or tap outside. Alternatives to the primary action are an option list, not more buttons.
+- **Buttons are pills.** Primary 54px violet with `--shadow-cta`; secondary 50px (white on canvas, n150 on white); quiet; danger red; small 38px; tall 60px with a consequence line ("Check in Omar / Uses 1 class"). A button that charges states the amount and method.
+- **Chips:** one row that scrolls sideways and never wraps; selected = ink fill with white text; the count follows the label in secondary text.
+- **Status badge:** sentence case (Active, Ends in 5 days, PT only · 12 left, Frozen, Expired, No plan), a dot in `currentColor`; green = active, amber = ending soon, red = expired / errors / refunds, grey = no plan / frozen.
+- **Colour:** violet is the brand accent only. Statuses use `success` (green), `warning` (amber) and `danger` (red); "ending soon" is always `warning`, never accent. No teal.
+- **Business states are calm:** a normal state (no sessions left, frozen, plan ended) uses a neutral reason card, never red. Red is for errors and refunds.
+- **Recommend from data and offer the next step:** a blocked check-in recommends the last plan ("Same as last time"); after a sale, offer "Check them in".
+- **Layouts:** phone (< 768), tablet (768–1023: phone navigation with the floating tab bar and sheets, two-column content, sky full width) and desktop (≥ 1024).
 - Money figures are `tabular`; changing figures use `Num`.
 - **A button that needs input stays disabled until the input is valid** (drop-in,
   guest invitation, new client steps, refund, invite to app, assign coach, sell
-  plan or package). Say why only when it isn't obvious (an email that is taken
-  or malformed, a refund above the limit); an empty field explains itself. The
-  check still runs on submit. Buttons that need no input (check-in, Arrived,
-  confirmations, Back, Cancel) are never disabled for lack of it. Server errors
+  plan or package). **Always show the first unmet rule under a disabled button**
+  ("Choose a class", "Enter an amount", an email that is taken or malformed, a
+  refund above the limit). The check still runs on submit. Buttons that need no input (check-in, Arrived,
+  confirmations, Back) are never disabled for lack of it. Server errors
   still show in an `ErrorBanner`.
 
 ---
 
 ### Vocabulary (coach and client screens)
 
-One word per idea, everywhere: **Group** and **Private** (never "PT" or "1:1" in headings); package states **Active**, **Low**, **Expired**, **Exhausted**, **No plan**; the filter chip for the last two is "Expired + exhausted". Sentences are sans (`bq-note`); mono is for labels and numbers only. `QrScanner` takes `manual` for typing a code when the camera fails; `OverviewCards` takes `strip` for one scrolling row on a phone.
+One word per idea, everywhere: **Group** and **Private** (never "PT" or "1:1" in headings); package states **Active**, **Low**, **Expired**, **Exhausted**, **No plan**; the filter chip for the last two is "Expired + exhausted". Sentences are sans (`bq-note`); mono is only for the section label (`bq-section-label`). `QrScanner` takes `manual` for typing a code when the camera fails; `OverviewCards` takes `strip` for one scrolling row on a phone.
 
 ## Adding a component
 

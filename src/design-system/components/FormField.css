@@ -1,44 +1,61 @@
 /* Styles for FormField.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
+/* Field: the label sits over the input (13/600 secondary), the input is a white 52 px box, no outline; focus is a 2 px violet ring. */
 .bq-form-field-text-field-label {
-  display: block;
-  background: var(--color-bg-surface-secondary-default);
-  border: var(--border-outline);
-  border-radius: var(--radius-item);
-  padding: var(--space-2) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  min-width: 0;
 }
+.bq-form-field-text-field-label > .bq-label { padding: 0 var(--space-1); }
 
 .bq-form-field-text-field-input {
   display: block;
   width: 100%;
+  min-width: 0;
+  height: var(--size-control);
   border: 0;
-  background: none;
+  border-radius: var(--radius-item);
+  background: var(--color-bg-surface-primary-default);
   outline: none;
-  font: 600 var(--text-callout-size) var(--font-family-body);
+  font: var(--text-callout-weight) var(--text-callout-size) var(--font-family-body);
   color: var(--color-text-primary-default);
-  padding: var(--space-0-5) 0 0;
+  padding: 0 var(--space-4);
 }
+.bq-form-field-text-field-input::placeholder { color: var(--color-text-tertiary-default); }
+.bq-form-field-text-field-input:focus { box-shadow: 0 0 0 2px var(--color-bg-fill-primary-default); }
 
 .bq-form-field-select-field-trigger {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
   width: 100%;
-  text-align: left;
-  background: var(--color-bg-surface-secondary-default);
-  border: var(--border-outline);
+  text-align: start;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.bq-form-field-select-field-trigger > .bq-label { padding: 0 var(--space-1); }
+.bq-form-field-select-field-box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--size-control);
+  padding: 0 var(--space-4);
   border-radius: var(--radius-item);
-  padding: var(--space-2) var(--space-4);
+  background: var(--color-bg-surface-primary-default);
 }
 
 .bq-form-field-select-field-value {
-  font: 600 var(--text-callout-size) var(--font-family-body);
+  font: var(--text-callout-weight) var(--text-callout-size) var(--font-family-body);
 }
 
 .bq-form-field-select-field-option {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  text-align: left;
-  border: var(--border-outline);
+  text-align: start;
+  border: 0;
   border-radius: var(--radius-item);
   padding: var(--space-4) var(--space-4);
   cursor: pointer;

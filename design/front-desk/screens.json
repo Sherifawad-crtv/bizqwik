@@ -1,0 +1,769 @@
+[
+ {
+  "id": "A1",
+  "flow": "Desk",
+  "name": "Desk \u00b7 default",
+  "notes": "Order on phone: sky (greeting, search as the hero, today's number, one row of 4 actions), Today's classes, Needs attention (only when there is something), Recent activity (5 latest). Avatar opens Account. The number and both chips open Activity filtered to that set. Was 6 competing entry points (search + Walk-in + New client + Drop-in pass + Guest invitation + Renew plan); Walk-in and Drop-in pass opened the same sheet, so they are one \"Drop-in\" action now (white = most used).",
+  "kind": "phone"
+ },
+ {
+  "id": "A2",
+  "flow": "Desk",
+  "name": "Desk \u00b7 searching",
+  "notes": "Typing shows up to 6 matches under the field. Status good / ending / PT \u2192 \"Check in\" (one tap; turns into \u2713 Done with the sessions-left note). Expired, no plan, frozen or no sessions \u2192 \"Options\" opens the Check-in sheet. The \u2715 in the field clears it. A failed quick check-in shows the error banner under that row.",
+  "kind": "phone"
+ },
+ {
+  "id": "A2b",
+  "flow": "Desk",
+  "name": "Desk \u00b7 search, already in today",
+  "notes": "The one-tap Check in in search is where accidental doubles happen (Farida, 8:44 and 8:53 PM). If the client already checked in today, the row says when and by whom and the button turns into a quiet \u201cAgain\u201d (it still works: every real visit counts).",
+  "kind": "phone"
+ },
+ {
+  "id": "A3",
+  "flow": "Desk",
+  "name": "Desk \u00b7 no match",
+  "notes": "\"+ New client\" opens the New client sheet.",
+  "kind": "phone"
+ },
+ {
+  "id": "A4",
+  "flow": "Desk",
+  "name": "Desk \u00b7 quiet day",
+  "notes": "Needs attention is hidden when nothing is ending or expired. \"Find a client\" focuses the search field.",
+  "kind": "phone"
+ },
+ {
+  "id": "A5",
+  "flow": "Desk",
+  "name": "Desk \u00b7 loading",
+  "notes": "The shell, sky, search and buttons paint at once; numbers show \u2013 and lists show skeleton rows. No full-screen spinner.",
+  "kind": "phone"
+ },
+ {
+  "id": "A1b",
+  "flow": "Desk",
+  "name": "Desk \u00b7 full scroll",
+  "notes": "Full length of the default Desk. Bottom padding 132 px keeps the last row clear of the navbar.",
+  "kind": "phone",
+  "h": 1560
+ },
+ {
+  "id": "B1",
+  "flow": "Check-in",
+  "name": "Ready to check in",
+  "notes": "One decision, one button. The header says who; the card says why they can come in; the button names the person so the desk never checks in the wrong client. Close with \u2715, swipe down or tap outside \u2014 no Cancel button competing with the action.",
+  "kind": "phone"
+ },
+ {
+  "id": "B1d",
+  "flow": "Check-in",
+  "name": "Ready \u00b7 already in today",
+  "notes": "New guard (decision 13): if this client already checked in today, say when and by whom before a second check-in. Prevents the accidental double check-ins seen in the data (Farida, 8:44 and 8:53 PM). Every visit still counts if it's real.",
+  "kind": "phone"
+ },
+ {
+  "id": "B2",
+  "flow": "Check-in",
+  "name": "Ready \u00b7 class bundle",
+  "notes": "The cost of the visit is shown, not described: the lighter segment is the class this check-in uses. Same pattern for PT-only clients (sessions).",
+  "kind": "phone"
+ },
+ {
+  "id": "B3",
+  "flow": "Check-in",
+  "name": "Can't check in \u00b7 used up",
+  "notes": "Was: red error box, the same fact three times, four stacked buttons and Cancel. Now: a calm reason (it's a normal sale moment, not an error), one recommended path pre-filled with the plan they had and its price, and the other ways in as a quiet list. PT packages live inside \u201cChoose another plan\u201d \u2014 at the counter they're rare.",
+  "kind": "phone",
+  "h": 900
+ },
+ {
+  "id": "B3b",
+  "flow": "Check-in",
+  "name": "Renew \u00b7 pay",
+  "notes": "Second step inside the same sheet (back arrow, not a new sheet). Wallet shows because the member is known. The button repeats amount and method so the desk reads them before charging.",
+  "kind": "phone"
+ },
+ {
+  "id": "B3c",
+  "flow": "Check-in",
+  "name": "Renewed \u2192 check in",
+  "notes": "The sale doesn't dump the desk back at the start: the next obvious step is offered at once. Blocked \u2192 checked in takes 3 taps (Renew \u00b7 Charge \u00b7 Check in), down from 6+ today.",
+  "kind": "phone"
+ },
+ {
+  "id": "B3d",
+  "flow": "Check-in",
+  "name": "Choose another plan",
+  "notes": "All plans visible as a list with prices instead of a dropdown, so the desk can read options out to the client. PT package tab adds the coach choice. Continue \u2192 the same pay step (B3b). Shared plans add the partner step.",
+  "kind": "phone",
+  "h": 900
+ },
+ {
+  "id": "B4",
+  "flow": "Check-in",
+  "name": "Can't check in \u00b7 frozen",
+  "notes": "Only one real option, so only one button.",
+  "kind": "phone"
+ },
+ {
+  "id": "B5",
+  "flow": "Check-in",
+  "name": "Can't check in \u00b7 plan ended",
+  "notes": "Same pattern as B3. The recommendation is always their last plan at today's catalog price.",
+  "kind": "phone",
+  "h": 900
+ },
+ {
+  "id": "B5n",
+  "flow": "Check-in",
+  "name": "Can't check in \u00b7 no plan yet",
+  "notes": "No history to recommend from, so the primary is the plan list (B3d).",
+  "kind": "phone"
+ },
+ {
+  "id": "B6",
+  "flow": "Check-in",
+  "name": "Checked in",
+  "notes": "Spring check, closes itself after ~1.2 s. Plans without counts show only the name.",
+  "kind": "phone"
+ },
+ {
+  "id": "B7",
+  "flow": "Check-in",
+  "name": "Check-in failed",
+  "notes": "The button becomes Try again; the error says what to do.",
+  "kind": "phone"
+ },
+ {
+  "id": "B9",
+  "flow": "Check-in",
+  "name": "Just checked in (within a minute)",
+  "notes": "The server refuses a second check-in within 60 seconds (code just_checked_in). That's a double tap, not an error: show it calmly with who did it, and one quiet Done.",
+  "kind": "phone"
+ },
+ {
+  "id": "B8",
+  "flow": "Check-in",
+  "name": "Check-in page (from Activity empty state)",
+  "notes": "Route /checkin. Reached from the Activity empty state (\"Check someone in\"). Pushed screen: back chevron + title. Picking a client opens the Check-in sheet.",
+  "kind": "phone"
+ },
+ {
+  "id": "C1",
+  "flow": "Drop-in",
+  "name": "Drop-in \u00b7 class",
+  "notes": "One sheet for every pay-per-visit: Desk \u201cDrop-in\u201d, Check-in \u201cDrop-in for today\u201d, profile and roster. Order is Who \u2192 What \u2192 Pay. Opens on Class when a class starts within the next hour, otherwise on Walk-in (decision 14). The nearest upcoming class is preselected; wallet shows only when a member is chosen.",
+  "kind": "phone"
+ },
+ {
+  "id": "C2",
+  "flow": "Drop-in",
+  "name": "Drop-in \u00b7 nobody chosen",
+  "notes": "Was: a member card with \u201cNot linked\u201d plus Link member / New member buttons fighting the main button. Now: one \u201cWho\u2019s it for?\u201d row that opens the picker. Disabled button says why.",
+  "kind": "phone"
+ },
+ {
+  "id": "C3",
+  "flow": "Drop-in",
+  "name": "Walk-in \u00b7 new person",
+  "notes": "Every walk-in is recorded against a member: an existing one or a new person (name, phone, email). The sheet scrolls; the button stays pinned at the bottom.",
+  "kind": "phone",
+  "h": 1200
+ },
+ {
+  "id": "C3b",
+  "flow": "Drop-in",
+  "name": "Walk-in \u00b7 member",
+  "notes": "Walk-in for a known member: just what it's for and the price.",
+  "kind": "phone"
+ },
+ {
+  "id": "C4",
+  "flow": "Drop-in",
+  "name": "Who's it for?",
+  "notes": "Search first, one pinned \u201cNew person\u201d row (switches to Walk-in with the new-person fields). The full New client flow stays on Desk; it doesn't belong inside a drop-in.",
+  "kind": "phone"
+ },
+ {
+  "id": "C5",
+  "flow": "Drop-in",
+  "name": "Plan still running",
+  "notes": "Was: \u201cCharge a drop-in anyway?\u201d with Yes as the primary \u2014 steering the desk toward charging someone who has already paid. Now the honest default is primary (check in on the plan) and charging stays possible as the quiet option.",
+  "kind": "phone"
+ },
+ {
+  "id": "C6",
+  "flow": "Drop-in",
+  "name": "Drop-in recorded",
+  "notes": "New person: \u201cKarim Lotfy \u00b7 app invite sent \u00b7 Open gym \u00b7 150 EGP\u201d. Closes itself.",
+  "kind": "phone"
+ },
+ {
+  "id": "C7",
+  "flow": "Drop-in",
+  "name": "No classes this week",
+  "notes": "The empty state offers the way forward instead of explaining who schedules classes.",
+  "kind": "phone"
+ },
+ {
+  "id": "C8",
+  "flow": "Drop-in",
+  "name": "Drop-in \u00b7 class is full",
+  "notes": "Choosing a full class doesn't fail at Charge: the sheet says so right away and offers the waitlist first, another class second, and the desk override last. Joining the waitlist takes no payment; a pay-per-class member pays at the desk if promoted.",
+  "kind": "phone",
+  "h": 980
+ },
+ {
+  "id": "C9",
+  "flow": "Drop-in",
+  "name": "Added to waitlist",
+  "notes": "No charge yet. Closes itself.",
+  "kind": "phone"
+ },
+ {
+  "id": "D1",
+  "flow": "Guest invitation",
+  "name": "Guest invitation \u00b7 choose member",
+  "notes": "Only members whose plan still has guest passes are listed.",
+  "kind": "phone"
+ },
+ {
+  "id": "D2",
+  "flow": "Guest invitation",
+  "name": "Guest invitation \u00b7 details",
+  "notes": "Visit date uses the native date picker, minimum today.",
+  "kind": "phone"
+ },
+ {
+  "id": "D3",
+  "flow": "Guest invitation",
+  "name": "Guest invitation \u00b7 none left",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "D4",
+  "flow": "Guest invitation",
+  "name": "Guest invitation \u00b7 nobody has passes",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "D5",
+  "flow": "Guest invitation",
+  "name": "Guest invitation \u00b7 recorded",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "E1",
+  "flow": "Renew plan",
+  "name": "Renew plan \u00b7 pick client",
+  "notes": "Desk quick action. Picking a client opens Choose a plan (I3) for them, with their last plan preselected.",
+  "kind": "phone"
+ },
+ {
+  "id": "F1",
+  "flow": "New client",
+  "name": "New client \u00b7 1 who",
+  "notes": "Was 4 steps with a Back/Cancel button under every Next. Now 3 steps (payment joins the review), back arrow in the header, \u2715 to close. Opened from Desk \u201cNew client\u201d, Clients \u201cNew client\u201d, or /members?new=1.",
+  "kind": "phone"
+ },
+ {
+  "id": "F1e",
+  "flow": "New client",
+  "name": "New client \u00b7 email taken",
+  "notes": "Checked as they type: \u201cEnter a full email, like name@mail.com.\u201d or who already has it.",
+  "kind": "phone"
+ },
+ {
+  "id": "F2",
+  "flow": "New client",
+  "name": "New client \u00b7 2 plan",
+  "notes": "Plans as a list with prices, readable to the client across the desk. Empty: \u201cNothing on sale yet \u2014 the department head adds plans in Catalog.\u201d",
+  "kind": "phone"
+ },
+ {
+  "id": "F2b",
+  "flow": "New client",
+  "name": "New client \u00b7 shared plan",
+  "notes": "Shared bundles ask for the other seat(s) right under the chosen plan: search an existing client or add a new one (name, phone, email).",
+  "kind": "phone",
+  "h": 1180
+ },
+ {
+  "id": "F2c",
+  "flow": "New client",
+  "name": "New client \u00b7 PT package",
+  "notes": "PT needs a coach. No coaches yet: \u201cThe department head invites coaches first.\u201d",
+  "kind": "phone"
+ },
+ {
+  "id": "F3",
+  "flow": "New client",
+  "name": "New client \u00b7 3 review & pay",
+  "notes": "One look at everything, pick how they pay, one button that says exactly what will happen. A new client has no wallet yet.",
+  "kind": "phone",
+  "h": 960
+ },
+ {
+  "id": "F5",
+  "flow": "New client",
+  "name": "New client \u00b7 done",
+  "notes": "Most new clients sign up to train now, so check-in is offered straight away.",
+  "kind": "phone"
+ },
+ {
+  "id": "G1",
+  "flow": "Class roster",
+  "name": "Class roster",
+  "notes": "Was: Arrived / No-show / Collect buttons on every row \u2014 a wall of 15+ buttons. Now one tap on the circle marks someone here (tap again to undo); money owed shows as a red \u201cunpaid\u201d tag with Collect next to it. No-show is set from the row's long-press menu, or for everyone left in one go with the button at the bottom (shown once the class has started). Rows dim while saving.",
+  "kind": "phone",
+  "h": 1040
+ },
+ {
+  "id": "G2",
+  "flow": "Class roster",
+  "name": "Class roster \u00b7 nobody booked",
+  "notes": "The empty state's button opens Drop-in with this class chosen.",
+  "kind": "phone"
+ },
+ {
+  "id": "G3",
+  "flow": "Class roster",
+  "name": "Class roster \u00b7 full, with waitlist",
+  "notes": "Capacity shows in the header. The waitlist sits under the roster in joining order. Auto-promotion stops 60 minutes before the start; from then on the desk uses \u201cBook anyway\u201d, which books over capacity (flagged in the booking). A promoted pay-per-class member appears as unpaid and is collected as usual.",
+  "kind": "phone",
+  "h": 1180
+ },
+ {
+  "id": "H1",
+  "flow": "Clients",
+  "name": "Clients \u00b7 all",
+  "notes": "One grouped list. Row: ring (number = days / classes / sessions left; ring fill = share of plan left; \u2013 when none), name + status badge, then \"plan \u00b7 detail\". Tap a row \u2192 client sheet (I1). Chips scroll sideways in one row and never wrap; the choice is remembered. Desk links open it pre-filtered (?filter=soon / expired).",
+  "kind": "phone"
+ },
+ {
+  "id": "H1b",
+  "flow": "Clients",
+  "name": "Clients \u00b7 full scroll",
+  "notes": "",
+  "kind": "phone",
+  "h": 1100
+ },
+ {
+  "id": "H2",
+  "flow": "Clients",
+  "name": "Clients \u00b7 ending soon",
+  "notes": "Ending soon = group plan within 7 days, a bundle with 2 or fewer classes, or PT with 2 or fewer sessions.",
+  "kind": "phone"
+ },
+ {
+  "id": "H3",
+  "flow": "Clients",
+  "name": "Clients \u00b7 two locations",
+  "notes": "Only for businesses with 2+ locations: a location switcher (\"Working at\") sits under the title and filters the list. Clients with no home location show \"No location\".",
+  "kind": "phone"
+ },
+ {
+  "id": "H4",
+  "flow": "Clients",
+  "name": "Clients \u00b7 no match",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "H5",
+  "flow": "Clients",
+  "name": "Clients \u00b7 first client",
+  "notes": "Chips are hidden when there are no clients.",
+  "kind": "phone"
+ },
+ {
+  "id": "H6",
+  "flow": "Clients",
+  "name": "Clients \u00b7 loading",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "I1",
+  "flow": "Client sheet",
+  "name": "Client sheet \u00b7 active",
+  "notes": "Was: Check in + Sell PT side by side, a View profile button in the header, then a More options toggle hiding coach, location, invite and refund. Now: one primary action decided by the plan, then every other action as one scannable list (no hidden toggle), refund separated at the bottom in red, profile as the last row. Rows follow the code's rules (no coach change while PT is active; location row only with 2+ locations).",
+  "kind": "phone",
+  "h": 900
+ },
+ {
+  "id": "I2",
+  "flow": "Client sheet",
+  "name": "Client sheet \u00b7 ending soon",
+  "notes": "They came to train, so Check in stays primary; the renewal is offered as a clear secondary nudge with its own button, not a second competing primary. WhatsApp opens wa.me with the prefilled renewal message.",
+  "kind": "phone",
+  "h": 960
+ },
+ {
+  "id": "I3x",
+  "flow": "Client sheet",
+  "name": "Client sheet \u00b7 expired",
+  "notes": "Not active \u2192 the recommended renewal (their last plan, today's price) is the primary, exactly like the check-in sheet.",
+  "kind": "phone",
+  "h": 1040
+ },
+ {
+  "id": "I3",
+  "flow": "Client sheet",
+  "name": "Choose a plan",
+  "notes": "Plans as a readable list with prices (their last plan preselected) instead of a dropdown; payment on the same step; the button states amount and method. Shared plans add the partner picker (see F2b).",
+  "kind": "phone",
+  "h": 960
+ },
+ {
+  "id": "I4",
+  "flow": "Client sheet",
+  "name": "Choose package",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "I5",
+  "flow": "Client sheet",
+  "name": "Assign a coach",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "I6",
+  "flow": "Client sheet",
+  "name": "Invite to app",
+  "notes": "Title reads \"Re-invite to app\" in the menu when they already have an email.",
+  "kind": "phone"
+ },
+ {
+  "id": "I7",
+  "flow": "Client sheet",
+  "name": "Issue a refund",
+  "notes": "Refund is red. \"Cash / card\" note: \"You hand back cash or card outside Bizqwik \u2014 this just records the amount.\"",
+  "kind": "phone",
+  "h": 960
+ },
+ {
+  "id": "I7e",
+  "flow": "Client sheet",
+  "name": "Issue a refund \u00b7 over the limit",
+  "notes": "Amount above what's refundable turns the limit line red and disables the button.",
+  "kind": "phone",
+  "h": 960
+ },
+ {
+  "id": "I8",
+  "flow": "Client sheet",
+  "name": "Set location",
+  "notes": "Multi-location businesses only.",
+  "kind": "phone"
+ },
+ {
+  "id": "I9",
+  "flow": "Client sheet",
+  "name": "Client sheet \u00b7 done",
+  "notes": "Same success pattern for: Plan started \u00b7 Package sold \u00b7 Coach assigned \u00b7 Location saved \u00b7 Invitation sent \u00b7 Refunded to wallet / Refund recorded.",
+  "kind": "phone"
+ },
+ {
+  "id": "J1",
+  "flow": "Client profile",
+  "name": "Profile \u00b7 active",
+  "notes": "Route /members/:id (pushed; back chevron). \u2022\u2022\u2022 top-right opens More actions (J7). Main action follows the plan: Check in (running) / Renew (ended or ending) / Sell a plan (never had one). \"Sell PT\" only without active PT. Call only with a phone. Details come from the last sale in the activity log; rows without data are hidden. Member since, visits this month, last visit and points (with their money value) come from the new client fields in the backend spec, section 1.",
+  "kind": "phone"
+ },
+ {
+  "id": "J2",
+  "flow": "Client profile",
+  "name": "Profile \u00b7 ending soon",
+  "notes": "Ending but still running: Renew is the main action and Check in stays next to it. With three actions already, Sell PT moves into More actions.",
+  "kind": "phone"
+ },
+ {
+  "id": "J3",
+  "flow": "Client profile",
+  "name": "Profile \u00b7 expired",
+  "notes": "Not active \u2192 the sky turns muted grey-violet and the bar is empty. Renew on a past plan opens the client sheet with More options open; with no past plan it opens Choose a plan.",
+  "kind": "phone"
+ },
+ {
+  "id": "J4",
+  "flow": "Client profile",
+  "name": "Profile \u00b7 no plan",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "J5",
+  "flow": "Client profile",
+  "name": "Profile \u00b7 history (scrolled)",
+  "notes": "Scrolling past the sky condenses the header: back, avatar, name, plan line and the main action. Points earned within 2 minutes of a check-in or sale are shown as \"+N pts\" on that row instead of their own row.",
+  "kind": "phone"
+ },
+ {
+  "id": "J6",
+  "flow": "Client profile",
+  "name": "Profile \u00b7 bookings",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "J7",
+  "flow": "Client profile",
+  "name": "Profile \u00b7 More actions",
+  "notes": "The same action list as the client sheet, minus what's already on the profile (check in, renew, call). Refund sits apart in red. Close with \u2715 or swipe; no Cancel button.",
+  "kind": "phone"
+ },
+ {
+  "id": "J8",
+  "flow": "Client profile",
+  "name": "Profile \u00b7 history couldn't load",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "J9",
+  "flow": "Client profile",
+  "name": "Profile \u00b7 history empty",
+  "notes": "Bookings empty: \"No bookings yet / Class bookings show up here.\"",
+  "kind": "phone"
+ },
+ {
+  "id": "K1",
+  "flow": "Bookings",
+  "name": "Bookings \u00b7 today",
+  "notes": "Tap a class \u2192 Class roster sheet (G1, or G3 when full). Booked count shows against capacity (\u201c9 of 14\u201d); classes without a capacity show just the count. A full class gets an amber Full tag (it replaces Next) and how many are waiting. Now = started within its hour; Next = the first one still ahead. Classes already over today fold under \"Show earlier today (N)\". Multi-location businesses get the location switcher above the tabs. \"N pay per class\" counts drop-in seats.",
+  "kind": "phone"
+ },
+ {
+  "id": "K1b",
+  "flow": "Bookings",
+  "name": "Bookings \u00b7 earlier shown",
+  "notes": "",
+  "kind": "phone"
+ },
+ {
+  "id": "K2",
+  "flow": "Bookings",
+  "name": "Bookings \u00b7 nothing left today",
+  "notes": "When today has nothing ahead, the next day with classes is shown under the note.",
+  "kind": "phone"
+ },
+ {
+  "id": "K3",
+  "flow": "Bookings",
+  "name": "Bookings \u00b7 this week",
+  "notes": "Week runs Saturday \u2192 Friday for the business, but \"This week\" lists the next 7 days from today.",
+  "kind": "phone"
+ },
+ {
+  "id": "K4",
+  "flow": "Bookings",
+  "name": "Bookings \u00b7 empty range",
+  "notes": "Today with nothing at all: \"Nothing booked for the rest of today\".",
+  "kind": "phone"
+ },
+ {
+  "id": "L1",
+  "flow": "Full calendar",
+  "name": "Calendar \u00b7 day",
+  "notes": "Full-screen layer opened from Bookings \"Open full calendar\" (and /desk-classes). Phone opens on Day. Prev / next step by the view's unit; Today jumps back. Violet line = now. Past classes grey, the running one filled violet, upcoming tinted. Tap a class \u2192 roster sheet. Esc / \u2715 closes.",
+  "kind": "phone"
+ },
+ {
+  "id": "L2",
+  "flow": "Full calendar",
+  "name": "Calendar \u00b7 month",
+  "notes": "Weeks start Saturday. Up to 2 class chips per day, then \"+N more\". Tap a day \u2192 Day view; tap a chip \u2192 roster. Today's date is a violet circle.",
+  "kind": "phone"
+ },
+ {
+  "id": "L3",
+  "flow": "Full calendar",
+  "name": "Calendar \u00b7 week",
+  "notes": "Week = Saturday to Friday. Tap a day header \u2192 Day view. Narrow columns show the class title only.",
+  "kind": "phone"
+ },
+ {
+  "id": "M1",
+  "flow": "Activity",
+  "name": "Activity \u00b7 feed",
+  "notes": "One large title (no second centred title). Day groups; plain sentences; points that came with a sale show in its line with their money value (\u201cearned 21,000 pts (42 EGP)\u201d); amounts in ink, refunds in red with a minus. A points entry within 2 minutes of the same member's check-in or sale is shown as \"+N pts\" on that row. Latest 300 events.",
+  "kind": "phone"
+ },
+ {
+  "id": "M2",
+  "flow": "Activity",
+  "name": "Activity \u00b7 logs",
+  "notes": "Every event, one line each, with a plain event name (never the raw key like check_in). Mapping in the copy table.",
+  "kind": "phone"
+ },
+ {
+  "id": "M3",
+  "flow": "Activity",
+  "name": "Activity \u00b7 filtered from Desk",
+  "notes": "Desk's number and chips open Activity with a filter: Checked in today / Drop-ins today / In the last 2 hours. The dark chip clears it.",
+  "kind": "phone"
+ },
+ {
+  "id": "M4",
+  "flow": "Activity",
+  "name": "Activity \u00b7 empty",
+  "notes": "\"Check someone in\" opens the Check-in page (B8). Filtered and empty: \"Nothing matches that yet / It will appear here as it happens.\"",
+  "kind": "phone"
+ },
+ {
+  "id": "N1",
+  "flow": "Account",
+  "name": "Account",
+  "notes": "Opened from the avatar on Desk (phone) or the account row in the sidebar (desktop). Pushed screen, no tab bar. Language switches the whole app to Arabic (RTL) instantly.",
+  "kind": "phone"
+ },
+ {
+  "id": "N1b",
+  "flow": "Account",
+  "name": "Account \u00b7 notifications unavailable",
+  "notes": "On iOS older than 16.4: \"Notifications need iOS/iPadOS 16.4 or later \u2014 update to enable this.\"",
+  "kind": "phone"
+ },
+ {
+  "id": "N2",
+  "flow": "Account",
+  "name": "Account settings",
+  "notes": "Save is disabled until the name changes; \"Saved\" confirmation after. Photo upload shows \"Uploading\u2026\".",
+  "kind": "phone"
+ },
+ {
+  "id": "N3",
+  "flow": "Account",
+  "name": "Change password",
+  "notes": "Errors appear in the red banner above the button (wrong current password, mismatch, too short).",
+  "kind": "phone"
+ },
+ {
+  "id": "O1",
+  "flow": "Arabic (RTL)",
+  "name": "Desk \u00b7 Arabic",
+  "notes": "Readex Pro; layout mirrors with logical properties; chevrons and back arrows flip; numbers use Arabic-Indic digits (ar-EG) but are never mirrored; Latin class names are isolated with <bdi>.",
+  "kind": "phone"
+ },
+ {
+  "id": "O2",
+  "flow": "Arabic (RTL)",
+  "name": "Clients \u00b7 Arabic",
+  "notes": "Chips scroll from the right edge. Arabic labels run ~25% wider: badges never truncate; the plan line wraps to two lines if needed.",
+  "kind": "phone"
+ },
+ {
+  "id": "O3",
+  "flow": "Arabic (RTL)",
+  "name": "Client profile \u00b7 Arabic",
+  "notes": "The phone number stays left-to-right inside the RTL layout.",
+  "kind": "phone"
+ },
+ {
+  "id": "O4",
+  "flow": "Arabic (RTL)",
+  "name": "Check-in sheet \u00b7 Arabic",
+  "notes": "Eyebrows in Arabic use Readex Pro 600 with no letter-spacing or uppercase.",
+  "kind": "phone"
+ },
+ {
+  "id": "T1",
+  "flow": "Tablet (768\u20131023)",
+  "name": "Desk \u00b7 tablet",
+  "notes": "Tablets in portrait (768\u20131023 px) keep the phone's navigation (floating tab bar, bottom sheets) but use the width: the sky spans the screen and the content splits into two columns (classes 1.25fr | attention + recent 1fr). Landscape at 1024+ switches to the desktop layout.",
+  "kind": "tablet"
+ },
+ {
+  "id": "T2",
+  "flow": "Tablet (768\u20131023)",
+  "name": "Clients \u00b7 tablet",
+  "notes": "Same list as the phone, full width; all five filter chips fit on one line. Tapping a client opens the client sheet as a centred sheet (T5 pattern).",
+  "kind": "tablet"
+ },
+ {
+  "id": "T3",
+  "flow": "Tablet (768\u20131023)",
+  "name": "Client profile \u00b7 tablet",
+  "notes": "Plan and numbers on the left, the Overview / History / Bookings tabs on the right (History shown). On tablet the Overview tab is redundant with the left column, so it opens on History.",
+  "kind": "tablet"
+ },
+ {
+  "id": "T4",
+  "flow": "Tablet (768\u20131023)",
+  "name": "Bookings \u00b7 tablet split",
+  "notes": "Like desktop: the roster of the selected class sits beside the list, so attendance and payments are handled without opening a sheet.",
+  "kind": "tablet"
+ },
+ {
+  "id": "T5",
+  "flow": "Tablet (768\u20131023)",
+  "name": "Sheet on tablet",
+  "notes": "Every bottom sheet on tablet is the phone sheet, centred, 560 px wide, same content, \u2715 and swipe to close.",
+  "kind": "tablet"
+ },
+ {
+  "id": "T6",
+  "flow": "Tablet (768\u20131023)",
+  "name": "Activity \u00b7 tablet",
+  "notes": "Feed rows simply get wider; the day groups and amounts stay as on the phone.",
+  "kind": "tablet"
+ },
+ {
+  "id": "P1",
+  "flow": "Desktop (\u22651024)",
+  "name": "Desk \u00b7 desktop",
+  "notes": "Layout swaps at 1024 px: 250 px sidebar (wordmark, FRONT DESK, 4 items, account row). Sky spans the content; classes left (1.55fr), attention + recent on the right (1fr).",
+  "kind": "desk",
+  "h": 1000
+ },
+ {
+  "id": "P3",
+  "flow": "Desktop (\u22651024)",
+  "name": "Clients \u00b7 desktop table",
+  "notes": "Columns: Client, Phone, Plan, Status, Ends / left (with plan-left bar), Coach (hidden for solo / no coaches), Check in. Click a row \u2192 profile panel (P2). Search width 320; chips never wrap.",
+  "kind": "desk"
+ },
+ {
+  "id": "P2",
+  "flow": "Desktop (\u22651024)",
+  "name": "Clients \u00b7 profile panel",
+  "notes": "Panel 430 px; the table drops Phone and the action column. Selected row: violet tint + 3 px start-edge bar. Esc or \u2715 closes; \"Open full profile\" \u2192 P4. On desktop, sheets open as a 440 px side sheet from the right.",
+  "kind": "desk"
+ },
+ {
+  "id": "P4",
+  "flow": "Desktop (\u22651024)",
+  "name": "Client profile \u00b7 desktop page",
+  "notes": "Route /members/:id on desktop. Plan on the left (420 px), tabs on the right.",
+  "kind": "desk"
+ },
+ {
+  "id": "P5",
+  "flow": "Desktop (\u22651024)",
+  "name": "Bookings \u00b7 desktop split",
+  "notes": "Wide screens show the roster beside the list (first upcoming class selected by default). Empty panel: \"No class to show / Pick a class from the list to see who's booked.\"",
+  "kind": "desk"
+ },
+ {
+  "id": "P6",
+  "flow": "Desktop (\u22651024)",
+  "name": "Activity \u00b7 desktop",
+  "notes": "Logs on desktop: When \u00b7 Event (plain name) \u00b7 Member \u00b7 By \u00b7 Amount.",
+  "kind": "desk"
+ },
+ {
+  "id": "P7",
+  "flow": "Desktop (\u22651024)",
+  "name": "Sheet on desktop (side sheet)",
+  "notes": "Every phone bottom sheet opens on desktop as a 440 px side sheet from the inline-end edge, same content and buttons, with \u2715 top corner. Esc closes.",
+  "kind": "desk"
+ }
+]

@@ -39,14 +39,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Quick-pass tile: a bigger frosted button, icon over label. */
+/* Action tile: a frosted button (white for the most used), icon over label. */
 .bq-glass-tile {
   flex-direction: column;
   gap: var(--space-1-5);
   height: auto;
   min-height: var(--size-touch);
-  padding: var(--space-4) var(--space-2);
-  border-radius: var(--radius-item);
-  font: 700 var(--text-footnote-size)/1.2 var(--font-family-body);
+  padding: var(--space-3) var(--space-1);
+  border-radius: var(--radius-card);
+  font: 700 var(--text-fine-size)/1.15 var(--font-family-body);
+  color: var(--color-text-primary-default);
   text-align: center;
 }
+.bq-glass-tile svg { color: var(--color-text-accent-default); }

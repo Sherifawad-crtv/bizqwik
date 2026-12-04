@@ -23,7 +23,7 @@
 }
 
 
-/* The sky: greeting, search, Walk-in / New client, the day's number, the three quick passes.
+/* The sky: greeting, search, the day's number, the four actions.
    On a phone it bleeds up behind the status bar and out to both edges (the screen pads 20 on top, 16 at the sides). */
 .bq-frontdesk-front-desk-home-sky {
   display: flex;
@@ -53,16 +53,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-}
-
-.bq-frontdesk-front-desk-home-buttons {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.bq-frontdesk-front-desk-home-buttons > .bq-btn {
-  flex: 1;
-  padding-inline: var(--space-3);
 }
 
 .bq-frontdesk-front-desk-home-sky-bottom {
@@ -108,7 +98,7 @@
 /* The three jobs besides checking in: equal frosted tiles. */
 .bq-frontdesk-front-desk-home-actions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-2);
 }
 
@@ -160,7 +150,7 @@
   }
 
   .bq-frontdesk-front-desk-home-actions {
-    grid-template-columns: repeat(3, 150px);
+    grid-template-columns: repeat(4, 150px);
     gap: var(--space-3);
   }
 }
@@ -180,7 +170,7 @@
 
 .bq-frontdesk-front-desk-home-result-name {
   display: block;
-  font: 700 var(--text-callout-size) var(--font-family-body);
+  font: 700 var(--text-body-size) var(--font-family-body);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -193,7 +183,7 @@
   align-items: center;
   gap: var(--space-1) var(--space-2);
   margin-top: var(--space-1);
-  font: 400 var(--text-footnote-size) var(--font-family-body);
+  font: var(--text-fine-weight) var(--text-fine-size) var(--font-family-body);
   color: var(--color-text-secondary-default);
   min-width: 0;
 }
@@ -227,22 +217,6 @@
   font: 600 var(--text-subheadline-size) var(--font-family-body);
 }
 
-.bq-frontdesk-front-desk-home-attention-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--size-control-sm);
-  height: var(--size-control-sm);
-  border-radius: var(--radius-chip);
-  color: var(--color-text-status-logging-default);
-  background: var(--color-bg-fill-status-logging-default);
-}
-
-.bq-frontdesk-front-desk-home-attention-icon[data-tone="danger"] {
-  color: var(--color-text-status-danger-default);
-  background: var(--color-bg-fill-status-danger-default);
-}
-
 .bq-frontdesk-front-desk-home-attention-count {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -254,10 +228,6 @@
   text-align: start;
   cursor: pointer;
   color: var(--color-text-primary-default);
-}
-
-.bq-frontdesk-front-desk-home-class-row[data-state="done"] {
-  opacity: 0.6;
 }
 
 .bq-frontdesk-front-desk-home-class-time {

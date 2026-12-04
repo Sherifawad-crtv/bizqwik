@@ -1,0 +1,34 @@
+/* Styles for OptionList.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+.bq-option-list { display: flex; flex-direction: column; gap: var(--space-1-5); }
+.bq-option-list-label { padding: var(--space-1) var(--space-1) 0; font: 700 var(--text-label-size) var(--font-family-body); color: var(--color-text-secondary-default); }
+.bq-option-list-group { background: var(--color-bg-surface-primary-default); border-radius: var(--radius-card); overflow: hidden; }
+
+.bq-option-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--size-row-option);
+  padding: var(--space-3) var(--space-3-5);
+  border: 0;
+  background: none;
+  text-align: start;
+  color: var(--color-text-primary-default);
+  cursor: pointer;
+}
+.bq-option-row + .bq-option-row { border-top: var(--border-divider); }
+.bq-option-row:disabled { opacity: 0.45; cursor: default; }
+.bq-option-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bq-option-row-title { font: 700 var(--text-body-size) var(--font-family-body); }
+.bq-option-row-detail { font: var(--text-fine-weight) var(--text-fine-size) var(--font-family-body); color: var(--color-text-secondary-default); }
+.bq-option-row-price { flex: none; font: 700 var(--text-subheadline-size) var(--font-family-body); font-variant-numeric: tabular-nums; }
+.bq-option-row-chevron { flex: none; display: flex; color: var(--color-text-tertiary-default); }
+[dir="rtl"] .bq-option-row-chevron svg { transform: scaleX(-1); }
+.bq-option-row-radio {
+  flex: none;
+  width: var(--size-radio);
+  height: var(--size-radio);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 2px var(--color-border-primary-default);
+}
+.bq-option-row-radio[data-on] { box-shadow: inset 0 0 0 7px var(--color-bg-fill-primary-default); }
