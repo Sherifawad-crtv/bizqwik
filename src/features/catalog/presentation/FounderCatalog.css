@@ -127,7 +127,26 @@
     display: none;
   }
 
+  .bq-catalog-founder {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "tabs add" "body body";
+    align-items: center;
+  }
+
   .bq-catalog-founder-top {
-    justify-content: flex-end;
+    display: contents;
+  }
+
+  .bq-catalog-founder-add {
+    grid-area: add;
+  }
+
+  .bq-catalog-founder-tabs {
+    grid-area: tabs;
+  }
+
+  .bq-catalog-founder-body {
+    grid-area: body;
   }
 }

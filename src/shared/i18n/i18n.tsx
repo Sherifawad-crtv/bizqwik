@@ -30,7 +30,7 @@ function translator(locale: Locale): T {
     if (params && typeof params.count === "number") s = get(`${key}.${rules.select(params.count)}`) ?? get(`${key}.other`);
     s ??= get(key) ?? key;
     if (!params) return s;
-    return s.replace(/\{(\w+)\}/g, (_, name: string) => String(params[name] ?? ""));
+    return s.replace(/\{(\w+)\}/g, (_, name: string) => (name === "count" && typeof params[name] === "number" ? fmt(params[name] as number) : String(params[name] ?? "")));
   };
 }
 

@@ -54,7 +54,7 @@ export function FounderClients({ clients, coachName }: Props) {
   const attention = counts.soon + counts.low + counts.renew;
   const selected = desktop ? (rows.find((r) => r.client.id === picked) ?? rows[0] ?? null) : null;
 
-  const statusText = (r: FounderRow) => t(r.status.key, "count" in r.status ? { count: fmt(r.status.count) } : undefined);
+  const statusText = (r: FounderRow) => t(r.status.key, "count" in r.status ? { count: r.status.count } : undefined);
   const planLine = (r: FounderRow) => {
     const f = r.facts;
     if (f.state === "none" || !f.endsOn) return t("clients.row.noPlan");
@@ -84,7 +84,7 @@ export function FounderClients({ clients, coachName }: Props) {
               </span>
               {desktop && <span className="bq-clients-founder-coach">{coachLine(r.client)}</span>}
               <span className="bq-clients-founder-status"><StatusBadge tone={r.status.tone}>{statusText(r)}</StatusBadge></span>
-              <span className="bq-clients-founder-value tabular">{r.value === null ? "—" : egp(r.value)}</span>
+              {(desktop || r.value !== null) && <span className="bq-clients-founder-value tabular">{r.value === null ? "—" : egp(r.value)}</span>}
             </button>
             <button type="button" className="bq-plain bq-clients-founder-more" aria-label={t("clients.actions.for", { name: r.client.name })} onClick={() => setMenuFor(r.client)}>
               <Icon name="menu" size={20} />

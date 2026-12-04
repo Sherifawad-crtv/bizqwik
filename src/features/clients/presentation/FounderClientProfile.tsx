@@ -69,11 +69,11 @@ export function FounderClientProfile() {
       <Card className="bq-clients-fprofile-plan" data-testid="plan-card">
         <div className="bq-clients-fprofile-plan-top">
           <span className="bq-text-headline">{card.name || t("cprofile.plan.title")}</span>
-          <StatusBadge tone={status.tone}>{t(status.key, "count" in status ? { count: fmt(status.count) } : undefined)}</StatusBadge>
+          <StatusBadge tone={status.tone}>{t(status.key, "count" in status ? { count: status.count } : undefined)}</StatusBadge>
         </div>
         {card.facts.endsOn ? (
           <>
-            <span className="bq-note">{t("cprofile.plan.until", { date: dateLabel(card.facts.endsOn) })}{card.facts.state === "active" && card.facts.daysLeft !== null ? ` · ${t("cprofile.plan.daysLeft", { count: fmt(Math.max(0, card.facts.daysLeft)) })}` : ` · ${t("cprofile.plan.ended")}`}</span>
+            <span className="bq-note">{t("cprofile.plan.until", { date: dateLabel(card.facts.endsOn) })}{card.facts.state === "active" && card.facts.daysLeft !== null ? ` · ${t("cprofile.plan.daysLeft", { count: Math.max(0, card.facts.daysLeft) })}` : ` · ${t("cprofile.plan.ended")}`}</span>
             <CapacityBar value={card.remaining} label={t("cprofile.plan.progress")} />
           </>
         ) : (
@@ -133,7 +133,7 @@ export function FounderClientProfile() {
           <h1 className="bq-text-title-1 bq-clients-fprofile-name"><Name>{client.name}</Name></h1>
           <div className="bq-clients-fprofile-chips">
             {client.phone && <HeaderChip><bdi>{client.phone}</bdi></HeaderChip>}
-            <HeaderChip>{t(status.key, "count" in status ? { count: fmt(status.count) } : undefined)}</HeaderChip>
+            <HeaderChip>{t(status.key, "count" in status ? { count: status.count } : undefined)}</HeaderChip>
           </div>
         </div>
         <span className="bq-clients-fprofile-more">

@@ -75,7 +75,7 @@ function Payouts() {
             <div key={r.coachId} className="bq-coaches-fhistory-row" data-testid="payout-row">
               <button type="button" className="bq-plain bq-grow bq-min-w-0 bq-coaches-fhistory-who" onClick={() => navigate(`/coaches/${r.coachId}?month=${month}`, { state: { month, from: "history" } })}>
                 <b><Name>{r.name}</Name></b>
-                <span className="bq-note">{t("hist.pay.sessions", { count: fmt(r.count) })}</span>
+                <span className="bq-note">{t("hist.pay.sessions", { count: r.count })}</span>
               </button>
               <MonthBadge badge={badgeOf(r)} />
               <b className="tabular bq-coaches-fhistory-amount">{egp(r.total)}</b>
@@ -92,7 +92,7 @@ function Payouts() {
           {earlier.map((m) => (
             <button key={m.month} type="button" className="bq-plain bq-scale bq-coaches-fhistory-row" onClick={() => setMonth(m.month)}>
               <span className="bq-grow">{monthLabel(m.month)}</span>
-              <span className="bq-note">{t("hist.pay.earlier.row", { count: fmt(m.due) })}</span>
+              <span className="bq-note">{t("hist.pay.earlier.row", { count: m.due })}</span>
               <span className="bq-coaches-fhistory-chevron"><Icon name="chevron-right" size={18} /></span>
             </button>
           ))}
@@ -144,7 +144,7 @@ function Activity() {
     const v = signedAmount(e);
     return v === null ? "" : `${v < 0 ? "−" : ""}${egp(Math.abs(v))}`;
   };
-  const sub = (e: Event) => [timeOf(e.entry.at), e.points > 0 ? t("hist.pts", { count: fmt(e.points) }) : null, e.entry.actorName].filter(Boolean).join(" · ");
+  const sub = (e: Event) => [timeOf(e.entry.at), e.points > 0 ? t("hist.pts", { count: e.points }) : null, e.entry.actorName].filter(Boolean).join(" · ");
   const flagText = (e: Event) => (e.flag ? (e.flag.key === "twice" ? t("hist.flag.twice", { minutes: fmt(e.flag.minutes) }) : t("hist.flag.arrivedNoShow")) : null);
 
   const row = (e: Event) => (
@@ -169,7 +169,7 @@ function Activity() {
         <div><dt>{t("hist.detail.by")}</dt><dd>{shown.entry.actorName ?? t("hist.detail.byMember")}</dd></div>
         {amountText(shown) && <div><dt>{t("hist.detail.amount")}</dt><dd className="tabular">{amountText(shown)}</dd></div>}
         {original && <div><dt>{t("hist.detail.original")}</dt><dd>{dateLabel(original.at.slice(0, 10))} · {egp(original.amount ?? 0)}</dd></div>}
-        {shown.points > 0 && <div><dt>{t("hist.detail.points")}</dt><dd className="tabular">{t("hist.pts", { count: fmt(shown.points) })}</dd></div>}
+        {shown.points > 0 && <div><dt>{t("hist.detail.points")}</dt><dd className="tabular">{t("hist.pts", { count: shown.points })}</dd></div>}
       </dl>
       {shown.flag && <div className="bq-coaches-fhistory-flag">{flagText(shown)}</div>}
       {client && <Button fullWidth size="lg" onClick={() => navigate(`/clients/${client.id}`)}>{t("hist.detail.open")}</Button>}
@@ -192,7 +192,7 @@ function Activity() {
               {events.map((e) => (
                 <tr key={e.entry.id} data-testid="activity-row" onClick={() => setPicked(e)}>
                   <td>{dateLabel(e.entry.at.slice(0, 10))} · {timeOf(e.entry.at)}</td>
-                  <td>{text(e.entry)}{e.points > 0 && <span className="bq-note"> · {t("hist.pts", { count: fmt(e.points) })}</span>}{e.flag && <span className="bq-coaches-fhistory-flag" data-testid="activity-flag">{flagText(e)}</span>}</td>
+                  <td>{text(e.entry)}{e.points > 0 && <span className="bq-note"> · {t("hist.pts", { count: e.points })}</span>}{e.flag && <span className="bq-coaches-fhistory-flag" data-testid="activity-flag">{flagText(e)}</span>}</td>
                   <td>{e.entry.actorName ?? "—"}</td>
                   <td className="tabular bq-coaches-fhistory-event-amount" data-refund={e.cat === "refund" ? "" : undefined}>{amountText(e)}</td>
                 </tr>

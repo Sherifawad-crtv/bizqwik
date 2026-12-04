@@ -77,7 +77,7 @@ export function FounderCatalog() {
         <div className="bq-catalog-founder-card-top">
           <div className="bq-grow bq-min-w-0">
             <div className="bq-catalog-founder-card-title">{s.title} <LocationPill locations={locations} id={s.locationId} /></div>
-            <div className="bq-note">{days(s.weekdays)} · {timeLabel(s.startTime)} · {t("catalog.class.min", { count: fmt(s.durationMin) })}</div>
+            <div className="bq-note">{days(s.weekdays)} · {timeLabel(s.startTime)} · {t("catalog.class.min", { count: s.durationMin })}</div>
           </div>
           {!ended && <RowMenu label={s.title} items={[{ label: t("catalog.class.edit"), icon: "pencil", onClick: () => setEditingClass(s) }]} />}
         </div>
@@ -88,7 +88,7 @@ export function FounderCatalog() {
         {!ended && (
           <div className="bq-catalog-founder-card-foot">
             <span>{next ? t("catalog.class.next", { when: when(next.startsAt) }) : t("catalog.class.noNext")}</span>
-            <span>{t("catalog.class.onMonthly", { count: fmt(s.activeMonthlySubscribers ?? 0) })}</span>
+            <span>{t("catalog.class.onMonthly", { count: s.activeMonthlySubscribers ?? 0 })}</span>
           </div>
         )}
       </Card>
@@ -101,14 +101,14 @@ export function FounderCatalog() {
         <div className="bq-grow bq-min-w-0">
           <div className="bq-catalog-founder-card-title">{p.name} <LocationPill locations={locations} id={p.locationId} /></div>
           <div className="bq-note">
-            {p.kind === "bundle" ? t("catalog.plan.classes", { count: fmt(p.credits ?? 0) }) : t("catalog.plan.allClasses")} · {t("catalog.plan.months", { count: fmt(p.durationMonths) })}
+            {p.kind === "bundle" ? t("catalog.plan.classes", { count: p.credits ?? 0 }) : t("catalog.plan.allClasses")} · {t("catalog.plan.months", { count: p.durationMonths })}
           </div>
         </div>
         <RowMenu label={p.name} items={[{ label: t("catalog.plan.edit"), icon: "pencil", onClick: () => setEditingPlan({ kind: p.kind, planType: p }) }, { label: t("catalog.plan.delete"), icon: "trash", danger: true, onClick: () => setDeletingPlan(p) }]} />
       </div>
       <div className="bq-catalog-founder-card-foot">
         <b className="tabular">{egp(p.price)}</b>
-        <span>{t("catalog.plan.holders", { count: fmt(facts ? (plansHeld(facts.clients).get(p.id) ?? 0) : 0) })}</span>
+        <span>{t("catalog.plan.holders", { count: facts ? (plansHeld(facts.clients).get(p.id) ?? 0) : 0 })}</span>
       </div>
     </Card>
   );
@@ -119,7 +119,7 @@ export function FounderCatalog() {
         <div className="bq-grow bq-min-w-0">
           <div className="bq-catalog-founder-card-title">{b.name} <LocationPill locations={locations} id={b.locationId} /></div>
           <div className="bq-note">
-            {t("catalog.pt.sessions", { count: fmt(b.sessionsIncluded) })} · {b.expiryDays >= NO_EXPIRY_DAYS ? t("catalog.pt.noExpiry") : t("catalog.pt.days", { count: fmt(b.expiryDays) })}
+            {t("catalog.pt.sessions", { count: b.sessionsIncluded })} · {b.expiryDays >= NO_EXPIRY_DAYS ? t("catalog.pt.noExpiry") : t("catalog.pt.days", { count: b.expiryDays })}
           </div>
         </div>
         <RowMenu label={b.name} items={[{ label: t("catalog.pt.edit"), icon: "pencil", onClick: () => setEditingBundle(b) }, { label: t("catalog.pt.delete"), icon: "trash", danger: true, onClick: () => setDeletingBundle(b) }]} />
@@ -127,7 +127,7 @@ export function FounderCatalog() {
       <div className="bq-catalog-founder-card-foot">
         <b className="tabular">{egp(b.price)}</b>
         <span>{t("catalog.pt.perSession", { price: egp(perSession(b.price, b.sessionsIncluded)) })}</span>
-        <span>{t("catalog.plan.holders", { count: fmt(facts ? (bundlesHeld(facts.clients).get(b.id) ?? 0) : 0) })}</span>
+        <span>{t("catalog.plan.holders", { count: facts ? (bundlesHeld(facts.clients).get(b.id) ?? 0) : 0 })}</span>
       </div>
     </Card>
   );
@@ -144,6 +144,7 @@ export function FounderCatalog() {
         <h1 className="bq-text-large-title bq-catalog-founder-title">{t("catalog.title")}</h1>
         <span className="bq-catalog-founder-add"><IconButton icon="plus" tone="neutral" size={20} label={addLabel} onClick={add} /></span>
       </div>
+      <div className="bq-catalog-founder-tabs">
       <Segmented<Tab>
         value={tab}
         onChange={setTab}
@@ -153,6 +154,7 @@ export function FounderCatalog() {
           { value: "pt", label: t("catalog.tab.pt") },
         ]}
       />
+      </div>
 
       <div key={tab} className="bq-rise bq-catalog-founder-body">
         {tab === "classes" && (

@@ -70,7 +70,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas:
     "avatar who value"
-    "avatar who status";
+    "avatar status status";
   align-items: center;
   column-gap: var(--space-3);
   row-gap: var(--space-1);
@@ -84,9 +84,9 @@
 .bq-clients-founder-avatar { grid-area: avatar; }
 .bq-clients-founder-who { grid-area: who; min-width: 0; display: flex; flex-direction: column; gap: var(--space-0-5); }
 .bq-clients-founder-name { font: 700 var(--text-callout-size) var(--font-family-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bq-clients-founder-sub { font: 500 var(--text-footnote-size) var(--font-family-body); color: var(--color-text-secondary-default); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bq-clients-founder-sub { font: 500 var(--text-footnote-size) var(--font-family-body); color: var(--color-text-secondary-default); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .bq-clients-founder-value { grid-area: value; justify-self: end; font: 800 var(--text-callout-size) var(--font-family-body); }
-.bq-clients-founder-status { grid-area: status; justify-self: end; }
+.bq-clients-founder-status { grid-area: status; justify-self: start; }
 .bq-clients-founder-coach { display: none; }
 
 .bq-clients-founder-more {

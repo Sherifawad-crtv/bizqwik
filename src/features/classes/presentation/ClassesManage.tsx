@@ -77,7 +77,7 @@ export function ClassesManage() {
       {past.length > 0 && (
         <div className="bq-classes-manage-group">
           <Button variant="quiet" size="md" onClick={() => setShowPast((v) => !v)} aria-expanded={showPast}>
-            {t(showPast ? "sessions.pastHide" : "sessions.past", { count: fmt(past.length) })}
+            {t(showPast ? "sessions.pastHide" : "sessions.past", { count: past.length })}
           </Button>
           {showPast && <SessionList sessions={past} onRoster={setRoster} />}
         </div>
