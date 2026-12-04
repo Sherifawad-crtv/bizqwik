@@ -257,7 +257,7 @@ Cards don't have shadows.
 | I need | Use | Notes |
 |---|---|---|
 | A bottom sheet (dialog on desktop) | `Sheet` | drag to dismiss, "Discard changes?" built in; `placement="side"` docks it to the right on desktop (a client's details); `useSheetSaved()` for a form that stays open after saving, so closing it doesn't ask to discard |
-| "Are you sure?" | `ConfirmSheet` | |
+| "Are you sure?" | `ConfirmSheet` | `recap` (label/value rows) shows what will happen before the button; `cancelLabel` for translated screens |
 | A sheet's heading (title, optional kicker over it) | `SheetHeading` | |
 | A done tick at the end of a save | `SheetSuccessIcon` + `useSheetSuccess` (`quiet` for routine edits) | |
 
@@ -270,6 +270,10 @@ Cards don't have shadows.
 | The big revenue number (same on Overview, Money and the P&L) | `RevenueHero` (`value`, `delta`, `definition`, `detail`, chips as children) | `definition` says what the figure is: `revenueDefinition(net)` → "Net of refunds" / "Gross, before refunds"; revenue is net of refunds everywhere (`netOfRefunds`) |
 | A KPI tile (icon · label · number · change) | `KpiTile` + `Delta` (just the change: put the period it is measured against in the tile `sub`, never inside the pill) | with under 2 full months of history show `FirstMonth` instead of a Delta (`hasHistoryForChange`); show no Delta while the period has nothing yet (a month just started) |
 | A bar chart | `BarChart`; money over months: `RevenueChart` (shared, below) | |
+| Month-by-month columns, grouped (two series side by side) or stacked, one axis, legend, latest value labelled | `ColumnChart` (`data`, `series`, `stacked`, `ariaLabel`) | founder Overview and a coach's earnings; always reads left to right |
+| Horizontal bars with a label, a value and a share | `BarList` (`items`) | "Where the money came from" |
+| The violet block that opens a founder screen | `GradientHeader` + `HeaderChip` | text on it is white; one big number and chips |
+| Previous / next month with the month between | `MonthSwitcher` (`label`, `onPrev`, `onNext`, `canNext`) | Team, a coach's profile |
 | A small square label | `Tag` (`tone`) | Kids, location, OFF SALE |
 | A state with a dot | `StatusBadge` (`tone`) | ready-made ones in shared (below) |
 | A person | `Avatar` | |

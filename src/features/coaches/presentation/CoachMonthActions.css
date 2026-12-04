@@ -1,0 +1,7 @@
+/* Styles for CoachMonthActions.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-coaches-month-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

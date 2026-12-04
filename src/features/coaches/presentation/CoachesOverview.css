@@ -1,42 +1,231 @@
 /* Styles for CoachesOverview.tsx. Tokens only; see DESIGN_SYSTEM.md. */
 
-.bq-coaches-overview-team-link {
-  width: 100%;
-  margin-bottom: var(--space-4);
-  text-align: left;
-  padding: var(--space-4) var(--space-4);
-  cursor: pointer;
+.bq-coaches-team {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bq-coaches-team-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-3);
 }
 
-.bq-coaches-overview-team-icon {
-  color: var(--color-bg-fill-primary-active);
+.bq-coaches-team-title {
+  margin: 0;
+}
+
+.bq-coaches-team-layout {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
-.bq-coaches-overview-team-title {
-  display: block;
-  font: 700 var(--text-body-size) var(--font-family-body);
-}
-
-.bq-coaches-overview-team-meta {
-  display: block;
-  font: 400 var(--text-caption-1-size) var(--font-family-body);
-  color: var(--color-text-tertiary-default);
-  margin-top: var(--space-0-5);
-}
-
-.bq-coaches-overview-roster-header {
+.bq-coaches-team-main {
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.bq-coaches-team-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bq-coaches-team-summary-total {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bq-coaches-team-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-2);
-  padding: var(--space-0-5) var(--space-0-5) var(--space-2);
 }
 
-.bq-coaches-overview-hint {
-  padding: var(--space-4) var(--space-1) 0;
-  font: 400 var(--text-footnote-size) var(--font-family-body);
+.bq-coaches-team-summary-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-item);
+  background: var(--color-bg-surface-secondary-default);
+  font: 800 var(--text-stat-sm-size) var(--font-family-body);
+}
+
+.bq-coaches-team-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-fill-accent-default);
+  color: var(--color-text-accent-strong);
+  text-align: start;
+  cursor: pointer;
+  font: 500 var(--text-subheadline-size) var(--font-family-body);
+}
+
+.bq-coaches-team-banner b {
+  display: block;
+  font: 700 var(--text-callout-size) var(--font-family-body);
+}
+
+.bq-coaches-team-banner-action {
+  display: block;
+  margin-top: var(--space-0-5);
+  color: var(--color-text-accent-default);
+  font-weight: 700;
+}
+
+.bq-coaches-team-head {
+  display: none;
+}
+
+.bq-coaches-team-group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  padding: 0 var(--space-2);
+  font: 700 var(--text-headline-size) var(--font-family-body);
+}
+
+.bq-coaches-team-group-count {
+  font: 600 var(--text-caption-1-size) var(--font-family-body);
   color: var(--color-text-tertiary-default);
+}
+
+.bq-coaches-team-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "avatar name amount"
+    "avatar meta badge";
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-0-5);
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-divider);
+  text-align: start;
+  cursor: pointer;
+  color: inherit;
+}
+
+.bq-coaches-team-row:last-child {
+  border-bottom: 0;
+}
+
+.bq-coaches-team-avatar { grid-area: avatar; }
+.bq-coaches-team-name { grid-area: name; font: 700 var(--text-callout-size) var(--font-family-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bq-coaches-team-meta { grid-area: meta; font: 500 var(--text-footnote-size) var(--font-family-body); color: var(--color-text-secondary-default); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bq-coaches-team-amount { grid-area: amount; justify-self: end; font: 800 var(--text-callout-size) var(--font-family-body); }
+.bq-coaches-team-badge { grid-area: badge; justify-self: end; }
+.bq-coaches-team-sessions { display: none; }
+
+.bq-coaches-team-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  text-align: start;
+  cursor: pointer;
+}
+
+.bq-coaches-team-link-icon {
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-fill-accent-default);
+  color: var(--color-text-accent-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.bq-coaches-team-link-title {
+  display: block;
+  font: 700 var(--text-headline-size) var(--font-family-body);
+}
+
+.bq-coaches-team-link-sub {
+  display: block;
+  font: 500 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+[dir="rtl"] .bq-coaches-team-chevron svg {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 1024px) {
+  .bq-coaches-team-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bq-coaches-team-title {
+    display: none;
+  }
+
+  .bq-coaches-team-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--size-aside);
+    align-items: start;
+  }
+
+  .bq-coaches-team-aside {
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .bq-coaches-team-head {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.2fr);
+    gap: var(--space-3);
+    padding: 0 var(--space-4);
+    font: 700 var(--text-label-size) var(--font-family-mono);
+    letter-spacing: 0.08em;
+    color: var(--color-text-tertiary-default);
+    text-transform: uppercase;
+  }
+
+  .bq-coaches-team-head > :last-child {
+    text-align: end;
+  }
+
+  .bq-coaches-team-row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.2fr);
+    grid-template-areas: "name sessions badge amount";
+    column-gap: var(--space-3);
+  }
+
+  .bq-coaches-team-avatar,
+  .bq-coaches-team-meta {
+    display: none;
+  }
+
+  .bq-coaches-team-sessions {
+    display: block;
+    grid-area: sessions;
+    font: 600 var(--text-subheadline-size) var(--font-family-body);
+  }
+
+  .bq-coaches-team-badge {
+    justify-self: start;
+  }
+
+  .bq-coaches-team-row[data-selected] {
+    background: var(--color-bg-fill-accent-default);
+  }
 }

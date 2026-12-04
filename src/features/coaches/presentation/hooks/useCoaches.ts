@@ -2,6 +2,7 @@ import { useAsync } from "../../../../shared/api/useAsync";
 import { useSave } from "../../../../shared/api/useSave";
 import type { Profile } from "../../../../shared/types";
 import { coachesRepository as repo, type PayMethod } from "../../data/coachesRepository";
+import { monthsBefore } from "../../../../shared/domain/refunds";
 import { ledgerRows, paidThisYear, payableYear, payees, rowFor, type CoachMonth } from "../../domain/payroll";
 
 export const CURRENT_MONTH = repo.currentMonth;
@@ -80,4 +81,34 @@ export function usePayment(coachId: string, month: string) {
     return ok ? remaining : null;
   };
   return { pay, busy, error, setError };
+}
+
+/** Settle, reopen and pay a coach's month as plain calls that throw on failure, for a confirmation sheet
+ * (it shows the error itself). Paying with no amount pays everything that is left. */
+export const monthCalls = {
+  settle: (coachId: string, month: string) => repo.settle(coachId, month),
+  reopen: (coachId: string, month: string) => repo.reopen(coachId, month),
+  markPaid: (coachId: string, month: string) => repo.pay(coachId, month).then(() => undefined),
+};
+
+/** This year's months with every coach's rollup (Team's earlier-months banner, a coach's payouts). */
+export function useYear() {
+  const { data } = useAsync(() => repo.yearRollups(), []);
+  return data ?? null;
+}
+
+/** Everything a coach's profile shows for one month: their year, sessions, packages sold, tiers and clients. */
+export function useCoachProfile(coachId: string, month: string) {
+  return useAsync(async () => {
+    const prev = monthsBefore(month, 1);
+    const [year, sessions, packages, prevPackages, tiers, clients] = await Promise.all([
+      repo.yearRollups(),
+      repo.sessions(coachId, month),
+      repo.packagesByCoach(coachId, month),
+      repo.packagesByCoach(coachId, prev),
+      repo.tiers(),
+      repo.clients(),
+    ]);
+    return { year, sessions: sessions.sessions, packages: packages.packages, prevPackages: prevPackages.packages, tiers: tiers.tiers, clients: clients.clients };
+  }, [coachId, month]);
 }

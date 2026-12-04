@@ -1,7 +1,7 @@
 import { api, MOCK } from "../../../shared/api/backend";
 import { callFn } from "../../../shared/api/core";
 import { currentYearMonths } from "../../../shared/months";
-import type { Session } from "../../../shared/types";
+import type { ClientWithPackage, Session, Tier } from "../../../shared/types";
 import type { PackageWithNames, SettlementPayment } from "../domain/types";
 import type { MonthRollups } from "../domain/payroll";
 
@@ -36,6 +36,11 @@ export const coachesRepository = {
   pay: (coachId: string, month: string, input?: { amount: number; date: string; method: PayMethod; note?: string }) =>
     callFn<{ paidAmount: number; remaining: number }>("pay", { method: "POST", body: { coachId, month, ...input } }),
   payments: (coachId: string, month: string) => callFn<{ payments: SettlementPayment[] }>(`pay/payments?coachId=${coachId}&month=${month}`),
+
+  /** The pay tiers (rate and private-training cut). */
+  tiers: () => api.tiers() as Promise<{ tiers: Tier[] }>,
+  /** Every client with their package: a coach's private clients come from here. */
+  clients: () => api.clients() as Promise<{ clients: ClientWithPackage[] }>,
 
   /** Every private package a coach sold in a month, with client/bundle names attached. */
   packagesByCoach: (coachId: string, month: string) => callFn<{ packages: PackageWithNames[] }>(`packages/by-coach/${coachId}/${month}`),
