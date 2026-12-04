@@ -24,6 +24,10 @@ export const catalogRepository = {
 
   // Recurring classes (created and edited through the shared SeriesSheet)
   classSeries: () => api.classSeries(),
+  /** Upcoming sessions (the next date of each class). */
+  classes: () => api.classes(),
+  /** Every client with their plan: who holds which plan or bundle. */
+  clients: () => api.clients(),
 
   // Locations
   locations: () => api.locations(),

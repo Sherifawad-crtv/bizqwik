@@ -1,0 +1,133 @@
+/* Styles for FounderCatalog.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-catalog-founder,
+.bq-catalog-founder-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bq-catalog-founder-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.bq-catalog-founder-title {
+  margin: 0;
+}
+
+.bq-catalog-founder-add {
+  display: inline-flex;
+  width: var(--size-control);
+  height: var(--size-control);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface-default);
+}
+
+.bq-catalog-founder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-column), 1fr));
+  gap: var(--space-3);
+}
+
+.bq-catalog-founder-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bq-catalog-founder-card[data-ended] {
+  opacity: 0.55;
+}
+
+.bq-catalog-founder-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.bq-catalog-founder-card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 700 var(--text-headline-size) var(--font-family-body);
+}
+
+.bq-catalog-founder-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.bq-catalog-founder-prices > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-item);
+  background: var(--color-bg-surface-secondary-default);
+  font: 800 var(--text-callout-size) var(--font-family-body);
+}
+
+.bq-catalog-founder-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font: 500 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+.bq-catalog-founder-card-foot b {
+  color: var(--color-text-primary-default);
+  font-size: var(--text-callout-size);
+}
+
+.bq-catalog-founder-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  text-align: start;
+  cursor: pointer;
+}
+
+.bq-catalog-founder-link-icon {
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-fill-accent-default);
+  color: var(--color-text-accent-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.bq-catalog-founder-text-link {
+  align-self: flex-start;
+  min-height: var(--size-touch);
+  color: var(--color-text-accent-default);
+  font: 700 var(--text-subheadline-size) var(--font-family-body);
+  cursor: pointer;
+}
+
+[dir="rtl"] .bq-catalog-founder-chevron svg {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 1024px) {
+  .bq-catalog-founder-title {
+    display: none;
+  }
+
+  .bq-catalog-founder-top {
+    justify-content: flex-end;
+  }
+}

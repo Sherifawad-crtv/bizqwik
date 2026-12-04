@@ -8,6 +8,7 @@ import { useAuth } from "../../../shared/session/auth";
 import { ClassesPanel } from "./Classes";
 import { PlansPanel } from "./Plans";
 import { LocationsCard, SoloOffer } from "./Solo";
+import { FounderCatalog } from "./FounderCatalog";
 
 type Tab = "classes" | "plans" | "pt";
 
@@ -16,7 +17,11 @@ type Tab = "classes" | "plans" | "pt";
  * memberships and class bundles), and private-training bundles. */
 export function Catalog() {
   const { orgMode } = useAuth();
-  const solo = orgMode === "solo";
+  return orgMode === "solo" ? <SoloCatalog /> : <FounderCatalog />;
+}
+
+function SoloCatalog() {
+  const solo = true;
   // A solo owner opens on her plans; a team catalog on its classes.
   const [tab, setTab] = useSticky<Tab>("catalogTab", solo ? "plans" : "classes", { valid: (v) => ["classes","plans","pt"].includes(v) });
   useSetHeader(solo ? { kicker: "WHAT YOU SELL", title: "Plans" } : { kicker: "WHAT YOU SELL", title: "Catalog" }, [solo]);
