@@ -1,6 +1,7 @@
 import { api, MOCK } from "../../../shared/api/backend";
 import { callFn } from "../../../shared/api/core";
 import type { PnlRefunds } from "../../../shared/domain/refunds";
+import type { PnlWindow } from "../domain/founder";
 
 // Data layer: every server call the money feature makes. These endpoints are
 // shared with other features, so they stay in shared/api and are wrapped here.
@@ -16,4 +17,6 @@ export const moneyRepository = {
   currentMonth: MOCK.CURRENT_MONTH,
   /** The P&L window ending at `month`; only its refunds per month are used here. */
   pnlRefunds: (month: string) => callFn<PnlRefunds>(`accounting/pnl?month=${month}`),
+  /** The same P&L window with every figure the founder's Overview needs. */
+  pnlWindow: (month: string) => callFn<PnlWindow>(`accounting/pnl?month=${month}`),
 };

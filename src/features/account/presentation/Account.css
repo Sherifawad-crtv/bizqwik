@@ -103,3 +103,17 @@
     margin-top: 0;
   }
 }
+
+.bq-account-language-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-divider);
+}
+
+.bq-account-language-label {
+  font: 600 var(--text-body-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+}

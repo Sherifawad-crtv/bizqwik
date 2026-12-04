@@ -61,7 +61,7 @@ export function useNeedsYou() {
   })();
   return useAsync(async () => {
     const [last, now, clients] = await Promise.all([repo.month(prior), repo.month(here), repo.clients()]);
-    return needsYou(last.rows, now.rows, clients.clients);
+    return needsYou(last.rows, now.rows, clients.clients, prior);
   }, [here, prior]);
 }
 

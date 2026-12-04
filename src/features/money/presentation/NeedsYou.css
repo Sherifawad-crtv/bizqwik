@@ -11,7 +11,7 @@
 .bq-money-needs-you-row {
   width: 100%;
   gap: var(--space-3);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 
@@ -31,4 +31,8 @@
 .bq-money-needs-you-text {
   font: 600 var(--text-subheadline-size) var(--font-family-body);
   color: var(--color-text-primary-default);
+}
+
+[dir="rtl"] .bq-money-needs-you-chevron svg {
+  transform: scaleX(-1);
 }

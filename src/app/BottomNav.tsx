@@ -4,6 +4,7 @@ import { matchTabIndex, type NavItem } from "../shared/screen/nav";
 import { useIsNarrowPhone } from "../design-system/hooks/useIsMobile";
 import { noteTabTap } from "../shared/screen/tabTap";
 import { CONTROL_MS, QUICK_MS, tr } from "../design-system/motion/motion";
+import { useT } from "../shared/i18n/i18n";
 import "./BottomNav.css";
 
 const BAR_BORDER = 1;
@@ -16,6 +17,9 @@ const REGULAR = { ITEM: 50, GAP: 6, PAD: 6 };
 const COMPACT = { ITEM: 48, GAP: 4, PAD: 7 };
 
 export function BottomNav({ items }: { items: NavItem[] }) {
+  const { locale, navLabel } = useT();
+  // Right to left: the first tab sits at the right edge, so the pill travels the other way.
+  const dirSign = locale === "ar" ? -1 : 1;
   const { pathname } = useLocation();
   const activeIndex = matchTabIndex(pathname, items);
   const narrow = useIsNarrowPhone();
@@ -55,16 +59,16 @@ export function BottomNav({ items }: { items: NavItem[] }) {
       {activeIndex >= 0 && (
         <div className="bq-bottom-nav-layer"
           aria-hidden
-          style={{ left: PAD, top: PAD, width: INDICATOR, height: INDICATOR, transform: `translateX(${activeIndex * (ITEM + GAP)}px)`, transition: tr("transform", CONTROL_MS) }}
+          style={{ insetInlineStart: PAD, top: PAD, width: INDICATOR, height: INDICATOR, transform: `translateX(${dirSign * activeIndex * (ITEM + GAP)}px)`, transition: tr("transform", CONTROL_MS) }}
         />
       )}
-      {items.map((t) => (
+      {items.map((it) => (
         <NavLink
-          key={t.key}
-          to={t.path}
-          end={t.path === "/"}
-          title={t.label}
-          aria-label={t.label}
+          key={it.key}
+          to={it.path}
+          end={it.path === "/"}
+          title={navLabel(it)}
+          aria-label={navLabel(it)}
           className="bq-scale bq-bottom-nav-tab"
           onClick={noteTabTap}
           style={{ width: ITEM, height: ITEM }}
@@ -75,7 +79,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
               <span className="bq-bottom-nav-tab-icon"
                 style={{ width: ITEM, height: ITEM, color: isActive ? "var(--color-bg-fill-primary-active)" : "var(--color-text-secondary-default)", transition: tr("color", QUICK_MS) }}
               >
-                <Icon name={t.icon} solid={isActive} />
+                <Icon name={it.icon} solid={isActive} />
               </span>
             </>
           )}

@@ -2,3 +2,4 @@
 export { Money } from "./presentation/Money";
 export { Oversight } from "./presentation/Oversight";
 export { Activity, Transactions } from "./presentation/Activity";
+export { FounderOverview } from "./presentation/FounderOverview";

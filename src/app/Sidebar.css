@@ -18,7 +18,7 @@
   width: 250px;
   flex: none;
   background: var(--color-bg-surface-primary-default);
-  border-right: var(--border-divider);
+  border-inline-end: var(--border-divider);
   display: flex;
   flex-direction: column;
   padding: var(--space-6) var(--space-4);

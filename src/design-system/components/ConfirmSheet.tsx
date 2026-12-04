@@ -13,9 +13,13 @@ interface ConfirmSheetProps {
   confirmLabel: string;
   danger?: boolean;
   onConfirm: () => Promise<void>;
+  /** A short recap of what is about to happen: label and value pairs, shown above the button. */
+  recap?: { label: string; value: string }[];
+  /** The Cancel button's words (the app's language). */
+  cancelLabel?: string;
 }
 
-export function ConfirmSheet({ open, onClose, kicker, title, sub, confirmLabel, danger, onConfirm }: ConfirmSheetProps) {
+export function ConfirmSheet({ open, onClose, kicker, title, sub, confirmLabel, danger, onConfirm, recap, cancelLabel = "Cancel" }: ConfirmSheetProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { confirmed, iconIn, showSuccess, cancelPending } = useSheetSuccess(open, onClose);
@@ -47,6 +51,16 @@ export function ConfirmSheet({ open, onClose, kicker, title, sub, confirmLabel, 
           <div className="bq-label">{kicker}</div>
           <div className="bq-confirm-sheet-title">{title}</div>
           {sub && <div className="bq-confirm-sheet-meta">{sub}</div>}
+          {recap && recap.length > 0 && (
+            <dl className="bq-confirm-sheet-recap">
+              {recap.map((r) => (
+                <div key={r.label} className="bq-confirm-sheet-recap-row">
+                  <dt>{r.label}</dt>
+                  <dd className="tabular">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {error && (
             <div className="bq-rise bq-confirm-sheet-error">
               {error}
@@ -56,7 +70,7 @@ export function ConfirmSheet({ open, onClose, kicker, title, sub, confirmLabel, 
             {confirmLabel}
           </Button>
           <Button className="bq-mt-2" variant="quiet" fullWidth onClick={handleClose} disabled={busy}>
-            Cancel
+            {cancelLabel}
           </Button>
         </>
       )}

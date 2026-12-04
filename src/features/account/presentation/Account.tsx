@@ -9,6 +9,9 @@ import { Avatar } from "../../../design-system/components/Avatar";
 import { Button } from "../../../design-system/components/Button";
 import { Icon, type IconName } from "../../../design-system/components/Icon";
 import { ROLE_LABELS } from "../../../shared/types";
+import { Segmented } from "../../../design-system/components/Segmented";
+import { setLocale, type Locale } from "../../../shared/i18n/locale";
+import { useT } from "../../../shared/i18n/i18n";
 import { cachedPushOn, disablePush, enablePush, isIOS, isStandalone, primePushState, pushSupported, syncPushSubscriptionInBackground } from "../../../shared/platform/push";
 import "./Account.css";
 
@@ -38,6 +41,7 @@ export function Account() {
 
       <div className="bq-card bq-account-settings-card">
         <NotificationsRow />
+        <LanguageRow />
         <SettingsRow icon="account" label="Account Settings" onClick={() => navigate("/account/profile")} />
         <SettingsRow icon="lock" label="Password Settings" onClick={() => navigate("/account/password")} last />
       </div>
@@ -45,6 +49,24 @@ export function Account() {
       <Button className="bq-gap-2" variant="danger" fullWidth={isMobile} size={isMobile ? "lg" : "md"} onClick={doLogout}>
         <Icon name="logout" size={18} /> Sign out
       </Button>
+    </div>
+  );
+}
+
+/** English or Arabic (right to left). The choice stays on this device. */
+function LanguageRow() {
+  const { t, locale } = useT();
+  return (
+    <div className="bq-account-language-row">
+      <span className="bq-account-language-label">{t("account.language")}</span>
+      <Segmented<Locale>
+        value={locale}
+        onChange={setLocale}
+        options={[
+          { value: "en", label: "English" },
+          { value: "ar", label: "العربية" },
+        ]}
+      />
     </div>
   );
 }

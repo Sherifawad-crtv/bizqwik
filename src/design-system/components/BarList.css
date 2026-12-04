@@ -1,0 +1,49 @@
+/* BarList: horizontal 14px bars with a label and a figure each. */
+.bq-bar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bq-bar-list-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.bq-bar-list-label {
+  flex: 1;
+  min-width: 0;
+  font: 600 var(--text-subheadline-size) var(--font-family-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bq-bar-list-value {
+  font: 700 var(--text-subheadline-size) var(--font-family-body);
+}
+
+.bq-bar-list-note {
+  min-width: 36px;
+  text-align: end;
+  font: 500 var(--text-caption-1-size) var(--font-family-body);
+  color: var(--color-text-tertiary-default);
+}
+
+.bq-bar-list-track {
+  height: 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface-secondary-default);
+  overflow: hidden;
+}
+
+.bq-bar-list-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-fill-primary-default);
+}

@@ -193,3 +193,21 @@ textarea {
   .bq-rise { animation-name: bqFade; }
   .bq-skel { animation: none; }
 }
+
+/* Arabic (right to left): Readex Pro for every word and figure. Letters in Arabic join,
+   so the tracking and capitals used on Latin labels are switched off. */
+html[lang="ar"] {
+  --font-family-body: var(--font-family-arabic);
+  --font-family-mono: var(--font-family-arabic);
+}
+html[lang="ar"] .bq-label,
+html[lang="ar"] .bq-tag,
+html[lang="ar"] .bq-badge,
+html[lang="ar"] .bq-meta,
+html[lang="ar"] .bq-stat-xl,
+html[lang="ar"] .bq-stat-lg,
+html[lang="ar"] .bq-stat-md,
+html[lang="ar"] .bq-stat-sm {
+  letter-spacing: 0;
+  text-transform: none;
+}

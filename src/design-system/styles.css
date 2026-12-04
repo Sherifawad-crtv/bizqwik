@@ -17,6 +17,10 @@
 @import "./components/Chip.css";
 @import "./components/Avatar.css";
 @import "./components/BarChart.css";
+@import "./components/ColumnChart.css";
+@import "./components/BarList.css";
+@import "./components/GradientHeader.css";
+@import "./components/MonthSwitcher.css";
 @import "./components/ConfirmSheet.css";
 @import "./components/DateField.css";
 @import "./components/EmptyState.css";

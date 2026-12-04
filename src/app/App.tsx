@@ -10,7 +10,7 @@ import { Shell } from "./Shell";
 import { Login, Signup } from "../features/auth";
 import { Home } from "./Home";
 import { Account } from "../features/account";
-import { Activity, Money, Oversight, Transactions } from "../features/money";
+import { Activity, FounderOverview, Money, Oversight, Transactions } from "../features/money";
 import { Catalog } from "../features/catalog";
 import { Accounting } from "../features/accounting";
 import { CoachesOverview, History, Pay } from "../features/coaches";
@@ -20,6 +20,7 @@ import { ClassesManage } from "../features/classes";
 import { isChunkLoadError, reloadForUpdate } from "./chunkReload";
 
 import { LaunchGate } from "./Splash";
+import { LocaleProvider } from "../shared/i18n/i18n";
 
 
 // Screens most people never open load on demand, keeping the first download small.
@@ -76,6 +77,7 @@ function WarmScreens() {
 
 export default function App() {
   return (
+    <LocaleProvider>
     <BrowserRouter>
       <AuthProvider>
         <HeaderProvider>
@@ -145,7 +147,7 @@ export default function App() {
                   <Route element={<RequireRole roles={["dept_head"]} />}>
                     <Route path="/money" element={<Money />} />
                     <Route element={<RequireTeam />}>
-                      <Route path="/oversight" element={<Oversight />} />
+                      <Route path="/oversight" element={<FounderOverview />} />
                     </Route>
                     <Route path="/classes" element={<ClassesManage />} />
                     <Route element={<RequireTeam />}>
@@ -181,5 +183,6 @@ export default function App() {
         </HeaderProvider>
       </AuthProvider>
     </BrowserRouter>
+    </LocaleProvider>
   );
 }

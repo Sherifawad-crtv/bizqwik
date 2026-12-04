@@ -1,0 +1,165 @@
+/* ColumnChart: grouped or stacked columns by month. Always laid out left to right. */
+.bq-column-chart {
+  direction: ltr;
+  --column-width: 16px;
+}
+
+@media (min-width: 1024px) {
+  .bq-column-chart { --column-width: 24px; }
+}
+
+.bq-column-chart-body {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.bq-column-chart-axis {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 180px;
+  min-width: 36px;
+  font: 500 var(--text-caption-2-size) var(--font-family-body);
+  color: var(--color-text-tertiary-default);
+  position: relative;
+}
+
+.bq-column-chart-unit {
+  position: absolute;
+  top: calc(-1 * var(--space-4));
+  inset-inline-end: 0;
+}
+
+.bq-column-chart-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-top: var(--space-5);
+  margin-top: calc(-1 * var(--space-5));
+}
+
+.bq-column-chart-scroll::-webkit-scrollbar { display: none; }
+
+.bq-column-chart-plot {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 180px;
+  min-width: 100%;
+  width: max-content;
+  padding-bottom: var(--space-6);
+  box-sizing: content-box;
+}
+
+.bq-column-chart-grid {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  border-top: var(--border-divider);
+}
+
+.bq-column-chart-grid[data-at="top"] { top: 0; }
+.bq-column-chart-grid[data-at="middle"] { top: 50%; }
+.bq-column-chart-grid[data-at="bottom"] { top: 100%; }
+
+.bq-column-chart-group {
+  position: relative;
+  flex: 1;
+  min-width: calc(var(--column-width) * 2 + var(--space-5));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+}
+
+.bq-column-chart-columns {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.bq-column-chart-columns[data-stacked] {
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.bq-column-chart-column {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--column-width);
+  border-radius: var(--radius-bar) var(--radius-bar) 0 0;
+  background: var(--color-bg-fill-primary-default);
+}
+
+.bq-column-chart-column[data-tone="neutral"] { background: var(--color-bg-fill-chart-neutral); }
+
+.bq-column-chart-columns[data-stacked] .bq-column-chart-column { border-radius: 0; }
+.bq-column-chart-columns[data-stacked] .bq-column-chart-column:last-child { border-radius: var(--radius-bar) var(--radius-bar) 0 0; }
+
+.bq-column-chart-value {
+  position: absolute;
+  bottom: 100%;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  padding-bottom: var(--space-1);
+  font: 700 var(--text-caption-2-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+  white-space: nowrap;
+}
+
+.bq-column-chart-label {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  font: 500 var(--text-caption-1-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+  white-space: nowrap;
+}
+
+.bq-column-chart-group[aria-pressed="true"] .bq-column-chart-label { color: var(--color-text-primary-default); font-weight: 700; }
+
+.bq-column-chart-foot {
+  direction: initial;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.bq-column-chart-legend {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.bq-column-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 600 var(--text-caption-1-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+.bq-column-chart-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-fill-primary-default);
+}
+
+.bq-column-chart-swatch[data-tone="neutral"] { background: var(--color-bg-fill-chart-neutral); }
+
+.bq-column-chart-readout {
+  font: 600 var(--text-caption-1-size) var(--font-family-body);
+  color: var(--color-text-primary-default);
+}

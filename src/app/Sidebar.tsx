@@ -6,9 +6,11 @@ import { useAuth } from "../shared/session/auth";
 import { navFor, type NavItem } from "../shared/screen/nav";
 import { ROLE_LABELS } from "../shared/types";
 import { QUICK_MS, tr } from "../design-system/motion/motion";
+import { useT } from "../shared/i18n/i18n";
 import "./Sidebar.css";
 
 function SidebarItem({ item }: { item: NavItem }) {
+  const { navLabel } = useT();
   const [hovered, setHovered] = useState(false);
   return (
     <NavLink className="bq-sidebar-item-link" to={item.path} end={item.path === "/"} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
@@ -17,7 +19,7 @@ function SidebarItem({ item }: { item: NavItem }) {
           style={{ background: isActive ? "var(--color-bg-fill-accent-default)" : hovered ? "var(--color-bg-surface-secondary-default)" : "transparent", color: isActive ? "var(--color-bg-fill-primary-active)" : hovered ? "var(--color-text-primary-default)" : "var(--color-text-secondary-default)", transition: tr(["background", "color"], QUICK_MS) }}
         >
           <Icon name={item.icon} size={19} solid={isActive} />
-          {item.label}
+          {navLabel(item)}
         </div>
       )}
     </NavLink>

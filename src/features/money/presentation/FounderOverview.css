@@ -1,0 +1,184 @@
+/* Styles for FounderOverview.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-money-founder-header {
+  margin-bottom: var(--space-4);
+}
+
+.bq-money-founder-hello {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.bq-money-founder-hello-text {
+  min-width: 0;
+}
+
+.bq-money-founder-subtle {
+  font: 500 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-on-media-secondary);
+}
+
+.bq-money-founder-range {
+  margin-bottom: var(--space-5);
+}
+
+.bq-money-founder-profit-label {
+  font: 700 var(--text-label-size) var(--font-family-mono);
+  letter-spacing: 0.08em;
+  color: var(--color-text-on-media-secondary);
+}
+
+.bq-money-founder-profit {
+  margin-top: var(--space-2);
+  font-size: var(--text-stat-hero-size);
+  overflow-wrap: anywhere;
+}
+
+.bq-money-founder-definition {
+  margin-top: var(--space-2);
+  font: 500 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-on-media-secondary);
+}
+
+.bq-money-founder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.bq-money-founder-period {
+  margin-inline-start: auto;
+  font: 700 var(--text-caption-2-size) var(--font-family-body);
+  letter-spacing: 0.06em;
+  color: var(--color-text-on-media-secondary);
+}
+
+.bq-money-founder-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bq-money-founder-side,
+.bq-money-founder-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.bq-money-founder-side > *,
+.bq-money-founder-main > * {
+  margin: 0 !important;
+}
+
+.bq-money-founder-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.bq-money-founder-toggle {
+  margin-bottom: var(--space-4);
+}
+
+.bq-money-founder-coach-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  column-gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-divider);
+  font: 600 var(--text-subheadline-size) var(--font-family-body);
+}
+
+.bq-money-founder-coach-row > :nth-child(n + 2) {
+  text-align: end;
+  min-width: 72px;
+}
+
+.bq-money-founder-coach-row:last-child {
+  border-bottom: 0;
+}
+
+.bq-money-founder-coach-head {
+  padding-top: 0;
+  font: 700 var(--text-label-size) var(--font-family-mono);
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary-default);
+}
+
+.bq-money-founder-coach-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bq-money-founder-pnl {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  text-align: start;
+  cursor: pointer;
+}
+
+.bq-money-founder-pnl-icon {
+  width: var(--size-touch);
+  height: var(--size-touch);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-fill-accent-default);
+  color: var(--color-text-accent-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.bq-money-founder-pnl-title {
+  display: block;
+  font: 700 var(--text-headline-size) var(--font-family-body);
+}
+
+.bq-money-founder-pnl-sub {
+  display: block;
+  font: 500 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-secondary-default);
+}
+
+[dir="rtl"] .bq-money-founder-chevron svg {
+  transform: scaleX(-1);
+}
+
+.bq-money-founder-note {
+  text-align: center;
+  padding: 0 var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .bq-money-founder-header {
+    padding: var(--space-8);
+  }
+
+  .bq-money-founder-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .bq-money-founder-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .bq-money-founder-side {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
