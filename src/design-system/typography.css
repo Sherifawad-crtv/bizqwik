@@ -1,8 +1,11 @@
 /* ───────────────────────────── Type helpers ─────────────────────────────
    The text styles screens repeat most, once. */
-.bq-label { font: var(--text-label-weight) var(--text-label-size) var(--font-family-mono); letter-spacing: 0.08em; color: var(--color-text-tertiary-default); }
-.bq-meta { font: var(--text-meta-weight) var(--text-meta-size) var(--font-family-mono); color: var(--color-text-tertiary-default); }
-/* A line of meta text or a sentence under a title: body font. bq-meta (mono) is for labels and numbers only. */
+.bq-label { font: var(--text-label-weight) var(--text-label-size) var(--font-family-body); color: var(--color-text-secondary-default); }
+/* Day headers, sheet eyebrows and table headers only: the one place Space Mono is used. Arabic: Readex Pro 600, no tracking. */
+.bq-section-label { font: var(--text-section-label-weight) var(--text-section-label-size) var(--font-family-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-secondary-default); }
+html[lang="ar"] .bq-section-label { font-family: var(--font-family-body); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.bq-meta { font: var(--text-meta-weight) var(--text-meta-size) var(--font-family-body); font-variant-numeric: tabular-nums; color: var(--color-text-tertiary-default); }
+/* A line of meta text or a sentence under a title: body font. */
 .bq-note { font: var(--text-footnote-weight) var(--text-footnote-size) var(--font-family-body); color: var(--color-text-secondary-default); }
 .bq-title { font: var(--text-title-1-weight) var(--text-title-1-size)/1.2 var(--font-family-body); letter-spacing: -0.02em; margin: var(--space-1) 0 var(--space-4); }
 .bq-h2 { font: var(--text-title-2-weight) var(--text-title-2-size) var(--font-family-body); letter-spacing: -0.01em; }
