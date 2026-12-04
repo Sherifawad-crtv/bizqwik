@@ -29,6 +29,7 @@ test("members: 'Ending soon' lists who needs a nudge and opens WhatsApp with a r
   await expect(page.getByText(/Ends in 3 days/)).toBeVisible();
 
   await page.getByText("Mona Ali").click();
+  await page.getByRole("button", { name: "More", exact: true }).click(); // desktop: the row opens the profile panel; its ••• opens the client sheet
   await page.getByRole("button", { name: "Remind to renew on WhatsApp" }).click();
   const opened: string[] = await page.evaluate(() => (window as any).__opened);
   expect(opened).toHaveLength(1);

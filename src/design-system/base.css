@@ -19,6 +19,11 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Arabic reads in Readex Pro; every text style follows because they all use this one variable. */
+html[lang="ar"] {
+  --font-family-body: "Readex Pro", "Urbanist", system-ui, sans-serif;
+}
+
 *,
 *::before,
 *::after {

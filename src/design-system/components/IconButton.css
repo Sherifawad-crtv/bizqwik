@@ -15,3 +15,4 @@
 .bq-iconbtn--danger { color: var(--color-text-status-danger-default); background: var(--color-bg-fill-status-danger-default); }
 .bq-iconbtn--neutral { color: var(--color-text-primary-default); background: var(--color-bg-surface-secondary-default); }
 .bq-iconbtn--plain { color: var(--color-text-secondary-default); background: transparent; }
+.bq-iconbtn--glass { color: var(--color-text-on-sky-default); background: var(--color-bg-glass-on-sky); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }

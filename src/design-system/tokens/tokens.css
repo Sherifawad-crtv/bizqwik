@@ -42,12 +42,17 @@
   --primitive-color-surface-alpha-55: rgba(251, 250, 247, 0.55);
   --primitive-color-white-alpha-12: rgba(255, 255, 255, 0.12);
   --primitive-color-white-alpha-14: rgba(255, 255, 255, 0.14);
+  --primitive-color-white-alpha-22: rgba(255, 255, 255, 0.22);
   --primitive-color-white-alpha-55: rgba(255, 255, 255, 0.55);
+  --primitive-color-white-alpha-62: rgba(255, 255, 255, 0.62);
   --primitive-color-white-alpha-70: rgba(255, 255, 255, 0.7);
   --primitive-color-black-alpha-12: rgba(0, 0, 0, 0.12);
   --primitive-color-black-alpha-14: rgba(0, 0, 0, 0.14);
   --primitive-color-black-alpha-25: rgba(0, 0, 0, 0.25);
   --primitive-color-black-alpha-70: rgba(0, 0, 0, 0.7);
+  --primitive-color-sky-grey-300: #b8b3c4;
+  --primitive-color-sky-grey-400: #7e7792;
+  --primitive-color-sky-grey-500: #5b5470;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -84,6 +89,7 @@
   --size-control-md: 40px; /** height of the action button in a panel header, and of what sits in a row with it */
   --size-control-sm: 36px; /** height of compact controls: chips, icon buttons, small pill buttons */
   --size-touch: 44px; /** smallest size of anything tappable (Apple's minimum tap target) */
+  --size-panel: 430px; /** width of the client profile panel beside the clients table */
   --font-family-body: Urbanist, system-ui, sans-serif;
   --font-family-mono: 'Space Mono', ui-monospace, monospace;
   --font-family-arabic: 'Readex Pro', Urbanist, system-ui, sans-serif;
@@ -100,6 +106,8 @@
   --font-size-30: 30px;
   --font-size-48: 48px;
   --font-size-56: 56px;
+  --font-size-84: 84px;
+  --font-size-120: 120px;
   --text-large-title-weight: 800;
   --text-title-1-weight: 800;
   --text-title-2-weight: 700;
@@ -118,6 +126,8 @@
   --text-stat-lg-weight: 800;
   --text-stat-md-weight: 800;
   --text-stat-sm-weight: 800;
+  --text-stat-display-weight: 300;
+  --text-stat-display-lg-weight: 300;
   --duration-quick: 0.15s; /** fades, colour changes, presses, tooltips, titles */
   --duration-standard: 0.25s; /** things appearing: banners, rows, content */
   --duration-control: 0.3s; /** controls that travel: switches, sliding pills, reveals */
@@ -149,6 +159,7 @@
   --color-bg-fill-on-media-secondary: var(--primitive-color-white-alpha-12); /** control group on the camera screen */
   --color-bg-fill-on-media-selected: var(--primitive-color-neutral-0); /** chosen option on the camera screen */
   --color-bg-fill-chart-neutral: var(--primitive-color-neutral-600); /** the second series of a chart (the first is the brand colour) */
+  --color-bg-fill-on-sky-default: var(--primitive-color-neutral-0); /** the solid white button on the sky */
   --color-bg-avatar-start: var(--primitive-color-brand-400);
   --color-bg-avatar-end: var(--primitive-color-brand-700);
   --color-bg-overlay-default: var(--primitive-color-ink-alpha-34); /** scrim behind sheets and dialogs */
@@ -159,6 +170,15 @@
   --color-bg-qr-default: var(--primitive-color-neutral-0); /** behind a QR code (scanners need pure white) */
   --color-bg-hero-start: var(--primitive-color-brand-500);
   --color-bg-hero-end: var(--primitive-color-brand-700);
+  --color-bg-sky-top: var(--primitive-color-brand-500); /** top of the sky */
+  --color-bg-sky-middle: var(--primitive-color-brand-400); /** middle of the sky */
+  --color-bg-sky-low: var(--primitive-color-brand-300); /** where the sky starts to fade into the page */
+  --color-bg-sky-glow: var(--primitive-color-brand-400); /** soft light at the top-right */
+  --color-bg-sky-muted-top: var(--primitive-color-sky-grey-500); /** top of a grey sky (a client whose plan has ended) */
+  --color-bg-sky-muted-middle: var(--primitive-color-sky-grey-400); /** middle of a grey sky */
+  --color-bg-sky-muted-low: var(--primitive-color-sky-grey-300); /** fade of a grey sky */
+  --color-bg-glass-on-sky: var(--primitive-color-white-alpha-22); /** chips, round buttons and glass buttons on the sky */
+  --color-bg-glass-tile: var(--primitive-color-white-alpha-62); /** bigger glass: the quick-pass tiles and the light glass button */
   --color-text-primary-default: var(--primitive-color-neutral-900);
   --color-text-secondary-default: var(--primitive-color-neutral-600);
   --color-text-tertiary-default: var(--primitive-color-neutral-500);
@@ -172,6 +192,8 @@
   --color-text-on-media-default: var(--primitive-color-neutral-0);
   --color-text-on-media-secondary: var(--primitive-color-white-alpha-70);
   --color-text-on-media-selected: var(--primitive-color-neutral-1000); /** text on the selected camera option */
+  --color-text-on-sky-default: var(--primitive-color-neutral-0); /** text on the sky */
+  --color-text-on-sky-secondary: var(--primitive-color-white-alpha-70); /** smaller text on the sky */
   --color-border-primary-default: var(--primitive-color-neutral-200); /** dividers and field outlines (cards have no stroke) */
   --color-border-glass-default: var(--primitive-color-white-alpha-55); /** edge of the frosted tab bar */
   --color-border-glass-strong: var(--primitive-color-white-alpha-70); /** top highlight of the frosted tab bar */
@@ -194,6 +216,8 @@
   --text-stat-lg-size: var(--font-size-30);
   --text-stat-md-size: var(--font-size-24);
   --text-stat-sm-size: var(--font-size-20);
+  --text-stat-display-size: var(--font-size-84);
+  --text-stat-display-lg-size: var(--font-size-120);
   --shadow-float: 0px 14px 34px 0px var(--primitive-color-ink-alpha-18); /** things floating over the page */
   --shadow-push: -8px 0px 24px 0px var(--primitive-color-black-alpha-12); /** left edge of a screen sliding in */
   --shadow-raised: 0px 4px 14px 0px var(--primitive-color-black-alpha-12); /** small floating control (pull-to-refresh spinner) */
@@ -201,6 +225,7 @@
   --shadow-thumb: 0px 1px 3px 0px var(--primitive-color-black-alpha-25); /** switch knob */
   --shadow-fab: 0px 12px 30px 0px var(--primitive-color-brand-alpha-40); /** glow under the floating action button */
   --shadow-cta: 0px 12px 30px 0px var(--primitive-color-brand-alpha-28); /** glow under a big primary call to action */
+  --shadow-glass: 0px 8px 24px 0px var(--primitive-color-ink-alpha-10); /** what lifts a frosted glass surface (no stroke, no highlight line) */
   --color-bg-fill-status-paid-default: var(--color-bg-fill-success-default);
   --color-bg-fill-status-logging-default: var(--color-bg-fill-warning-default);
   --color-bg-fill-status-settled-default: var(--color-bg-fill-accent-selected);

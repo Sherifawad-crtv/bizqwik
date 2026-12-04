@@ -5,7 +5,7 @@
   align-items: center;
   gap: var(--space-2);
   background: var(--color-bg-surface-secondary-default);
-  border: var(--border-outline);
+  border: 0;
   border-radius: var(--radius-item);
   padding: 0 var(--space-4);
   height: 52px;
@@ -20,3 +20,14 @@
   font: 600 var(--text-callout-size) var(--font-family-body);
   color: var(--color-text-primary-default);
 }
+
+/* On the sky: a frosted field (fill + blur, no line) with light text. */
+.bq-search-field--glass {
+  background: var(--color-bg-glass-on-sky);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  color: var(--color-text-on-sky-default);
+}
+.bq-search-field--glass .bq-search-field-icon { color: var(--color-text-on-sky-secondary); }
+.bq-search-field--glass .bq-search-field-input { color: var(--color-text-on-sky-default); }
+.bq-search-field--glass .bq-search-field-input::placeholder { color: var(--color-text-on-sky-secondary); opacity: 1; }

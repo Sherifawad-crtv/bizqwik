@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { fmt } from "../../design-system/format";
 import { useLocale, type Locale } from "./locale";
-import type { Dict, Key } from "./en";
+import type { Dict, Key } from "./founder.en";
 
 // Words the founder screens show, in English and Arabic. Each language is its own
 // file, loaded when the language is chosen, so the first download stays small.
@@ -9,8 +9,8 @@ import type { Dict, Key } from "./en";
 // ".other" …) and fills `{count}`; a key that is missing shows the English words.
 
 const loaders: Record<Locale, () => Promise<{ default: Dict }>> = {
-  en: () => import("./en"),
-  ar: () => import("./ar"),
+  en: () => import("./founder.en"),
+  ar: () => import("./founder.ar"),
 };
 const loaded: Partial<Record<Locale, Dict>> = {};
 

@@ -75,7 +75,7 @@ for (const lang of ["en", "ar"] as const) {
         test(`${name} renders`, async ({ page }) => {
           const errors: string[] = [];
           page.on("pageerror", (e) => errors.push(e.message));
-          await page.addInitScript((l) => localStorage.setItem("bizqwik.lang", l), lang);
+          await page.addInitScript((l) => localStorage.setItem("bq-lang", l), lang);
           await mockBackend(page, "dept_head", handlers);
           await page.goto(url);
           await page.waitForLoadState("networkidle");

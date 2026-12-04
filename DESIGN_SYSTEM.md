@@ -81,6 +81,10 @@ The state is always written, even when it's `default`.
 | `--color-bg-surface-primary-default` | cards, sheets, floating containers |
 | `--color-bg-surface-secondary-default` | inner fills: segmented tracks, search fields, neutral tags |
 | `--color-bg-surface-glass-default` | frosted tab bar |
+| `--color-bg-sky-top` / `-middle` / `-low` / `-glow` (+ `-muted-*`) | the violet sky of a `SkyHeader` (grey for a plan that has ended) |
+| `--color-bg-glass-on-sky` / `-tile` | frosted fills on the sky: chips and round buttons / quick-pass tiles and light glass buttons |
+| `--color-bg-fill-on-sky-default` | the solid white button on the sky |
+| `--color-text-on-sky-default` / `-secondary` | text on the sky |
 | `--color-bg-fill-primary-default` / `-active` | primary button, active control, chart bars / pressed |
 | `--color-bg-fill-accent-default` / `-selected` / `-active` / `-strong` | soft brand tints / selected item / highlighted band / decorative light brand |
 | `--color-bg-overlay-default` / `-dim` / `-photo` | sheet scrim / screen underneath a push / fade over a photo |
@@ -123,6 +127,7 @@ Screens pick a role, never a pixel size. Each role has `--text-<role>-size` and
 | Meta | 13 / 400 mono | `bq-meta` | mono, for labels and numbers only |
 | Note | 13 / 400 body | `bq-note` | a sentence or meta line under a title (sans) |
 | Stat XL / Hero / LG / MD / SM | 56 / 48 / 30 / 24 / 20, 800 | `bq-stat-xl / lg / md / sm`, `--text-stat-hero-*` | big numbers (Hero: a screen's main money figure) |
+| Stat Display / Display LG | 84 / 120, 300 (light) | `--text-stat-display-*`, `--text-stat-display-lg-*` | the one big light number on a sky (checked in today) |
 
 Fonts: `--font-family-body` (Urbanist) for words, `--font-family-mono` (Space
 Mono) for labels, meta and figures. `tabular` for figures that must not change
@@ -165,6 +170,7 @@ A value between two steps goes to the nearest one; a tie goes to the multiple of
 | `--size-touch` | 44 | smallest size of anything tappable |
 | `--size-control-lg` | 56 | height of a prominent action on a desktop page (the desk's quick-action tiles) |
 | `--size-page` | 1440 | widest a desktop page's content gets; beyond it the page stays this wide and is centred (set once, in the shell) |
+| `--size-panel` | 430 | width of the client profile panel beside the clients table |
 | `--size-aside` | 400 | width of the side column on a desktop page (next to the main column) |
 | `--size-column` | 420 | max width of one-column content: sheets, the QR scanner, phone sign-in cards, the floating bookings bar |
 | `--size-label-column` | 110 | width of the label column in a detail sheet's label / value rows |
@@ -208,7 +214,8 @@ fade (`useReducedMotion`), never nothing.
 | `--shadow-lifted` | a card picked up / floating while scrolling |
 | `--shadow-thumb` | switch knob |
 | `--shadow-fab` / `--shadow-cta` | brand glow under the FAB / a big call to action |
-| `--shadow-glass-highlight` | inner top highlight of the frosted tab bar |
+| `--shadow-glass-highlight` | inner top highlight of the frosted tab bar (not used: frosted surfaces carry no highlight line) |
+| `--shadow-glass` | what lifts a frosted glass surface (chips, glass buttons, quick-pass tiles) |
 
 Cards don't have shadows.
 
@@ -225,6 +232,7 @@ Cards don't have shadows.
 | A list of rows | `<Card pad="none" clip>` + `ListRow` (`divider`, `density="compact"`) or `listRowClass()` | last row: `divider={false}` |
 | A list whose rows are added / removed | wrap rows in `MotionList` | rows grow in and fold away |
 | A section heading (title · count · action) | `SectionHeader` | |
+| A header on the violet sky (Desk, client profile) | `SkyHeader` (`tone="muted"` for the grey one: a plan that has ended) | gradient from tokens (`color-bg-sky-*`); on it use only frosted glass or solid white, never a line |
 | A screen's title and Back | `useSetHeader({ kicker, title })` (+ `useBackAction(fn)` on sub-pages) | `shared/screen/`; the Shell draws the bar |
 | A sub-page's main buttons | `useFloatingActions(<Button…/>)` | `shared/screen/`; they float in the tab bar's place |
 | A collapsible section | `Reveal` | |
@@ -236,11 +244,13 @@ Cards don't have shadows.
 
 | I need | Use | Notes |
 |---|---|---|
-| A button | `Button` (`variant` primary / secondary / quiet / danger, `size`, `fullWidth`, `loading`) | never style a `<button>` by hand. A button that is working (saving, sending, checking in) gets `loading`: it keeps its label and size, shows a spinner over it and can't be pressed again. Never swap its label for "Saving…" or "…" |
-| An icon-only round button | `IconButton` (`icon`, `label`, `tone`) | `label` is required |
+| A button | `Button` (`variant` primary / secondary / quiet / danger; on a `SkyHeader`: `onSky` solid white, `glass` light frosted, `frost` strong frosted; `size`, `fullWidth`, `loading`) | never style a `<button>` by hand. A button that is working (saving, sending, checking in) gets `loading`: it keeps its label and size, shows a spinner over it and can't be pressed again. Never swap its label for "Saving…" or "…" |
+| An icon-only round button | `IconButton` (`icon`, `label`, `tone`; `tone="glass"` on a `SkyHeader`) | `label` is required |
 | An editor with several fields (a plan, a PT bundle) | `BuilderPage` (`sections`, `onSave`, success props) | a bottom sheet on a phone; on desktop a full page with Close and Save on top and a section nav on the left |
 | Everything you can do to a list row (edit, duplicate, delete) | `RowMenu` | the "⋯" at the end of the row; `items` with `danger` last and red; pair delete with `ConfirmSheet`; never an inline trash icon |
 | A selectable filter / choice | `Chip` (+ `ChipGroup`) | `size="sm"` for dense rows |
+| How much of a plan is left, on a client card (ring with a short text inside) | `PlanRing` (`value` 0–1, `text`, `tone`) | follows the reading direction |
+| A small frosted pill on the sky (a count with a label) | class `bq-glass-chip`; quick-pass tile: `Button variant="frost"` + class `bq-glass-tile` | fill + blur + soft shadow, no stroke |
 | How much of a plan or a pack is left (thin progress bar) | `CapacityBar` | `value` 0–1, `tone="warning"` when nearly out |
 | 2–4 mutually exclusive views | `Segmented` | sliding pill |
 | Months to pick from | `YearMonthStrip` | |
@@ -340,6 +350,7 @@ of writing a new class for a flex row with a gap.
 | Layout | `bq-flex`, `bq-inline-flex`, `bq-grid`, `bq-block`, `bq-col`, `bq-wrap`, `bq-flex-1`, `bq-flex-none`, `bq-min-w-0`, `bq-relative`, `bq-w-full` |
 | Alignment | `bq-items-center / baseline / start / end`, `bq-justify-center / between / end`, `bq-ml-auto` |
 | Spacing | `bq-gap-N`, `bq-mt-N`, `bq-mb-N` where N is the token step (`bq-gap-2` = `--space-2` = 8px; `bq-gap-px`, `bq-mt-0-5`, `bq-gap-1-5` for the small steps) |
+| Direction | `bq-flip-rtl` (an arrow or chevron that must point the other way in Arabic) |
 | Text | `bq-fg-primary / secondary / tertiary` (text colour), `bq-text-left / center / right`, `bq-nowrap`, `bq-ellipsis`, `bq-overflow-hidden`, `bq-pointer` |
 
 ### Feature and component CSS

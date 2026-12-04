@@ -1,5 +1,7 @@
 import { Reveal } from "../../../../design-system/components/Reveal";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useT } from "../../../../shared/i18n/t";
 import { useLatch } from "../../../../shared/hooks/useLatch";
 import { useSheetSuccess } from "../../../../design-system/components/useSheetSuccess";
 import type { SalePartner } from "../../../../shared/api/backend";
@@ -32,6 +34,8 @@ export function ClientSheet({
   client,
   onClose,
   startIn,
+  startMore,
+  fromProfile,
   onSold,
   planTypes,
   series,
@@ -44,6 +48,10 @@ export function ClientSheet({
   onCheckIn: (c: ClientWithPackage) => void;
   /** Open straight on a selling step (renewing from the check-in sheet). */
   startIn?: "sell-plan" | "renew-package";
+  /** Open on the view with "More options" already unfolded (the profile's ••• button). */
+  startMore?: boolean;
+  /** Opened from the client's profile: no "View profile" link back to it. */
+  fromProfile?: boolean;
   /** A plan or package was just sold. */
   onSold?: () => void;
   planTypes: GroupPlanType[];
@@ -52,6 +60,8 @@ export function ClientSheet({
   coaches: CoachOption[];
 }) {
   const shown = useLatch(client);
+  const t = useT();
+  const navigate = useNavigate();
   const { profile: me, orgMode: om } = useAuth();
   const solo = isSoloOwner(me?.role, om);
   const sheetLocations = useLocations();
@@ -80,7 +90,7 @@ export function ClientSheet({
   useEffect(() => {
     if (client) {
       setMode(startIn ?? "view");
-      setShowMore(false);
+      setShowMore(!!startMore);
       // Renewing starts from what they had last, still sellable now: one tap to renew, changeable.
       setPickId(renewalPick(client, startIn, planTypes, series, bundleTypes));
       setCoachId(client.assignedCoachId ?? "");
@@ -153,6 +163,18 @@ export function ClientSheet({
         ) : mode === "view" ? (
           <>
             <SheetHeading title={shown.name} />
+            {!fromProfile && (
+              <Button
+                className="bq-frontdesk-client-sheet-view-profile"
+                variant="secondary"
+                onClick={() => {
+                  onClose();
+                  navigate(`/members/${shown.id}`);
+                }}
+              >
+                {t("View profile")}
+              </Button>
+            )}
             {shown.phone && <div className="bq-frontdesk-client-sheet-phone">{shown.phone}</div>}
 
             <div className="bq-frontdesk-client-sheet-plan">

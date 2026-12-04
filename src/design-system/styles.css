@@ -30,6 +30,8 @@
 @import "./components/Reveal.css";
 @import "./components/SectionHeader.css";
 @import "./components/Segmented.css";
+@import "./components/SkyHeader.css";
+@import "./components/PlanRing.css";
 @import "./components/Sheet.css";
 @import "./components/SheetSuccessIcon.css";
 @import "./components/Spinner.css";

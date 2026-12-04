@@ -41,6 +41,7 @@ const ClassesManage = lazyNamed(() => import("../features/classes/routes/Classes
 const Welcome = lazyNamed(() => import("../features/auth/routes/Welcome"), "Welcome");
 const ForgotPassword = lazyNamed(() => import("../features/auth/routes/ForgotPassword"), "ForgotPassword");
 const ResetPassword = lazyNamed(() => import("../features/auth/routes/ResetPassword"), "ResetPassword");
+const ClientProfile = lazyNamed(() => import("../features/frontdesk/routes/ClientProfile"), "ClientProfile");
 const CoachDetail = lazyNamed(() => import("../features/coaches/routes/CoachDetail"), "CoachDetail");
 const FounderClientProfile = lazyNamed(() => import("../features/clients/routes/FounderClientProfile"), "FounderClientProfile");
 const Manage = lazyNamed(() => import("../features/manage/routes/Manage"), "Manage");
@@ -123,6 +124,7 @@ export default function App() {
 
                   <Route element={<RequireDesk />}>
                     <Route path="/members" element={<Members />} />
+                    <Route path="/members/:id" element={<ClientProfile />} />
                     <Route path="/checkin" element={<CheckIn />} />
                     <Route path="/drop-in" element={<DropIn />} />
                     <Route path="/invitations" element={<Invitations />} />

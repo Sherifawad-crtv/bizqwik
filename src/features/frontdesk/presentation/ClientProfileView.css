@@ -1,0 +1,275 @@
+/* Styles for ClientProfileView.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-frontdesk-client-profile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The sky. On the phone it bleeds up behind the status bar and out to both edges (the screen pads 20 on top, 16 at the sides). */
+.bq-frontdesk-client-profile-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.bq-frontdesk-client-profile[data-variant="phone"] .bq-frontdesk-client-profile-hero {
+  margin: calc(-1 * (var(--space-5) + var(--safe-top))) calc(-1 * var(--space-4)) 0;
+  padding: calc(var(--space-5) + var(--safe-top)) var(--space-4) var(--space-5);
+}
+
+.bq-frontdesk-client-profile[data-variant="panel"] .bq-frontdesk-client-profile-hero {
+  padding: var(--space-5);
+}
+
+.bq-frontdesk-client-profile[data-variant="page"] .bq-frontdesk-client-profile-hero {
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+}
+
+.bq-frontdesk-client-profile-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.bq-frontdesk-client-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.bq-frontdesk-client-profile-who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.bq-frontdesk-client-profile-name {
+  margin: 0;
+  font: 700 var(--text-title-2-size)/1.15 var(--font-family-body);
+  overflow-wrap: anywhere;
+}
+
+.bq-frontdesk-client-profile-phone {
+  font: 500 var(--text-subheadline-size) var(--font-family-body);
+  color: var(--color-text-on-sky-secondary);
+  text-align: start;
+}
+
+.bq-frontdesk-client-profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bq-frontdesk-client-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bq-frontdesk-client-profile-main {
+  flex: 1;
+}
+
+/* The body under the sky: tabs, then the tab's content. */
+.bq-frontdesk-client-profile-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+}
+
+.bq-frontdesk-client-profile[data-variant="panel"] .bq-frontdesk-client-profile-body {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.bq-frontdesk-client-profile-body > :not(.bq-segmented-track) {
+  align-self: stretch;
+}
+
+.bq-frontdesk-client-profile-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.bq-frontdesk-client-profile[data-variant="page"] .bq-frontdesk-client-profile-overview {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.bq-frontdesk-client-profile-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bq-frontdesk-client-profile-plan[data-muted] {
+  background: var(--color-bg-surface-secondary-default);
+}
+
+.bq-frontdesk-client-profile-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.bq-frontdesk-client-profile-plan-title {
+  font: 700 var(--text-headline-size) var(--font-family-body);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bq-frontdesk-client-profile-plan-figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.bq-frontdesk-client-profile-plan-unit,
+.bq-frontdesk-client-profile-plan-dates,
+.bq-frontdesk-client-profile-plan-note,
+.bq-frontdesk-client-profile-event-meta,
+.bq-frontdesk-client-profile-foot {
+  font: 500 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-tertiary-default);
+}
+
+.bq-frontdesk-client-profile-plan-dates {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.bq-frontdesk-client-profile-foot {
+  margin: 0;
+  text-align: center;
+}
+
+.bq-frontdesk-client-profile-detail-key {
+  flex: 1;
+  color: var(--color-text-tertiary-default);
+  font: 500 var(--text-subheadline-size) var(--font-family-body);
+}
+
+.bq-frontdesk-client-profile-detail-value {
+  font: 700 var(--text-subheadline-size) var(--font-family-body);
+  text-align: end;
+}
+
+/* History: grouped by day. */
+.bq-frontdesk-client-profile-history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bq-frontdesk-client-profile-day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bq-frontdesk-client-profile-day-title {
+  margin: 0;
+  font: 700 var(--text-footnote-size) var(--font-family-body);
+  color: var(--color-text-tertiary-default);
+}
+
+.bq-frontdesk-client-profile-kind {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-fill-accent-default);
+  color: var(--color-text-accent-default);
+}
+
+.bq-frontdesk-client-profile-kind[data-kind="sale"] {
+  background: var(--color-bg-fill-status-paid-default);
+  color: var(--color-text-status-paid-default);
+}
+
+.bq-frontdesk-client-profile-kind[data-kind="refund"] {
+  background: var(--color-bg-fill-status-danger-default);
+  color: var(--color-text-status-danger-default);
+}
+
+.bq-frontdesk-client-profile-event {
+  font: 700 var(--text-subheadline-size) var(--font-family-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bq-frontdesk-client-profile-amount {
+  font: 700 var(--text-subheadline-size) var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.bq-frontdesk-client-profile-amount[data-sign="minus"] {
+  color: var(--color-text-status-danger-default);
+}
+
+/* Phone: a slim bar that slides in once the sky has scrolled away. The anchor sticks to the top edge and takes no room. */
+.bq-frontdesk-client-profile-condensed-anchor {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 0;
+}
+
+.bq-frontdesk-client-profile-condensed {
+  position: absolute;
+  top: 0;
+  inset-inline: calc(-1 * var(--space-4));
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: calc(var(--space-2) + var(--safe-top)) var(--space-4) var(--space-2);
+  background: var(--color-bg-sky-middle);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  color: var(--color-text-on-sky-default);
+  box-shadow: var(--shadow-glass);
+  opacity: 0;
+  transform: translateY(-100%);
+  transition: opacity var(--duration-quick) var(--ease-standard), transform var(--duration-quick) var(--ease-standard);
+  pointer-events: none;
+}
+
+.bq-frontdesk-client-profile-condensed[data-on] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.bq-frontdesk-client-profile-condensed-name {
+  flex: 1;
+  min-width: 0;
+  font: 700 var(--text-headline-size) var(--font-family-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bq-frontdesk-client-profile-condensed {
+    transition: none;
+  }
+}
+
+/* A desktop page: the main button doesn't stretch across the whole sky. */
+.bq-frontdesk-client-profile[data-variant="page"] .bq-frontdesk-client-profile-main {
+  flex: 0 1 var(--size-column);
+}

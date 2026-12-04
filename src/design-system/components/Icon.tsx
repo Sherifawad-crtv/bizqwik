@@ -68,6 +68,23 @@ import { LetterIcon as LetterIconBold } from "@solar-icons/react/bold-duotone/le
 import { MenuDotsIcon as MenuDotsIconBold } from "@solar-icons/react/bold-duotone/menu-dots";
 import { BellIcon as BellIconBold } from "@solar-icons/react/bold-duotone/bell";
 
+import { PhoneIcon } from "@solar-icons/react/linear/phone";
+import { PhoneIcon as PhoneIconBold } from "@solar-icons/react/bold-duotone/phone";
+import { WalkingIcon } from "@solar-icons/react/linear/walking";
+import { WalkingIcon as WalkingIconBold } from "@solar-icons/react/bold-duotone/walking";
+import { DumbbellIcon } from "@solar-icons/react/linear/dumbbell";
+import { DumbbellIcon as DumbbellIconBold } from "@solar-icons/react/bold-duotone/dumbbell";
+import { DangerTriangleIcon } from "@solar-icons/react/linear/danger-triangle";
+import { DangerTriangleIcon as DangerTriangleIconBold } from "@solar-icons/react/bold-duotone/danger-triangle";
+import { StarIcon } from "@solar-icons/react/linear/star";
+import { StarIcon as StarIconBold } from "@solar-icons/react/bold-duotone/star";
+import { CartIcon } from "@solar-icons/react/linear/cart";
+import { CartIcon as CartIconBold } from "@solar-icons/react/bold-duotone/cart";
+import { UndoLeftIcon } from "@solar-icons/react/linear/undo-left";
+import { UndoLeftIcon as UndoLeftIconBold } from "@solar-icons/react/bold-duotone/undo-left";
+import { RestartIcon } from "@solar-icons/react/linear/restart";
+import { RestartIcon as RestartIconBold } from "@solar-icons/react/bold-duotone/restart";
+
 export type IconName =
   | "home"
   | "wallet"
@@ -104,7 +121,15 @@ export type IconName =
   | "gift"
   | "user-plus"
   | "map-pin"
-  | "search";
+  | "search"
+  | "phone"
+  | "walk-in"
+  | "pt"
+  | "warning"
+  | "star"
+  | "cart"
+  | "undo"
+  | "renew";
 
 const LINEAR = {
   home: HomeSmileIcon,
@@ -143,6 +168,14 @@ const LINEAR = {
   "user-plus": UserPlusIcon,
   "map-pin": MapPointIcon,
   search: MagnifierIcon,
+  "phone": PhoneIcon,
+  "walk-in": WalkingIcon,
+  "pt": DumbbellIcon,
+  "warning": DangerTriangleIcon,
+  "star": StarIcon,
+  "cart": CartIcon,
+  "undo": UndoLeftIcon,
+  "renew": RestartIcon,
 } satisfies Record<IconName, typeof WalletIcon>;
 
 const BOLD = {
@@ -182,6 +215,14 @@ const BOLD = {
   "user-plus": UserPlusIconBold,
   "map-pin": MapPointIconBold,
   search: MagnifierIconBold,
+  "phone": PhoneIconBold,
+  "walk-in": WalkingIconBold,
+  "pt": DumbbellIconBold,
+  "warning": DangerTriangleIconBold,
+  "star": StarIconBold,
+  "cart": CartIconBold,
+  "undo": UndoLeftIconBold,
+  "renew": RestartIconBold,
 } satisfies Record<IconName, typeof WalletIconBold>;
 
 export function Icon({

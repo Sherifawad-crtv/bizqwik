@@ -1,0 +1,52 @@
+/* Styles for SkyHeader.tsx and the glass pieces that sit on it. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-sky {
+  --sky-top: var(--color-bg-sky-top);
+  --sky-middle: var(--color-bg-sky-middle);
+  --sky-low: var(--color-bg-sky-low);
+  --sky-glow: var(--color-bg-sky-glow);
+  color: var(--color-text-on-sky-default);
+  background:
+    radial-gradient(120% 90% at 88% 0%, var(--sky-glow) 0%, transparent 60%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-middle) 55%, var(--sky-low) 86%, var(--color-bg-canvas-default) 100%);
+}
+
+.bq-sky--muted {
+  --sky-top: var(--color-bg-sky-muted-top);
+  --sky-middle: var(--color-bg-sky-muted-middle);
+  --sky-low: var(--color-bg-sky-muted-low);
+  --sky-glow: var(--color-bg-sky-muted-middle);
+}
+
+/* Frosted glass: a fill, a blur and a soft shadow. Never a line. */
+.bq-glass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-1-5) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-glass-on-sky);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  color: var(--color-text-on-sky-default);
+  font: 500 var(--text-footnote-size) var(--font-family-body);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.bq-glass-chip b {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quick-pass tile: a bigger frosted button, icon over label. */
+.bq-glass-tile {
+  flex-direction: column;
+  gap: var(--space-1-5);
+  height: auto;
+  min-height: var(--size-touch);
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius-item);
+  font: 700 var(--text-footnote-size)/1.2 var(--font-family-body);
+  text-align: center;
+}

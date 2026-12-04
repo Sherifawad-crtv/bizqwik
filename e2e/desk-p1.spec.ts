@@ -130,6 +130,7 @@ test("a button that is working keeps its label and size and shows a spinner (Che
   await page.getByPlaceholder("Find a client or scan").fill("hana");
   const row = page.getByTestId("home-result").filter({ hasText: "Hana Mostafa" });
   const btn = row.getByRole("button", { name: "Check in" });
+  await page.evaluate(() => document.fonts.ready); // measure after the web fonts have swapped in, or the label's own width changes under us
   const before = await btn.boundingBox();
   await btn.click();
   await expect(btn).toHaveAttribute("aria-busy", "true");

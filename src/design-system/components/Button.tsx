@@ -1,6 +1,7 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "quiet" | "danger";
+/** onSky, glass and frost are for buttons on a SkyHeader: solid white, light frosted glass, strong frosted glass. */
+type Variant = "primary" | "secondary" | "quiet" | "danger" | "onSky" | "glass" | "frost";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;

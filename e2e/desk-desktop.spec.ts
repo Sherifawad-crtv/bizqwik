@@ -35,11 +35,12 @@ test("clients: a table with columns, and a client opens in a side panel", async 
   await expect(page.getByRole("cell", { name: "Ali Wael" })).toBeVisible();
 
   await page.getByRole("row", { name: /Mona Salah/ }).click();
-  const panel = page.getByRole("dialog");
-  await expect(panel.getByText("Mona Salah")).toBeVisible();
-  // Docked to the right edge, beside the table, not a dialog in the middle.
-  const box = await panel.locator(".bq-sheet-dialog-panel").boundingBox();
-  expect(box && box.x > 900).toBe(true);
+  const panel = page.getByRole("complementary", { name: "Client profile" });
+  await expect(panel.getByRole("heading", { name: "Mona Salah" })).toBeVisible();
+  // Beside the table (430px, on the right), not a dialog in the middle.
+  const box = await panel.boundingBox();
+  expect(box && box.x > 900 && Math.round(box.width) === 430).toBe(true);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("activity: the feed and the log are tables, with no phone-style Back link or second title", async ({ page }) => {
@@ -94,9 +95,10 @@ test("desk home: two columns on a wide window", async ({ page }) => {
   await mockBackend(page, "front_desk", { ...DATA, "front-desk/summary": { todayCheckIns: 1, todayDropIns: 0, activeNow: 0, recent: [] }, classes: { classes: [] } });
   await page.goto("/");
   const quick = await page.getByRole("button", { name: "Drop-in pass", exact: true }).boundingBox();
+  const classes = await page.getByText("Today's classes", { exact: true }).boundingBox();
   const next = await page.getByText("Recent activity", { exact: true }).boundingBox();
-  // "Recent activity" sits in the side column, to the right of the quick actions.
-  expect(quick && next && next.x > quick.x + quick.width).toBe(true);
+  // "Recent activity" sits in the side column, to the right of Today's classes; the quick passes sit in the sky above.
+  expect(quick && classes && next && next.x > classes.x + 400 && quick.y < classes.y).toBe(true);
 });
 
 test("drop-in: the Class session / Walk-in switch never shows a scrollbar", async ({ page }) => {

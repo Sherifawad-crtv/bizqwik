@@ -13,14 +13,6 @@
   padding: 0 var(--space-4);
 }
 
-.bq-frontdesk-members-client-row {
-  width: 100%;
-  min-height: 64px;
-  background: none;
-  cursor: pointer;
-  text-align: left;
-}
-
 .bq-frontdesk-members-client-name {
   font: 700 var(--text-callout-size) var(--font-family-body);
   overflow: hidden;
@@ -62,9 +54,53 @@
 }
 
 .bq-frontdesk-members-toolbar .bq-frontdesk-members-new-client {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
-.bq-frontdesk-members-client-bar {
+
+/* Phone: one card per client, a plan ring on its left. */
+.bq-frontdesk-members-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.bq-frontdesk-members-card-hit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--space-3) var(--space-4);
+  background: none;
+  cursor: pointer;
+  text-align: start;
+}
+
+/* Desktop: the list, and beside it the open client's profile. */
+.bq-frontdesk-members-desktop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.bq-frontdesk-members-desktop[data-panel] {
+  grid-template-columns: minmax(0, 1fr) var(--size-panel);
+}
+
+.bq-frontdesk-members-main {
+  min-width: 0;
+}
+
+.bq-frontdesk-members-panel {
+  position: sticky;
+  top: var(--space-4);
+  max-height: calc(100vh - var(--space-8));
+  overflow-y: auto;
+  border-radius: var(--radius-card);
+}
+
+.bq-frontdesk-members-card-hit .bq-badge {
   margin-top: var(--space-1-5);
 }
