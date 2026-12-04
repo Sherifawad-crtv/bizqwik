@@ -1,0 +1,210 @@
+/* Styles for FounderClients.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-clients-founder,
+.bq-clients-founder-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bq-clients-founder-main-col {
+  min-width: 0;
+}
+
+.bq-clients-founder-title {
+  margin: 0;
+}
+
+.bq-clients-founder-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bq-clients-founder-chips {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bq-clients-founder-chips > * {
+  flex: none;
+}
+
+.bq-clients-founder-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.bq-clients-founder-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font: 800 var(--text-stat-sm-size) var(--font-family-body);
+}
+
+.bq-clients-founder-hint {
+  margin: calc(-1 * var(--space-2)) 0 0;
+}
+
+.bq-clients-founder-head {
+  display: none;
+}
+
+.bq-clients-founder-row {
+  display: flex;
+  align-items: center;
+  border-bottom: var(--border-divider);
+}
+
+.bq-clients-founder-row:last-child {
+  border-bottom: 0;
+}
+
+.bq-clients-founder-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "avatar who value"
+    "avatar who status";
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  min-height: var(--size-touch);
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4);
+  text-align: start;
+  color: inherit;
+  cursor: pointer;
+}
+
+.bq-clients-founder-avatar { grid-area: avatar; }
+.bq-clients-founder-who { grid-area: who; min-width: 0; display: flex; flex-direction: column; gap: var(--space-0-5); }
+.bq-clients-founder-name { font: 700 var(--text-callout-size) var(--font-family-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bq-clients-founder-sub { font: 500 var(--text-footnote-size) var(--font-family-body); color: var(--color-text-secondary-default); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bq-clients-founder-value { grid-area: value; justify-self: end; font: 800 var(--text-callout-size) var(--font-family-body); }
+.bq-clients-founder-status { grid-area: status; justify-self: end; }
+.bq-clients-founder-coach { display: none; }
+
+.bq-clients-founder-more {
+  flex: none;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary-default);
+  cursor: pointer;
+}
+
+.bq-clients-founder-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.bq-clients-founder-panel > .bq-btn,
+.bq-clients-founder-panel > button {
+  align-self: stretch;
+}
+
+.bq-clients-founder-panel-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  margin-bottom: var(--space-3);
+}
+
+.bq-clients-founder-actions {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface-default);
+  overflow: hidden;
+}
+
+.bq-clients-founder-action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-touch);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-divider);
+  text-align: start;
+  color: var(--color-text-accent-default);
+  font: 600 var(--text-callout-size) var(--font-family-body);
+  cursor: pointer;
+}
+
+.bq-clients-founder-action:last-child {
+  border-bottom: 0;
+}
+
+.bq-clients-founder-action[data-danger] {
+  color: var(--color-text-status-danger-default);
+}
+
+@media (min-width: 1024px) {
+  .bq-clients-founder-title {
+    display: none;
+  }
+
+  .bq-clients-founder-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--size-aside);
+    align-items: start;
+  }
+
+  .bq-clients-founder-aside {
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .bq-clients-founder-head,
+  .bq-clients-founder-main {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: var(--space-3);
+  }
+
+  .bq-clients-founder-head {
+    padding: var(--space-3) calc(var(--size-touch) + var(--space-2)) var(--space-3) var(--space-4);
+    font: 700 var(--text-label-size) var(--font-family-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary-default);
+    border-bottom: var(--border-divider);
+  }
+
+  .bq-clients-founder-head > :nth-child(4) {
+    text-align: end;
+  }
+
+  .bq-clients-founder-main {
+    grid-template-areas: "who coach status value";
+  }
+
+  .bq-clients-founder-main .bq-clients-founder-avatar {
+    display: none;
+  }
+
+  .bq-clients-founder-coach {
+    display: block;
+    grid-area: coach;
+    font: 500 var(--text-subheadline-size) var(--font-family-body);
+    color: var(--color-text-secondary-default);
+  }
+
+  .bq-clients-founder-status {
+    justify-self: start;
+  }
+
+  .bq-clients-founder-row[data-selected] {
+    background: var(--color-bg-fill-accent-default);
+  }
+}
