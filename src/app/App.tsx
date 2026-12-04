@@ -40,6 +40,7 @@ const Welcome = lazyNamed(() => import("../features/auth/routes/Welcome"), "Welc
 const ForgotPassword = lazyNamed(() => import("../features/auth/routes/ForgotPassword"), "ForgotPassword");
 const ResetPassword = lazyNamed(() => import("../features/auth/routes/ResetPassword"), "ResetPassword");
 const CoachDetail = lazyNamed(() => import("../features/coaches/routes/CoachDetail"), "CoachDetail");
+const FounderClientProfile = lazyNamed(() => import("../features/clients/routes/FounderClientProfile"), "FounderClientProfile");
 const Manage = lazyNamed(() => import("../features/manage/routes/Manage"), "Manage");
 const PayeeDetail = lazyNamed(() => import("../features/coaches/routes/PayeeDetail"), "PayeeDetail");
 const DeskClasses = lazyNamed(() => import("../features/frontdesk/routes/DeskClasses"), "DeskClasses");
@@ -64,7 +65,7 @@ function WarmScreens() {
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
     const run = () => {
       for (const load of [
-        () => import("../features/coaches/routes/CoachDetail"), () => import("../features/coaches/routes/PayeeDetail"), () => import("../features/manage/routes/Manage"),
+        () => import("../features/coaches/routes/CoachDetail"), () => import("../features/clients/routes/FounderClientProfile"), () => import("../features/coaches/routes/PayeeDetail"), () => import("../features/manage/routes/Manage"),
         () => import("../features/frontdesk/routes/DeskClasses"),
         () => import("../features/account/routes/AccountProfile"), () => import("../features/account/routes/AccountPassword"),
       ]) load().catch(() => {});
@@ -137,6 +138,9 @@ export default function App() {
                   <Route element={<RequireRole roles={["coach", "head_coach", "dept_head"]} />}>
                     <Route element={<RequireTeam />}>
                       <Route path="/clients" element={<Clients />} />
+                      <Route path="/clients/:id" element={<RequireRole roles={["dept_head"]} />}>
+                        <Route index element={<FounderClientProfile />} />
+                      </Route>
                     </Route>
                   </Route>
 

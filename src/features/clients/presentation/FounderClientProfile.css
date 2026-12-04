@@ -1,0 +1,75 @@
+/* Styles for FounderClientProfile.tsx. Tokens only; see DESIGN_SYSTEM.md. */
+
+.bq-clients-fprofile,
+.bq-clients-fprofile-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bq-clients-fprofile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.bq-clients-fprofile-name {
+  margin: 0;
+}
+
+.bq-clients-fprofile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.bq-clients-fprofile-more {
+  align-self: flex-start;
+  color: var(--color-text-on-fill-default);
+}
+
+.bq-clients-fprofile-plan,
+.bq-clients-fprofile-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bq-clients-fprofile-plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.bq-clients-fprofile-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-kpi-min), 1fr));
+  gap: var(--space-3);
+}
+
+.bq-clients-fprofile-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-tile-min), 1fr));
+  gap: var(--space-4);
+}
+
+.bq-clients-fprofile-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bq-clients-fprofile-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-touch);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-divider);
+}
+
+.bq-clients-fprofile-row:last-child {
+  border-bottom: 0;
+}
